@@ -256,8 +256,9 @@
         k += 2; set(L, pg(k)); leaf.classList.remove('is-on', 'is-turning');
         if (running) setTimeout(function () { if (running) turn(); }, 2600);
       });
+      var start = 0;
       onScreen(fb, function (v) {
-        if (v && !running) { running = true; if (!leaf.classList.contains('is-turning')) setTimeout(turn, 1200); }
+        if (v && !running) { running = true; clearTimeout(start); start = setTimeout(function () { if (running && !leaf.classList.contains('is-turning')) turn(); }, 1200); }
         else if (!v) running = false;
       });
     }
@@ -290,10 +291,18 @@
       var g = c.createRadialGradient(cx, cy, R0 * .2, cx, cy, R0 * 1.25);
       g.addColorStop(0, 'rgba(70,150,190,.22)'); g.addColorStop(.8, 'rgba(20,70,110,.12)'); g.addColorStop(1, 'rgba(0,0,0,0)');
       c.fillStyle = g; c.beginPath(); c.arc(cx, cy, R0 * 1.25, 0, 6.283); c.fill();
+      /* the sphere itself: soft body, bright rim, turning meridians, so it reads as a globe */
+      var body = c.createRadialGradient(cx - R0 * .35, cy - R0 * .4, R0 * .1, cx, cy, R0);
+      body.addColorStop(0, 'rgba(120,190,220,.22)'); body.addColorStop(1, 'rgba(10,50,80,.10)');
+      c.fillStyle = body; c.beginPath(); c.arc(cx, cy, R0, 0, 6.283); c.fill();
+      c.strokeStyle = 'rgba(232,196,143,.55)'; c.lineWidth = 1.4; c.beginPath(); c.arc(cx, cy, R0, 0, 6.283); c.stroke();
+      c.lineWidth = .8;
+      for (var m = 0; m < 6; m++) { var ang = rot + m * Math.PI / 6, rx = Math.abs(Math.cos(ang)) * R0; c.strokeStyle = 'rgba(232,196,143,.16)'; c.beginPath(); c.ellipse(cx, cy, rx, R0, 0, 0, 6.283); c.stroke(); }
+      for (var la = -2; la <= 2; la++) { var yy2 = la * R0 * .38, rr2 = Math.sqrt(R0 * R0 - yy2 * yy2); c.strokeStyle = 'rgba(232,196,143,.14)'; c.beginPath(); c.ellipse(cx, cy + yy2 * ct, rr2, rr2 * st, 0, 0, 6.283); c.stroke(); }
       var proj = function (q) { var x = q[0] * cs - q[2] * sn, z = q[0] * sn + q[2] * cs, y = q[1] * ct - z * st; z = q[1] * st + z * ct; return [cx + x * R0, cy + y * R0, z]; };
       for (var i = 0; i < NP; i++) {
         var p = proj(P[i]); if (p[2] < -0.05) { c.fillStyle = 'rgba(160,200,220,.12)'; c.fillRect(p[0], p[1], 1.2, 1.2); continue; }
-        c.fillStyle = 'rgba(232,196,143,' + (0.3 + p[2] * .6).toFixed(3) + ')'; c.beginPath(); c.arc(p[0], p[1], .8 + p[2] * 1.2, 0, 6.283); c.fill();
+        c.fillStyle = 'rgba(240,206,150,' + (0.45 + p[2] * .55).toFixed(3) + ')'; c.beginPath(); c.arc(p[0], p[1], 1 + p[2] * 1.4, 0, 6.283); c.fill();
       }
       c.lineWidth = 1;
       for (var j = 0; j < LINKS.length; j++) {
