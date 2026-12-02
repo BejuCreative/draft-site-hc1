@@ -61,10 +61,10 @@ cite{display:block;font:600 13px/1.4 var(--body);letter-spacing:.16em;text-trans
 /* header: big PHC name, logo, title (she asked for bigger) */
 .site-header{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:20px;padding:12px var(--gut);background:rgba(247,240,230,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(207,150,101,.25);transition:padding .3s}
 .brand{display:flex;align-items:center;gap:14px;text-decoration:none;min-width:0}
-.brand-logo{width:76px;height:76px;flex:none;transition:width .3s,height .3s}
+.brand-logo{width:72px;height:72px;flex:none;transition:width .3s,height .3s}
 .brand-text{display:flex;flex-direction:column;min-width:0}
-.brand-text small{font:700 clamp(13px,1.3vw,18px)/1.2 var(--serif);white-space:nowrap;letter-spacing:.14em;text-transform:uppercase;color:var(--olive)}
-.brand-text b{font:600 clamp(22px,2.5vw,36px)/1.1 var(--serif);color:var(--teal)}
+.brand-text small{font:700 clamp(13px,1.15vw,17px)/1.2 var(--serif);white-space:nowrap;letter-spacing:.14em;text-transform:uppercase;color:var(--olive)}
+.brand-text b{font:600 clamp(22px,2.2vw,32px)/1.1 var(--serif);white-space:nowrap;color:var(--teal)}
 .is-scrolled .site-header{box-shadow:0 6px 24px rgba(38,26,17,.08)}
 .nav{margin-left:auto}
 .nav ul{display:flex;gap:4px 18px;list-style:none;margin:0;padding:0;flex-wrap:wrap;justify-content:flex-end}
@@ -90,6 +90,8 @@ cite{display:block;font:600 13px/1.4 var(--body);letter-spacing:.16em;text-trans
 }
 @media (max-width:400px){.brand-text small{font-size:9.6px;letter-spacing:.03em}.brand-logo{width:50px;height:50px}}
 
+[hidden]{display:none!important}
+@media (max-width:480px){.brand-text b{white-space:normal}}
 /* reveal */
 .js .rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
 .js .rv.in{opacity:1;transform:none}
