@@ -586,3 +586,6 @@ cite{display:block;font:600 13px/1.4 var(--body);letter-spacing:.16em;text-trans
   .nav a.nav-cta{border:1.5px solid var(--terra);border-radius:999px;padding:8px 16px;color:var(--terra-d)}
   .nav a.nav-cta:hover,.nav a.nav-cta[aria-current="page"]{background:var(--terra);color:#fff}
 }
+.which-card .wc-h{font:600 clamp(26px,2.8vw,36px)/1.15 var(--serif);margin:0}
+.which-card.cw .wc-h{color:var(--teal)}.which-card.na .wc-h{color:#f3e3ee}
+.wc-act{color:var(--terra-d)}
