@@ -348,7 +348,8 @@
   function result() {
     var a = answers(), n = 0, y = 0, u = 0;
     a.forEach(function (v) { if (v === 'n') n++; else if (v === 'y') y++; else u++; });
-    var r = u >= 3 ? 'both' : n >= 4 ? 'na' : (y >= 4 && n === 0 ? 'cw' : 'both');
+    /* Judy 12-02: apathy (mostly No) -> narcissistic abuse; not sure -> bundle; otherwise childhood wounds. A 3/3 Yes-No tie = not sure -> bundle. */
+    var r = u >= 3 ? 'both' : n >= 4 ? 'na' : n === 3 ? 'both' : 'cw';
     qs.forEach(function (q) { q.hidden = true; });
     back.hidden = false; count.textContent = 'Your reflection';
     out.hidden = false; f.classList.add('is-done'); out.setAttribute('data-path', r);
@@ -383,5 +384,9 @@
 (function () {
   var s = document.getElementById('stickyCta'), ft = document.querySelector('.footer'); if (!s || !ft || !('IntersectionObserver' in window)) return;
   document.documentElement.classList.add('has-sticky');
-  new IntersectionObserver(function (es) { s.classList.toggle('off', es[0].isIntersecting); }).observe(ft);
+  /* hidden on the first screen (it would sit on the hero text) and over the footer */
+  var overFoot = false;
+  function upd() { s.classList.toggle('off', overFoot || window.scrollY < window.innerHeight * .6); }
+  new IntersectionObserver(function (es) { overFoot = es[0].isIntersecting; upd(); }).observe(ft);
+  window.addEventListener('scroll', upd, { passive: true }); upd();
 })();

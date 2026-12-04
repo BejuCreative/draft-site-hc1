@@ -515,7 +515,7 @@ cite{display:block;font:600 13px/1.4 var(--body);letter-spacing:.16em;text-trans
 .sc:not(.is-live) .sc-q{margin-bottom:26px}
 .sc-bar{display:flex;align-items:center;gap:14px;margin-top:22px;min-height:42px}
 .sc-count{margin:0;font-size:15px;color:var(--muted)}
-.sc-out{margin-top:20px;padding-top:24px;border-top:1px solid rgba(74,75,53,.14);display:grid;gap:14px;justify-items:start;outline:none}
+.sc-out{scroll-margin-top:calc(var(--hh,80px) + 16px);margin-top:20px;padding-top:24px;border-top:1px solid rgba(74,75,53,.14);display:grid;gap:14px;justify-items:start;outline:none}
 .sc-road{width:100%;max-width:600px;height:auto;justify-self:center;overflow:visible}
 .road-base,.road{fill:none;stroke-linecap:round}
 .road-base{stroke:rgba(74,75,53,.3);stroke-width:5}
