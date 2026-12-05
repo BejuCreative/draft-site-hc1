@@ -604,7 +604,7 @@ cite{display:block;font:600 13px/1.4 var(--body);letter-spacing:.16em;text-trans
   .site-header{padding-top:8px;padding-bottom:8px}
   .brand-logo{width:44px;height:44px}
   .brand-text b{font-size:clamp(17px,4.9vw,21px);white-space:normal;line-height:1.08}
-  .brand-text small{font-size:clamp(8px,2.3vw,10px);letter-spacing:.04em}
+  .brand-text small{font-size:clamp(10px,2.6vw,11px);letter-spacing:.02em}
 }
 
 /* ---- hero: the $395 program ---- */
@@ -721,3 +721,11 @@ cite{display:block;font:600 13px/1.4 var(--body);letter-spacing:.16em;text-trans
   .which .which-head .lede{font-size:15px}
 }
 @media (prefers-reduced-motion:reduce){.sc-opts button,.h5-book{transition:none}}
+
+/* ---- v5.1 (12-06, fresh-reviewer findings) ---- */
+/* anchors (program/#bundle) land below the fixed header, not under it */
+html{scroll-padding-top:calc(var(--hh,90px) + 16px)}
+/* the sticky buy bar never sits on top of the open menu */
+.nav-open .sticky-cta{transform:translateY(110%)}
+/* room for the sticky bar comes from the dark footer, not a cream band under it */
+@media (max-width:760px){.has-sticky body{padding-bottom:0}.has-sticky .footer{padding-bottom:calc(84px + env(safe-area-inset-bottom))}}

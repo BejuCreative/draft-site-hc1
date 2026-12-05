@@ -384,6 +384,8 @@
   [].slice.call(document.querySelectorAll('a.brand[href="#top"], a.foot-brand[href="#top"]')).forEach(function (a) {
     a.addEventListener('click', function (e) {
       e.preventDefault();
+      var r = document.documentElement, t = document.querySelector('[aria-controls="nav"], .nav-toggle');
+      if (r.classList.contains('nav-open')) { r.classList.remove('nav-open'); if (t) t.setAttribute('aria-expanded', 'false'); }
       var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
       window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
       if (history.replaceState) history.replaceState(null, '', location.pathname);
