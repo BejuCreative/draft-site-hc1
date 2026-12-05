@@ -595,6 +595,9 @@ cite{display:block;font:600 13px/1.4 var(--body);letter-spacing:.16em;text-trans
 
 /* ===== HCW v5 (Simas 12-05): sales-first. Solid header, program hero, offer block, button self-check ===== */
 
+/* contrast: terra text on cream is 4.4:1, so links and small labels use the darker terra (WCAG AA 4.5) */
+.inline,.eyebrow:not(.eyebrow-gold),.about-role{color:var(--terra-d)}
+
 /* header: solid, so nothing shows through it; smaller on phones so the offer fits screen one */
 .site-header{background:var(--cream);backdrop-filter:none;-webkit-backdrop-filter:none}
 @media (max-width:760px){
