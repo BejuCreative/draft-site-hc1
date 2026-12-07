@@ -62,10 +62,11 @@
         bad.forEach(function (i) { i.setAttribute('aria-invalid', 'true'); });
         note.classList.add('is-error');
         note.textContent = bad[0].type === 'email' ? 'Please check your email address.' : 'Please add your name and a phone number we can reach you on.';
-        bad[0].focus();
+        bad[0].focus({ preventScroll: true });
+        note.scrollIntoView({ block: 'center', behavior: 'auto' });  /* message + first field both on screen */
         return;
       }
-      /* LEADS: not wired yet. Where they go (Judy, June or both) is an open founder question. */
+      /* not wired yet: placeholder, nothing is sent */
       f.hidden = true;
       if (done) { done.hidden = false; done.focus(); }
     });
@@ -76,8 +77,13 @@
   if (s && ft && 'IntersectionObserver' in window) {
     root.classList.add('has-sticky');
     var overFoot = false;
-    var upd = function () { s.classList.toggle('off', overFoot || window.scrollY < window.innerHeight * .6); };
+    var overForm = false;
+    var upd = function () { s.classList.toggle('off', overFoot || overForm || window.scrollY < window.innerHeight * .6); };
     new IntersectionObserver(function (es) { overFoot = es[0].isIntersecting; upd(); }).observe(ft);
+    /* never sit on top of a request form: a tap would leave the page and lose what they typed (review 12-07) */
+    var boxes = $$('.req-box'), vis = boxes.map(function () { return false; });
+    boxes.forEach(function (bx, i) { new IntersectionObserver(function (es) { vis[i] = es[0].isIntersecting; overForm = vis.indexOf(true) > -1; upd(); }).observe(bx); });
+    $$('.req-box input, .req-box textarea').forEach(function (i) { i.addEventListener('focus', function () { overForm = true; upd(); }); });
     window.addEventListener('scroll', upd, { passive: true }); upd();
   }
 })();

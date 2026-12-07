@@ -852,7 +852,7 @@ html{scroll-padding-top:calc(var(--hh,90px) + 16px)}
 .hp-body{margin:0}
 .bk>div{min-width:0}
 .bk .inline{overflow-wrap:anywhere}
-.bk-type{overflow-wrap:anywhere;hyphens:auto}
+.bk-type{overflow-wrap:break-word;hyphens:manual;font-size:13.5px}
 @media (max-width:860px){.hp{padding-top:20px}.hp-photo{max-width:170px}.hp-kicker{margin-bottom:10px}}
 .req-grid>*{min-width:0}
 .req a,.know span{overflow-wrap:anywhere}
@@ -869,3 +869,4 @@ a.inline{overflow-wrap:anywhere}
   .req-contact .eyebrow{display:none}.req-contact .ph-title{font-size:26px}.req-contact .lede{font-size:16px}.req-first{padding-top:18px}
   .req-contact .req-form .req-note{display:none}
 }
+@media (max-width:420px){.bk:has(.bk-type){grid-template-columns:1fr}.bk-type{display:none}}
