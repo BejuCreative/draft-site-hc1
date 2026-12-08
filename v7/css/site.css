@@ -1386,6 +1386,40 @@ main > section:first-child > .wrap{width:100%}
   .btn.pgh-btn{order:5;margin-top:4px;width:100%}
 }
 .red-title,.h2,.h1-page,.pgh-h,.unity-title{font-variant:normal;text-transform:none}.pgh-h sup,.h3d-h sup{font-size:.32em;vertical-align:super}
+/* v7.3 home, deeper: opening band, covers, quotes, the book */
+.op{background:var(--c-primary);padding:clamp(56px,9vw,130px) var(--gut)}
+.op-s{max-width:1100px;margin:0 auto;font:500 clamp(28px,3.6vw,54px)/1.2 var(--serif);color:var(--c-bg)}
+.fz-list{margin:18px 0 26px;padding:0;list-style:none;counter-reset:fz;display:grid;gap:10px}
+.fz-list li{counter-increment:fz;font:500 clamp(19px,1.7vw,24px)/1.3 var(--serif);color:var(--c-bg);display:grid;grid-template-columns:2.2em 1fr}
+.fz-list li::before{content:counter(fz,decimal-leading-zero);color:var(--c-on-dark);font-family:var(--body);font-size:.7em;padding-top:.3em}
+.fz-peek-big{height:clamp(260px,32vw,440px);max-width:620px}
+.fz-peek-big .pk{width:72%}
+.wq{background:var(--c-bg);padding:clamp(64px,10vw,150px) var(--gut);max-width:1320px;margin:0 auto}
+.wq-h{margin:0 0 clamp(24px,4vw,56px);font:500 clamp(44px,6vw,96px)/1 var(--serif);color:var(--c-primary)}
+.wq-q{margin:0 0 clamp(24px,3vw,44px);padding-left:clamp(16px,2vw,28px);border-left:3px solid var(--c-cta)}
+.wq-q blockquote{margin:0}.wq-q p{margin:0;font:italic 500 clamp(22px,2.4vw,36px)/1.3 var(--serif);color:var(--c-ink)}
+.wq-q:nth-child(3){margin-left:clamp(0px,8vw,140px)}.wq-q:nth-child(4){margin-left:clamp(0px,16vw,280px)}
+.wq-q figcaption{margin-top:12px;font:600 14px/1.3 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--c-gold)}
+.bkz{background:var(--c-bg2);padding:clamp(56px,9vw,140px) var(--gut)}
+.bkz-grid{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,96px);align-items:center}
+.bkz-cover{width:100%;max-width:420px;height:auto;justify-self:center;border-radius:4px 8px 8px 4px;box-shadow:0 40px 80px -36px rgba(22,52,54,.6);transform:rotate(-2deg)}
+.bkz-k{margin:0 0 12px;font:700 13px/1.3 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--c-gold)}
+.bkz-h{margin:0;font:500 clamp(44px,6vw,96px)/1 var(--serif);color:var(--c-primary)}
+.bkz-s{margin:14px 0 18px;font:400 clamp(18px,1.5vw,21px)/1.5 var(--body);color:var(--c-ink)}
+.bkz-panels{margin:0 0 26px;padding:0;list-style:none;counter-reset:pn;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px 18px}
+.bkz-panels li{counter-increment:pn;font:500 clamp(17px,1.4vw,21px)/1.25 var(--serif);color:var(--c-primary);border-top:1px solid var(--c-gold-l);padding-top:8px}
+.bkz-panels li::before{content:counter(pn) " ";color:var(--c-cta)}
+@media (max-width:860px){.bkz-grid{grid-template-columns:1fr}.bkz-cover{max-width:240px}.bkz-panels{grid-template-columns:1fr 1fr}.btn.bkz-btn{width:100%}.fz-peek-big{height:62vw}}
+/* text mask reveal on big headings (scroll-driven where supported; static otherwise) */
+@supports (animation-timeline: view()){@media (prefers-reduced-motion:no-preference){
+  @keyframes srIn{from{clip-path:inset(0 0 100% 0);transform:translateY(24px)}to{clip-path:inset(0 0 0 0);transform:none}}
+  .sr{animation:srIn linear both;animation-timeline:view();animation-range:entry 5% cover 30%}
+}}
+.red .red-title{font-family:var(--serif);font-variant:normal;text-transform:none;letter-spacing:0;font-size:clamp(26px,3vw,44px);font-weight:500}
+.fz-peek-big{margin:0 auto;width:100%}
+.fz-peek-big .pk1{left:4%}.fz-peek-big .pk2{left:0}
+.fz-art{overflow:visible;padding:0 4%}
+.fz-list li > span{display:block}
 
 /* ===== HCW v7.3 TOKENS: the ONE palette file (Simas 12-08). Sampled with PIL (MAXCOVERAGE quantize, 40 colours, k-means 4)
    from img/cover-600.webp (Be The Cause / Healing Childhood Wounds book cover). Only sampled values; AA-checked pairs:
