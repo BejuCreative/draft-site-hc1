@@ -436,3 +436,14 @@
     if (ok) ev('sign_up', { method: f.getAttribute('data-form') });
   }, true);
 })();
+
+/* ---- v7.1: pinned hero. Scroll sets --p (0..1); CSS scales/moves the headline and the booklet. Reduced motion = static. ---- */
+(function () {
+  var s = document.getElementById('top'); if (!s || !s.classList.contains('hx')) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.documentElement.classList.add('hx-live');
+  var raf = 0;
+  function upd() { raf = 0; var r = s.getBoundingClientRect(), span = Math.max(1, r.height - innerHeight), p = Math.min(1, Math.max(0, -r.top / span)); s.style.setProperty('--p', p.toFixed(3)); }
+  window.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
+  upd();
+})();
