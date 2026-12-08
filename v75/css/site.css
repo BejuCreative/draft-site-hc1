@@ -1636,3 +1636,7 @@ main :is(.op,.fz,.red,.unity,.endcta,.close,.mm,.dna,.wow,.which-card.na) :is(a,
 html main .btn.btn{font-size:17px}
 @media (max-width:860px){html main .btn.btn{font-size:clamp(14px,3.9vw,16px)}}
 .rx-art{display:block;width:min(100%,320px);height:auto;margin-top:28px;border-radius:12px;box-shadow:0 30px 60px -36px rgba(22,52,54,.5)}
+/* taste round 2: small labels on dark at AA */
+.footer .foot-brand small,.footer h3{color:var(--c-on-dark)}
+.mm-phase,.mm-phase b{color:var(--c-on-dark)}
+.footer a[href^="mailto"]{overflow-wrap:anywhere}
