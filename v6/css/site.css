@@ -921,12 +921,12 @@ html{scroll-padding-top:calc(var(--hh,90px) + 16px)}
     .js main > section > .wrap{animation:wrapIn linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
   }
 }
-@keyframes secIn{from{transform:translateY(46px) scale(.96);opacity:.55}to{transform:none;opacity:1}}
+@keyframes secIn{from{transform:translateY(46px) scale(.96)}to{transform:none}}
 @keyframes wrapIn{from{transform:translateY(30px)}to{transform:none}}
 /* the little I becomes the wound art: a thin upright bar opens into each picture */
-@keyframes iToArt{from{transform:scaleX(.08) scaleY(.75);opacity:.6}55%{transform:scaleX(.6) scaleY(1.05)}to{transform:none;opacity:1}}
+@keyframes iToArt{from{transform:scaleX(.08) scaleY(.75)}55%{transform:scaleX(.6) scaleY(1.05)}to{transform:none}}
 /* a wound tile turns into the book */
-@keyframes tileToBook{from{transform:scale(.45) rotate(-14deg);opacity:.5}to{transform:none;opacity:1}}
+@keyframes tileToBook{from{transform:scale(.45) rotate(-14deg)}to{transform:none}}
 @media (prefers-reduced-motion:reduce){.bk3d-in,.bk-sweep .sw{animation:none}.bk-sweep{display:none}}
 @media (max-width:760px){.has-sticky.red-live .red-stage{padding-bottom:calc(84px + env(safe-area-inset-bottom))}}
 
