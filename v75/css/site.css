@@ -1560,7 +1560,7 @@ main > section:not(:first-child):not(.red):not(.hz):not(.dna){padding-top:clamp(
 /* taste checker fixes: no scroll-driven text reveals, one h2 size, one button height, visible focus in the header */
 .sr{animation:none!important;clip-path:none!important;transform:none!important}
 main :is(.wq-h,.bkz-h,.hz-h,.px-h,.sx-h,.ax-h,.rx-h,.bx-h,.fz-h,.endcta-h,.h2,.unity-title){font-size:clamp(32px,4.4vw,64px);line-height:1.05}
-@media (max-width:860px){.cnt b{font-size:36px}main .btn{font-size:clamp(14px,3.9vw,16px);padding:12px 14px;white-space:nowrap}}
+@media (max-width:860px){.cnt b{font-size:36px}main .btn{font-size:clamp(14px,3.9vw,16px);padding:12px 14px}}
 .site-header a:focus-visible,.site-header button:focus-visible{outline:2px solid var(--c-on-dark);outline-offset:3px;border-radius:6px}
 /* ===== v7.5 (Simas 12-08 "even crazier"): living colour behind every page, her art in layers, one wow band a page ===== */
 /* slow colour fields + grain, fixed behind the content (transform/opacity only = GPU-cheap) */
@@ -1617,3 +1617,22 @@ main > :is(.op,.fz,.endcta,.close,.wow){background:radial-gradient(38% 34% at 16
 /* self-check: the sister-program card in the site tokens (was plum) */
 .which-card.na{background:linear-gradient(160deg,var(--c-primary),var(--c-primary-d));color:var(--c-bg)}
 .which-card.na h3,.which-card.na .wc-h{color:var(--c-bg)}
+/* taste checker round 2: visible focus everywhere, calmer small text on effects, nothing past 320px */
+main a:focus-visible,main button:focus-visible,main input:focus-visible,main textarea:focus-visible,#stickyCta a:focus-visible{outline:3px solid var(--c-primary);outline-offset:3px}
+main :is(.op,.fz,.red,.unity,.endcta,.close,.mm,.dna,.wow,.which-card.na) :is(a,button):focus-visible{outline-color:var(--c-on-dark)}
+.bx-k,.unity .eyebrow{color:var(--c-bg);text-shadow:0 1px 12px rgba(22,52,54,.9)}
+.about-role{color:var(--c-primary)}
+.skip:not(:focus){left:8px;transform:translateY(-300%)}
+/* manager review fixes (v7.5) */
+.h2-light,main .h2.h2-light,.mm .h2,.mm .h1-page{color:var(--c-bg)}
+.wow-field{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 22%,#000 78%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 22%,#000 78%,transparent 100%)}
+.footer{background:linear-gradient(180deg,var(--c-primary) 0,var(--c-primary-d) 420px)}
+.dna{background:radial-gradient(42% 36% at 50% 55%,#24555b,var(--c-primary))}
+.mm{background:var(--c-primary)}
+@media (min-width:1321px){.site-header .nav .nx{display:list-item}}
+.na .wc-tag{color:var(--c-on-dark)}
+.red-chips li{color:#E4C6AB}.red-chips li.past{opacity:.75}
+@media (max-width:860px){.h3d-s{margin-bottom:8px}.op{padding-top:56px;padding-bottom:56px}}
+html main .btn.btn{font-size:17px}
+@media (max-width:860px){html main .btn.btn{font-size:clamp(14px,3.9vw,16px)}}
+.rx-art{display:block;width:min(100%,320px);height:auto;margin-top:28px;border-radius:12px;box-shadow:0 30px 60px -36px rgba(22,52,54,.5)}

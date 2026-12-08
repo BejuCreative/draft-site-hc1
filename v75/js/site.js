@@ -452,7 +452,7 @@
   var sc = document.getElementById('stickyCta'); if (!sc || !('IntersectionObserver' in window)) return;
   var seen = new Set();
   var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? seen.add(e.target) : seen.delete(e.target); }); sc.classList.toggle('yield', seen.size > 0); }, { rootMargin: '0px 0px -2px 0px' });
-  [].forEach.call(document.querySelectorAll('main a.btn, main button.btn, main form'), function (el) { io.observe(el); });
+  [].forEach.call(document.querySelectorAll('main a.btn, main button.btn, main form, #reduction'), function (el) { io.observe(el); });
 })();
 
 /* ---- v7.3: hero booklet turns toward you with the scroll; inside pages fan out; real counters (30+, 500+).
