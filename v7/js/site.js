@@ -446,3 +446,26 @@
   function upd() { raf = 0; var r = s.getBoundingClientRect(); if (r.bottom < 0) return; var p = Math.min(1, Math.max(0, -r.top / r.height)); img.style.transform = 'translate3d(0,' + (-18 * p).toFixed(1) + 'px,0)'; }
   window.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
 })();
+
+/* ---- v7.3: hero booklet turns toward you with the scroll; inside pages fan out; real counters (30+, 500+).
+   Transform/opacity only. Reduced motion = static. Nothing sits over a button. ---- */
+(function () {
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var root = document.documentElement; root.classList.add('v73-live');
+  var hero = document.getElementById('top'), bk = document.querySelector('.bk3-in'), fz = document.getElementById('booklet'), raf = 0;
+  function clamp(v) { return Math.min(1, Math.max(0, v)); }
+  function upd() {
+    raf = 0; var H = innerHeight;
+    if (hero && bk) { var r = hero.getBoundingClientRect(); if (r.bottom > 0) bk.style.setProperty('--p', clamp(-r.top / (r.height * .8)).toFixed(3)); }
+    if (fz) { var q = fz.getBoundingClientRect(); if (q.top < H && q.bottom > 0) fz.style.setProperty('--f', clamp((H - q.top) / (H * .9)).toFixed(3)); }
+  }
+  addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true }); upd();
+  var cs = [].slice.call(document.querySelectorAll('[data-count]'));
+  if (cs.length && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) return; io.unobserve(e.target);
+      var el = e.target, n = +el.getAttribute('data-count'), t0 = performance.now();
+      (function step(t) { var k = Math.min(1, (t - t0) / 1200); el.textContent = Math.round(n * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); })(t0);
+    }); }, { threshold: .6 });
+    cs.forEach(function (c) { io.observe(c); });
+  }
+})();
