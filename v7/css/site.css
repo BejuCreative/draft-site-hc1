@@ -1420,6 +1420,7 @@ main > section:first-child > .wrap{width:100%}
 .fz-peek-big .pk1{left:4%}.fz-peek-big .pk2{left:0}
 .fz-art{overflow:visible;padding:0 4%}
 .fz-list li > span{display:block}
+#stickyCta.yield{transform:translateY(120%);opacity:0;pointer-events:none}#stickyCta{transition:transform .3s,opacity .3s}
 
 /* ===== HCW v7.3 TOKENS: the ONE palette file (Simas 12-08). Sampled with PIL (MAXCOVERAGE quantize, 40 colours, k-means 4)
    from img/cover-600.webp (Be The Cause / Healing Childhood Wounds book cover). Only sampled values; AA-checked pairs:

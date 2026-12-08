@@ -447,6 +447,14 @@
   window.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
 })();
 
+/* ---- v7.3: the sticky $9.99 bar steps aside while any in-page button or form is on screen (nothing covers a button) ---- */
+(function () {
+  var sc = document.getElementById('stickyCta'); if (!sc || !('IntersectionObserver' in window)) return;
+  var seen = new Set();
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? seen.add(e.target) : seen.delete(e.target); }); sc.classList.toggle('yield', seen.size > 0); }, { rootMargin: '0px 0px -2px 0px' });
+  [].forEach.call(document.querySelectorAll('main a.btn, main button.btn, main form'), function (el) { io.observe(el); });
+})();
+
 /* ---- v7.3: hero booklet turns toward you with the scroll; inside pages fan out; real counters (30+, 500+).
    Transform/opacity only. Reduced motion = static. Nothing sits over a button. ---- */
 (function () {
