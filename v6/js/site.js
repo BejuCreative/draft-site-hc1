@@ -390,3 +390,25 @@
     });
   });
 })();
+
+/* ---- v6: GA4 key events (Judy's GA shows zero key events). Fires ONLY if her gtag is on the page;
+   this draft loads NO GA tag or ID, so the noindex draft never sends data to her property. ---- */
+(function () {
+  function ev(name, params) { if (typeof window.gtag === 'function') window.gtag('event', name, params || {}); }
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null; if (!a) return;
+    var t = a.textContent || '', out = /healingchildhoodwounds\.com/.test(a.href);
+    if (/\$9\.99/.test(t)) {
+      ev('booklet_click', { link_url: a.href });
+      if (out) ev('begin_checkout', { currency: 'USD', value: 9.99, items: [{ item_name: '$9.99 guide' }] });
+    } else if (/\$(395|495)/.test(t) || /healing-childhood-wounds-course|#offer|program\//.test(a.getAttribute('href'))) {
+      ev('program_interest', { program: 'healing_childhood_wounds', price: 395 });
+      if (out) ev('begin_checkout', { currency: 'USD', value: 395, items: [{ item_name: 'Healing Childhood Wounds program' }] });
+    }
+  }, true);
+  document.addEventListener('submit', function (e) {
+    var f = e.target; if (!f || !f.matches || !f.matches('form[data-form]')) return;
+    var ok = [].every.call(f.querySelectorAll('[required]'), function (i) { return i.value.trim() && (i.type !== 'email' || /^\S+@\S+\.\S+$/.test(i.value)); });
+    if (ok) ev('sign_up', { method: f.getAttribute('data-form') });
+  }, true);
+})();
