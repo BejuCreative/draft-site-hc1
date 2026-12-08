@@ -391,6 +391,30 @@
   });
 })();
 
+/* ---- v6 (Judy 12-08): the reduction of the self. Scroll moves the Big I one wound at a time down to the little I, and back.
+   Transform/opacity only; one rect read per frame while on screen. Reduced motion or no JS = the 3 static frames. ---- */
+(function () {
+  var sec = document.getElementById('reduction'); if (!sec) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var root = document.documentElement; root.classList.add('red-live');
+  var K = +sec.getAttribute('data-k'), glyph = sec.querySelector('.red-glyph'),
+      chips = [].slice.call(sec.querySelectorAll('.red-chips li')), caps = [].slice.call(sec.querySelectorAll('.red-cap')),
+      S = [1.0, 0.897, 0.795, 0.693, 0.59, 0.488, 0.385, 0.283, 0.14, 1.0], css = !!(window.CSS && CSS.supports && CSS.supports('animation-timeline: view()')), on = false, cur = -1, raf = 0;
+  function upd() {
+    raf = 0;
+    var r = sec.getBoundingClientRect(), span = Math.max(1, r.height - innerHeight), p = Math.min(1, Math.max(0, -r.top / span)),
+        k = Math.min(K - 1, Math.floor(p * K));
+    if (k === cur) return; cur = k;
+    if (!css) glyph.style.transform = 'scale(' + S[k] + ')';
+    chips.forEach(function (c, i) { c.classList.toggle('on', i + 1 === k); c.classList.toggle('past', i + 1 < k); });
+    caps.forEach(function (c, i) { c.classList.toggle('on', i === k); });
+    sec.classList.toggle('is-little', k === K - 2); sec.classList.toggle('is-back', k === K - 1);
+  }
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { on = es[0].isIntersecting; if (on) upd(); }).observe(sec); else on = true;
+  window.addEventListener('scroll', function () { if (on && !raf) raf = requestAnimationFrame(upd); }, { passive: true });
+  upd();
+})();
+
 /* ---- v6: GA4 key events (Judy's GA shows zero key events). Fires ONLY if her gtag is on the page;
    this draft loads NO GA tag or ID, so the noindex draft never sends data to her property. ---- */
 (function () {
