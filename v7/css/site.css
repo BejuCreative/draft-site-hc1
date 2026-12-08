@@ -1152,3 +1152,93 @@ html{scroll-padding-top:calc(var(--hh,90px) + 16px)}
 }
 @media (max-width:380px){.hx-h{font-size:clamp(38px,12.8vw,50px)}.hx-cover{width:112px}}
 @media (max-width:480px){#stickyCta .sc-alt{display:none}#stickyCta .btn{flex:1}}
+
+/* ===== v7.2 (Simas 12-08, 3rd note): ivory + deep plum + frost blue. Calm editorial hero. Sane layers. ===== */
+:root{--ivory:#FBF8F2;--dplum:#3A0F24;--dplum2:#561a36;--frost:#BFDDF0;--frost2:#7FB3D8;--frost-ink:#0f3550}
+
+/* header: logo left, 4 links, one pill. Below 1280 the menu button takes the links. Nothing overlaps. */
+.site-header{background:var(--dplum);display:flex;align-items:center;gap:24px;flex-wrap:nowrap}
+.site-header .brand{flex:none}
+.site-header .brand-logo{width:52px;height:52px}
+.site-header .brand-text small{font-size:11px;letter-spacing:.14em;color:#d9c3a5}
+.site-header .brand-text b{font-size:24px;color:var(--ivory)}
+.hdr-buy{order:3;margin-left:0}
+.site-header .nav{order:2;margin-left:auto}
+.site-header .nav-toggle{order:4}
+.hdr-buy .hb-p{background:var(--frost-ink)}
+.hdr-buy{background:linear-gradient(180deg,#eaf4fb,var(--frost))}
+@media (min-width:1321px){
+  .site-header .nav .nx{display:none}
+  .site-header .nav ul{flex-wrap:nowrap;gap:0 26px}
+  .site-header .nav a{white-space:nowrap;color:#f4ece4;font-size:15px}
+  .site-header .nav a.nav-cta{display:none}
+}
+@media (max-width:1320px){
+  .site-header .nav-toggle{display:block}
+  .site-header .nav{position:fixed;inset:0 0 auto 0;top:var(--hh,80px);margin:0;background:var(--ivory);padding:18px var(--gut) 28px;border-bottom:1px solid rgba(58,15,36,.2);transform:translateY(-12px);opacity:0;visibility:hidden;transition:.3s;max-height:calc(100vh - 80px);overflow:auto}
+  .nav-open .site-header .nav,.site-header.nav-open .nav,.nav-open .nav{transform:none;opacity:1;visibility:visible}
+  .site-header .nav ul{flex-direction:column;gap:4px}
+  .site-header .nav a{display:block;font-size:19px;padding:10px 0;color:var(--dplum)}
+  .hdr-buy{margin-left:auto}
+}
+@media (max-width:560px){.site-header{gap:10px}}
+
+/* hero: ivory, one big sentence-case serif line, her portrait. */
+.hz{background:var(--ivory);color:var(--dplum);position:relative;z-index:0}
+.hz-grid{max-width:1320px;margin:0 auto;padding:clamp(28px,5vw,72px) var(--gut) clamp(32px,5vw,72px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,88px);align-items:center;min-height:calc(100svh - var(--hh,80px))}
+.hz-k{margin:0 0 18px;font:600 13px/1.4 var(--body);letter-spacing:.12em;text-transform:uppercase;color:#7a4a5e}
+.hz-h{margin:0;font:500 clamp(48px,6.6vw,104px)/1.0 "Cormorant Garamond",Georgia,serif;letter-spacing:-.01em;color:var(--dplum)}
+.hz-l{display:block}
+.hz-s{margin:22px 0 0;max-width:36ch;font:400 clamp(18px,1.5vw,22px)/1.5 var(--body);color:#4b3540}
+.hz-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:30px}
+.btn.hz-buy,.btn.fz-buy{background:var(--dplum);color:#fff;border:0;min-height:60px;padding:16px 30px;font-size:18px;box-shadow:none}
+.btn.hz-buy:hover{background:var(--dplum2)}
+.hz-alt{font:600 16px/1.3 var(--body);color:var(--dplum);text-underline-offset:4px}
+.hz-fig{margin:0;position:relative;border-radius:6px;overflow:hidden;aspect-ratio:4/5;max-height:78svh;justify-self:end;width:100%;max-width:520px}
+.hz-img{width:100%;height:calc(100% + 24px);object-fit:cover;object-position:72% 22%;display:block;will-change:transform}
+@keyframes hzRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hz-l{animation:hzRise .9s cubic-bezier(.2,.7,.2,1) both}.hz-l+.hz-l{animation-delay:.12s}
+.hz-s{animation:hzRise .9s .24s cubic-bezier(.2,.7,.2,1) both}
+@media (max-width:860px){
+  .hz-grid{grid-template-columns:1fr;min-height:0;gap:22px;padding-top:22px;padding-bottom:28px}
+  .hz-h{font-size:clamp(44px,12.4vw,64px)}
+  .hz-k{font-size:11.5px;margin-bottom:12px}
+  .hz-s{font-size:17px;margin-top:14px}
+  .hz-cta{margin-top:18px}
+  .btn.hz-buy{width:100%;min-height:56px;font-size:17px;padding:14px 16px}
+  .hz-fig{justify-self:stretch;max-width:none;aspect-ratio:4/4.4;max-height:none}
+}
+
+/* booklet: deep plum band, frost accent, big cover that settles into place */
+.fz{background:radial-gradient(90% 120% at 15% 40%,#4b1530 0,var(--dplum) 60%,#2a0a1a 100%);color:#f6eef2;padding:clamp(56px,8vw,128px) var(--gut);position:relative;z-index:0}
+.fz-grid{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,6vw,96px);align-items:center}
+.fz-art{position:relative;z-index:0}
+.fz-cover{position:relative;z-index:0;width:100%;max-width:580px;height:auto;border-radius:14px;box-shadow:0 0 0 1px rgba(191,221,240,.35),0 50px 90px -40px rgba(0,0,0,.8);transform:rotate(-2deg)}
+.fz-copy{position:relative;z-index:1}
+.fz-k{margin:0 0 14px;font:600 13px/1.4 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--frost)}
+.fz-h{margin:0;font:500 clamp(38px,5vw,76px)/1.04 "Cormorant Garamond",Georgia,serif;color:#fff}
+.fz-s{margin:16px 0 0;font:400 clamp(18px,1.5vw,21px)/1.5 var(--body);color:#e7d9e0}
+.fz-price{margin:26px 0 14px;font:500 clamp(72px,8vw,120px)/1 "Cormorant Garamond",Georgia,serif;color:var(--frost)}
+.btn.fz-buy{background:linear-gradient(180deg,#eaf4fb,var(--frost));color:var(--frost-ink);font-weight:700}
+.btn.fz-buy:hover{background:#fff}
+@supports (animation-timeline: view()){
+  @media (prefers-reduced-motion:no-preference){
+    @keyframes fzSettle{from{transform:rotate(-9deg) translateY(40px) scale(.94)}to{transform:rotate(-2deg)}}
+    .fz-cover{animation:fzSettle linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
+  }
+}
+@media (max-width:860px){.fz-grid{grid-template-columns:1fr}.fz-art{max-width:420px;margin:0 auto}.btn.fz-buy{width:100%}}
+
+/* frost accent elsewhere; the old pink hero rules are unused (.hx gone) */
+.wt{background:var(--dplum)}
+.wt-h{color:var(--frost)}
+.bx-btn.btn{background:linear-gradient(180deg,#eaf4fb,var(--frost));color:var(--frost-ink)}
+@media (prefers-reduced-motion:reduce){.hz-l,.hz-s{animation:none}.hz-img{transform:none!important}}
+.fz{background:var(--dplum)}
+.wt{background:var(--ivory);color:var(--dplum)}
+.wt-h{color:var(--dplum)}
+.wt-l{color:#4b3540}
+.wt-s{color:#7a4a5e}
+@media (max-width:1320px){.site-header .nav-toggle{margin-left:8px}}
+#stickyCta .btn{background:var(--dplum);color:#fff}
+.hz-grid{min-height:min(calc(100svh - var(--hh,80px)),860px)}

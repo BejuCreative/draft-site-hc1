@@ -437,13 +437,12 @@
   }, true);
 })();
 
-/* ---- v7.1: pinned hero. Scroll sets --p (0..1); CSS scales/moves the headline and the booklet. Reduced motion = static. ---- */
+/* ---- v7.2: calm hero. Headline lines rise in on load (CSS); the portrait drifts up to 18px with the scroll.
+   Nothing pins, nothing dims, nothing covers a button. Reduced motion = static. ---- */
 (function () {
-  var s = document.getElementById('top'); if (!s || !s.classList.contains('hx')) return;
+  var s = document.getElementById('top'); if (!s || !s.classList.contains('hz')) return;
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  document.documentElement.classList.add('hx-live');
-  var raf = 0;
-  function upd() { raf = 0; var r = s.getBoundingClientRect(), span = Math.max(1, r.height - innerHeight), p = Math.min(1, Math.max(0, -r.top / span)); s.style.setProperty('--p', p.toFixed(3)); }
+  var img = s.querySelector('.hz-img'), raf = 0;
+  function upd() { raf = 0; var r = s.getBoundingClientRect(); if (r.bottom < 0) return; var p = Math.min(1, Math.max(0, -r.top / r.height)); img.style.transform = 'translate3d(0,' + (-18 * p).toFixed(1) + 'px,0)'; }
   window.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
-  upd();
 })();
