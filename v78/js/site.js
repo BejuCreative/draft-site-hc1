@@ -67,10 +67,11 @@
   var ticking = false;
   function onScroll() {
     ticking = false;
+    var fxs = fxRead();   // v78: all reads before any write
     var y = window.scrollY, max = root.scrollHeight - window.innerHeight;
     root.classList.toggle('is-scrolled', y > 40);
     if (bar) bar.style.setProperty('--p', max > 0 ? (y / max).toFixed(4) : 0);
-    bigiUpdate(); mmUpdate(); fxUpdate();
+    fxWrite(fxs); bigiUpdate(); mmUpdate();
   }
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   var toggle = $('#navToggle');
@@ -119,10 +120,10 @@
 
   /* ---- 1. v78 hero: living silk (WebGL1) in the v5 hero colours, cream cloth, gold sheen, a teal + terra ribbon.
      Starts after load, low resolution, pauses off screen / hidden tab / pause button; a slow device keeps one still frame. ---- */
-  var silk = $('#heroSilk');
+  var silk = $('#heroSilk'), silkStill = null;
   if (silk) (function () {
     var hero = silk.parentNode, pauseBtn = $('#silkPause'), gl, prog, U = {}, raf = 0, inView = true, userPaused = false, alive = false;
-    var t0 = 0, lastT = 0, slowN = 0, frames = 0, scale = mobile ? .5 : .55;
+    var tS = 0, lastT = 0, avg = 16.7, slowN = 0, frames = 0, scale = mobile ? .5 : .55;
     var m = [.72, .5], mt = [.72, .5], rp = [.72, .5, 9], sc = 0, intro = 1;
     silk.__frames = 0;
     var VS = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
@@ -139,14 +140,14 @@
       ' vec2 dm=p-m;h+=.5*exp(-dot(dm,dm)*5.);return h;}',
       'void main(){vec2 uv=gl_FragCoord.xy/R;vec2 p=sp(uv),m=sp(M),e=vec2(.012,0.);vec3 rp=vec3(sp(P.xy),P.z);',
       ' float h=H(p,m,rp),hx=H(p+e,m,rp),hy=H(p+e.yx,m,rp);',
-      ' vec2 cd=(uv-C.xy)*vec2(R.x/R.y,1.);float calm=C.w*smoothstep(C.z,C.z*.35,length(cd));',
+      ' vec2 cd=(uv-C.xy)*vec2(R.x/R.y,1.);float calm=C.w*(1.-smoothstep(C.z*.35,C.z,length(cd)));',
       ' float k=(1.-calm*.75)*(1.+I*1.6+S*1.2)*.15;',
       ' vec3 n=normalize(vec3(-(hx-h)/e.x*k,-(hy-h)/e.x*k,1.));vec3 L=normalize(vec3(-.45,.55,.75));',
       ' float df=clamp(dot(n,L)*1.15-.05,0.,1.);vec3 rf=reflect(-L,n);float sh=pow(max(rf.z,0.),30.),br=pow(max(rf.z,0.),5.);',
       ' vec3 cream=vec3(.969,.941,.902),c2=vec3(.906,.835,.741),hi=vec3(1.,.992,.965),gl=vec3(.91,.77,.56);',
       ' vec3 col=mix(c2,cream,df);col=mix(col,hi,br*.35)+gl*sh*.22*(1.-calm*.6);',
-      ' float y=.2+.42*uv.x+.07*sin(uv.x*5.+T*.25+S*3.);float rb=RB*smoothstep(.075,.055,abs(uv.y-y))*smoothstep(.42,.62,uv.x);',
-      ' float y2=y-.11;float rb2=RB*smoothstep(.03,.018,abs(uv.y-y2))*smoothstep(.5,.72,uv.x);',
+      ' float y=.2+.42*uv.x+.07*sin(uv.x*5.+T*.25+S*3.);float rb=RB*(1.-smoothstep(.055,.075,abs(uv.y-y)))*smoothstep(.42,.62,uv.x);',
+      ' float y2=y-.11;float rb2=RB*(1.-smoothstep(.018,.03,abs(uv.y-y2)))*smoothstep(.5,.72,uv.x);',
       ' vec3 teal=vec3(.137,.278,.298)*(.55+.75*df)+vec3(.91,.77,.56)*(sh*.9+br*.18);',
       ' vec3 terra=vec3(.69,.333,.224)*(.6+.6*df)+vec3(1.,.85,.6)*sh*.7;',
       ' col=mix(col,teal,rb);col=mix(col,terra,rb2*(1.-rb));',
@@ -175,9 +176,8 @@
       gl.uniform4f(U.C, wide ? .26 : .5, .5, wide ? .62 : 3, wide ? 1 : .3);
       gl.uniform1f(U.RB, wide ? 1 : 0);
     }
-    function draw(t) {
-      if (!t0) t0 = t;
-      var s = (t - t0) / 1000;
+    function draw() {
+      var s = tS;
       intro = Math.max(0, 1 - s / 2.6); intro = intro * intro * (3 - 2 * intro);
       m[0] += (mt[0] - m[0]) * .06; m[1] += (mt[1] - m[1]) * .06; rp[2] += 1 / 60;
       var r = hero.getBoundingClientRect(); sc = clamp(-r.top / Math.max(r.height, 1), 0, 1);
@@ -188,10 +188,10 @@
     }
     function tick(t) {
       raf = 0; if (!alive) return;
-      if (lastT) { var dt = t - lastT; slowN = dt > 45 ? slowN + 1 : Math.max(0, slowN - 1); }
-      lastT = t; draw(t);
-      /* a device that can't keep up: smaller first, then one still frame */
-      if (slowN > 40) { slowN = 0; if (scale > .3) { scale = .3; size(); } else { silk.dataset.state = 'still'; alive = false; return; } }
+      if (lastT) { var dt = Math.min(t - lastT, 100); tS += Math.min(dt, 50) / 1000; avg += (dt - avg) * .05; slowN = avg > 26 ? slowN + 1 : 0; }
+      lastT = t; draw();
+      /* a device that can't keep up (rolling average under ~38 fps for ~1.5 s): smaller first, then one still frame */
+      if (slowN > 45) { slowN = 0; if (scale > .3) { scale = .3; size(); avg = 16.7; } else { silk.dataset.state = 'still'; alive = false; return; } }
       raf = requestAnimationFrame(tick);
     }
     function want() { return gl && !reduce && inView && !userPaused && !d.hidden && silk.dataset.state !== 'still'; }
@@ -204,8 +204,9 @@
       if (!init()) return;
       silk.classList.add('on');
       silk.addEventListener('webglcontextlost', function (e) { e.preventDefault(); alive = false; cancelAnimationFrame(raf); silk.classList.remove('on'); silk.dataset.state = 'css'; gl = null; });
-      window.addEventListener('resize', function () { size(); if (!alive && gl) draw(performance.now()); });
-      if (reduce) { draw(0); silk.dataset.state = 'still'; return; }   // calm: one still frame of cloth, nothing moves
+      window.addEventListener('resize', function () { if (!gl) return; size(); if (!alive) draw(); });   // same frozen frame, new size
+      silkStill = function () { sync(); if (gl) { draw(); silk.dataset.state = 'still'; } };
+      if (reduce) { draw(); silk.dataset.state = 'still'; return; }   // calm: one still frame of cloth, nothing moves
       onScreen(hero, function (v) { inView = v; sync(); });
       d.addEventListener('visibilitychange', sync);
       if (pauseBtn) {
@@ -235,7 +236,7 @@
   if (veil) {
     var unveil = function () { veil.remove(); root.classList.remove('veil-run'); };
     if (!root.classList.contains('veil-run')) unveil();
-    else setTimeout(unveil, Math.max(0, 1900 - performance.now()));   // the head script started it at first paint
+    else { $('.veil-b', veil).addEventListener('animationend', function (e) { if (e.animationName === 'veildown') unveil(); }); setTimeout(unveil, 3200); }
   }
   /* book tilt follows the pointer (desktop) */
   var tilt = $('#bookTilt');
@@ -253,12 +254,22 @@
   function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
   /* progress 0 when the element's top is at a*screen, 1 at b*screen */
   function prog(r, a, b) { var vh = window.innerHeight; return clamp((a * vh - r.top) / ((a - b) * vh), 0, 1); }
+  /* where a moved child sits in the layout: its still parent's box + offsetTop (offsets ignore transforms) */
+  function lay(el, par, pr) { var t = pr.top + el.offsetTop - par.offsetTop; return { top: t, bottom: t + el.offsetHeight }; }
   function near(r) { var vh = window.innerHeight; return r.bottom > -vh * .3 && r.top < vh * 1.3; }
-  function fxUpdate() {
-    var st = FX.map(function (f) { return f.read(); });
-    FX.forEach(function (f, i) { if (st[i]) f.write(st[i]); });
-  }
+  function fxRead() { return FX.map(function (f) { return f.read(); }); }
+  function fxWrite(st) { FX.forEach(function (f, i) { if (st[i]) f.write(st[i]); }); }
+  function fxUpdate() { fxWrite(fxRead()); }
   if (!reduce) root.classList.add('fx');
+  var mqR = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)');
+  if (mqR && mqR.addEventListener) mqR.addEventListener('change', function (e) {
+    if (!e.matches || reduce) return;
+    reduce = true; root.classList.remove('fx'); FX.length = 0;
+    $$('.ds-cover, .ds-leaf').forEach(function (el) { el.style.transform = ''; el.classList.remove('is-back'); });
+    $$('.gps-dot').forEach(function (g) { g.setAttribute('transform', 'translate(200 150)'); });
+    var gm = $('.gps-meet'); if (gm) { gm.style.opacity = 1; gm.style.transform = ''; }
+    if (silkStill) silkStill();
+  });
 
   /* 2a. Encode -> Decode -> Recode: a gold thread runs through the three steps; each one lights up and its word decodes from DNA letters */
   var flow = $('#flow');
@@ -311,7 +322,7 @@
   /* ---- 2. wounds have a GPS: two wounds find each other (v78: driven by the scroll, then they detonate) ---- */
   var gs = $('#gpsSvg');
   if (gs && !reduce) {
-    var gfig = $('#gps'), pa = $('#gpsA'), pb = $('#gpsB'), la = pa.getTotalLength(), lb = pb.getTotalLength();
+    var gfig = $('#gps'), pa = $('#gpsA'), pb = $('#gpsB'), lenA = pa.getTotalLength(), lenB = pb.getTotalLength();
     var da = $('.gps-dot.a', gs), db = $('.gps-dot.b', gs), meet = $('.gps-meet', gs), trails = $$('.gps-trail', gs);
     var rings = $$('.gps-blast circle', gs), rays = $('.gps-blast path', gs), blasted = false;
     onScreen(gfig, function (v) { gfig.classList.toggle('is-on', v); });
@@ -319,7 +330,7 @@
       read: function () { var r = gfig.getBoundingClientRect(); return near(r) && { p: prog(r, .85, .12) }; },
       write: function (o) {
         var e = ease(seg(o.p, 0, .6)), bm = seg(o.p, .6, .95);
-        var A = pa.getPointAtLength(la * e), B = pb.getPointAtLength(lb * e);
+        var A = pa.getPointAtLength(lenA * e), B = pb.getPointAtLength(lenB * e);
         da.setAttribute('transform', 'translate(' + A.x.toFixed(1) + ' ' + A.y.toFixed(1) + ')');
         db.setAttribute('transform', 'translate(' + B.x.toFixed(1) + ' ' + B.y.toFixed(1) + ')');
         trails.forEach(function (t) { t.style.strokeDashoffset = (1 - e).toFixed(4); });
@@ -327,7 +338,7 @@
         meet.style.transform = 'scale(' + (0.4 + bm * 1.6 + (e > .9 ? .3 : 0)).toFixed(3) + ')';
         rings.forEach(function (c, k) { var q = clamp(bm * 1.25 - k * .12, 0, 1); c.style.transform = 'scale(' + (1 + q * (2.2 + k * 1.3)).toFixed(3) + ')'; c.style.opacity = q > 0 ? (1 - q).toFixed(3) : 0; });
         rays.style.opacity = bm > 0 ? (1 - bm).toFixed(3) : 0; rays.style.transform = 'scale(' + (1 + bm * 1.6).toFixed(3) + ')';
-        if (bm > 0 && !blasted) { blasted = true; gfig.classList.remove('blast'); void gfig.offsetWidth; gfig.classList.add('blast'); }
+        if (bm > 0 && !blasted) { blasted = true; gfig.classList.add('blast'); }
         else if (bm === 0 && blasted) { blasted = false; gfig.classList.remove('blast'); }
       }
     });
@@ -340,7 +351,7 @@
     FX.push({
       read: function () {
         var r = chg.getBoundingClientRect(); if (!near(r)) return false;
-        return { wide: window.innerWidth > 860, p: prog(r, 1, .42), ps: cards.map(function (c) { return prog(c.getBoundingClientRect(), 1.02, .62); }) };
+        return { wide: window.innerWidth > 860, p: prog(r, 1, .42), ps: cards.map(function (c) { return prog(lay(c, chg, r), 1.02, .62); }) };
       },
       write: function (o) {
         cards.forEach(function (c, i) {
@@ -367,7 +378,7 @@
     var items = $$('#toolsGrid > li');
     onScreen(tg, function (v) { tg.classList.toggle('is-on', v); });
     FX.push({
-      read: function () { var r = tg.getBoundingClientRect(); return near(r) && { ps: items.map(function (li) { return prog(li.getBoundingClientRect(), 1.04, .7); }) }; },
+      read: function () { var r = tg.getBoundingClientRect(); return near(r) && { ps: items.map(function (li) { return prog(lay(li, tg, r), 1.04, .7); }) }; },
       write: function (o) { items.forEach(function (li, i) { li.style.setProperty('--fe', ease(o.ps[i]).toFixed(4)); }); }
     });
   })();

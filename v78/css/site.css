@@ -1142,12 +1142,12 @@ html{scroll-padding-top:calc(var(--hh,90px) + 16px)}
 .fx .ds-page{z-index:1}
 .fx .ds-page::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,246,216,.75) 50%,transparent 65%);transform:translateX(calc((var(--e,1) * 2.4 - 1.2) * 100%));pointer-events:none}
 
-/* 3. GPS: radar sweep, glowing trails, the meeting detonates */
+/* 3. GPS (moving parts stop within 5 s, WCAG 2.2.2): radar sweep, glowing trails, the meeting detonates */
 .gps{overflow:hidden;position:relative}
 .gps-trail{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:0;filter:drop-shadow(0 0 4px rgba(232,196,143,.8))}
 .gps-trail.a{stroke:#E8C48F}.gps-trail.b{stroke:#e9a07f}
 .gps-radar{transform-origin:200px 150px;opacity:0}
-.fx .gps-radar{opacity:1;animation:radar 4.5s linear infinite;animation-play-state:paused}
+.fx .gps-radar{opacity:1;animation:radar 4.5s linear 1 both;animation-play-state:paused}
 .fx .gps.is-on .gps-radar{animation-play-state:running}
 @keyframes radar{to{transform:rotate(360deg)}}
 .gps-blast circle{stroke:#E8C48F;stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center}
@@ -1173,7 +1173,7 @@ html{scroll-padding-top:calc(var(--hh,90px) + 16px)}
 .fx .t76-grid>li{transform-origin:50% 0;transform:translateY(calc((1 - var(--fe,1)) * 80px)) rotateX(calc((1 - var(--fe,1)) * 64deg));will-change:transform}
 .fx .t76-n{transform:scale(calc(1 + (1 - var(--fe,1)) * 2.4));transform-origin:100% 0;color:rgba(207,150,101,calc(.12 + (1 - var(--fe,1)) * .7))}
 .t76-li-best{position:relative;border-radius:25px}
-.fx .t76-li-best::before{content:"";position:absolute;inset:-3px;border-radius:25px;background:conic-gradient(from var(--ang),#23474C 0deg,#E8C48F 60deg,#B05539 110deg,#23474C 170deg,#23474C 200deg,#E8C48F 260deg,#23474C 330deg);animation:edge 4s linear infinite;animation-play-state:paused}
+.fx .t76-li-best::before{content:"";position:absolute;inset:-3px;border-radius:25px;background:conic-gradient(from var(--ang),#23474C 0deg,#E8C48F 60deg,#B05539 110deg,#23474C 170deg,#23474C 200deg,#E8C48F 260deg,#23474C 330deg);animation:edge 4s linear 1;animation-play-state:paused}
 .fx .t76-grid.is-on .t76-li-best::before{animation-play-state:running}
 .t76-li-best>.t76{position:relative;z-index:1}
 @keyframes edge{to{--ang:360deg}}
