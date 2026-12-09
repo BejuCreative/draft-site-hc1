@@ -458,7 +458,7 @@
   var t = document.getElementById('consult'); if (!t) return;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, timer = 0;
   function px(v) { return parseFloat(v) || 0; }
-  function off() { return t.getBoundingClientRect().top - Math.max(px(getComputedStyle(t).scrollMarginTop), px(getComputedStyle(document.documentElement).scrollPaddingTop)); }
+  function off() { return t.getBoundingClientRect().top - px(getComputedStyle(t).scrollMarginTop) - px(getComputedStyle(document.documentElement).scrollPaddingTop); }
   function go() { t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }
   function stop() { clearTimeout(timer); timer = 0; ['wheel', 'touchstart', 'keydown'].forEach(function (k) { window.removeEventListener(k, stop); }); }
   document.addEventListener('click', function (e) {
