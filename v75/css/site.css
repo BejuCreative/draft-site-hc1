@@ -1666,3 +1666,7 @@ html main .btn.btn{font-size:17px}
   .btn.hv-buy{margin-top:10px;min-height:48px;font-size:14.5px;padding:10px 12px}
 }
 @media (max-width:860px){main > section.hv:first-child{min-height:0;padding-bottom:28px}}
+/* 12-09: the Big I / little I always in the serif, so the sans capital I never reads as an "l" */
+.bi{font-family:var(--serif);font-style:normal;font-weight:600}
+/* 12-09: sticky $9.99 bar fits a 320px phone (was clipping "$9.99") */
+@media (max-width:360px){#stickyCta{padding-left:10px;padding-right:10px}#stickyCta .btn{font-size:13.5px;padding:10px 8px;min-width:0;white-space:normal;line-height:1.2}}
