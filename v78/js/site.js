@@ -24,7 +24,7 @@
   /* a canvas loop that only runs while its element is on screen */
   function loop(el, draw) {
     var on = false, raf = 0, seen = false;
-    function tick(t) { draw(t); if (on) raf = requestAnimationFrame(tick); }
+    function tick(t) { if (reduce) { on = false; return; } draw(t); if (on) raf = requestAnimationFrame(tick); }   // v78: also stops if Reduce Motion is switched on
     function sync() {
       var go = seen && !d.hidden;
       if (go && !on) { on = true; raf = requestAnimationFrame(tick); }
@@ -179,7 +179,6 @@
     function draw() {
       var s = tS;
       intro = Math.max(0, 1 - s / 2.6); intro = intro * intro * (3 - 2 * intro);
-      m[0] += (mt[0] - m[0]) * .06; m[1] += (mt[1] - m[1]) * .06; rp[2] += 1 / 60;
       var r = hero.getBoundingClientRect(); sc = clamp(-r.top / Math.max(r.height, 1), 0, 1);
       gl.uniform2f(U.R, silk.width, silk.height); gl.uniform1f(U.T, s); gl.uniform1f(U.S, sc); gl.uniform1f(U.I, reduce ? 0 : intro);
       gl.uniform2f(U.M, m[0], m[1]); gl.uniform3f(U.P, rp[0], rp[1], rp[2]);
@@ -189,7 +188,7 @@
     function tick(t) {
       raf = 0; if (!alive) return;
       if (lastT) { var dt = Math.min(t - lastT, 100); tS += Math.min(dt, 50) / 1000; avg += (dt - avg) * .05; slowN = avg > 26 ? slowN + 1 : 0; }
-      lastT = t; draw();
+      lastT = t; m[0] += (mt[0] - m[0]) * .06; m[1] += (mt[1] - m[1]) * .06; rp[2] += 1 / 60; draw();
       /* a device that can't keep up (rolling average under ~38 fps for ~1.5 s): smaller first, then one still frame */
       if (slowN > 45) { slowN = 0; if (scale > .3) { scale = .3; size(); avg = 16.7; } else { silk.dataset.state = 'still'; alive = false; return; } }
       raf = requestAnimationFrame(tick);
@@ -255,7 +254,7 @@
   /* progress 0 when the element's top is at a*screen, 1 at b*screen */
   function prog(r, a, b) { var vh = window.innerHeight; return clamp((a * vh - r.top) / ((a - b) * vh), 0, 1); }
   /* where a moved child sits in the layout: its still parent's box + offsetTop (offsets ignore transforms) */
-  function lay(el, par, pr) { var t = pr.top + el.offsetTop - par.offsetTop; return { top: t, bottom: t + el.offsetHeight }; }
+  function lay(el, par, pr) { var t = pr.top + el.offsetTop - (el.offsetParent === par ? par.clientTop * -1 : par.offsetTop); return { top: t, bottom: t + el.offsetHeight }; }
   function near(r) { var vh = window.innerHeight; return r.bottom > -vh * .3 && r.top < vh * 1.3; }
   function fxRead() { return FX.map(function (f) { return f.read(); }); }
   function fxWrite(st) { FX.forEach(function (f, i) { if (st[i]) f.write(st[i]); }); }
