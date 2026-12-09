@@ -18,8 +18,8 @@
 <link rel="preload" href="img/intro-poster.webp" as="image" fetchpriority="high">
 <link rel="preload" href="fonts/cinzel.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=78a">
-<script>document.documentElement.className+=' js';</script>
+<link rel="stylesheet" href="css/site.css?v=78b">
+<script>document.documentElement.className+=' js'+(location.hash||matchMedia('(prefers-reduced-motion: reduce)').matches?'':' veil-run');</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[
 {"@type":"Person","@id":"#judy","name":"Dr. Judy Rosenberg","jobTitle":"Licensed Clinical Psychologist","hasCredential":{"@type":"EducationalOccupationalCredential","credentialCategory":"license","name":"California License # PSY14817"},"worksFor":{"@id":"#phc"},"sameAs":["https://www.youtube.com/@drjudywtf8793","https://www.instagram.com/drjudyrosenberg/","https://www.facebook.com/drjudyrosenberg","https://www.linkedin.com/in/dr-judy-rosenberg-5239277","https://www.tiktok.com/@h2fpod","https://psychologicalhealingcenter.com","https://www.healingnarcissisticwounds.com"]},
 {"@type":"Organization","@id":"#phc","name":"Psychological Healing Center","url":"https://psychologicalhealingcenter.com","founder":{"@id":"#judy"},"areaServed":["Sherman Oaks","Beverly Hills","Bel Air","Westwood"]},
@@ -46,6 +46,7 @@
 </svg>
 
 <div class="progress" aria-hidden="true"><i></i></div>
+<div class="veil" id="veil" aria-hidden="true"><div class="veil-h veil-t"></div><div class="veil-h veil-b"></div><i class="veil-seam"></i><svg class="veil-tri" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="32" cy="24" r="14" pathLength="1"/><circle cx="24" cy="38" r="14" pathLength="1"/><circle cx="40" cy="38" r="14" pathLength="1"/></g></svg></div>
 
 <header class="site-header" id="siteHeader">
   <a class="brand" href="#top">
@@ -74,7 +75,8 @@
 
 <!-- 1. HERO (Judy 12-09): motto, Be the Cause line, big title, then her video -->
 <section class="hero h76" id="top" aria-labelledby="heroTitle">
-  <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
+  <canvas class="hero-canvas hero-silk" id="heroSilk" aria-hidden="true" data-state="css"></canvas>
+  <button class="silk-pause" id="silkPause" type="button" aria-pressed="false" hidden><span class="sr-only">Pause the moving background</span><i aria-hidden="true"></i></button>
   <div class="wrap h76-grid">
     <div class="h76-copy">
       <p class="h76-motto"><span>Decode your past &hellip;</span> <span>Recode your future<sup>&reg;</sup></span></p>
@@ -394,6 +396,6 @@
   <a class="dock-consult" href="#consult"><span>Book your first consult</span><b>$295</b></a>
   <a class="dock-call" href="tel:+13106517644"><svg aria-hidden="true"><use href="#i-phone"/></svg><span class="dock-cn">Call now</span><span class="dock-num">310-651-7644</span></a>
 </div>
-<script src="js/site.js?v=78a" defer></script>
+<script src="js/site.js?v=78b" defer></script>
 </body>
 </html>
