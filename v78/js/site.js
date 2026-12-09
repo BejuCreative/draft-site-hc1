@@ -128,7 +128,7 @@
     silk.__frames = 0;
     var VS = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
     var FS = [
-      'precision mediump float;',
+      '#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif',
       'uniform vec2 R;uniform float T,S,I,RB;uniform vec2 M;uniform vec3 P;uniform vec4 C;',
       'vec2 sp(vec2 uv){vec2 p=vec2(uv.x*R.x/R.y,uv.y)*1.7;float c=.88,s=.47;return vec2(c*p.x-s*p.y,s*p.x+c*p.y);}',
       'float H(vec2 p,vec2 m,vec3 rp){float a=T*.2+S*2.4+I*1.4;',
@@ -194,7 +194,7 @@
       var s = tS;
       intro = Math.max(0, 1 - s / 2.6); intro = intro * intro * (3 - 2 * intro);
       var r = hero.getBoundingClientRect(); sc = clamp(-r.top / Math.max(r.height, 1), 0, 1);
-      gl.uniform2f(U.R, silk.width, silk.height); gl.uniform1f(U.T, s); gl.uniform1f(U.S, sc); gl.uniform1f(U.I, reduce ? 0 : intro);
+      gl.uniform2f(U.R, silk.width, silk.height); gl.uniform1f(U.T, s % 600); gl.uniform1f(U.S, sc); gl.uniform1f(U.I, reduce ? 0 : intro);
       gl.uniform2f(U.M, m[0], m[1]); gl.uniform3f(U.P, rp[0], rp[1], rp[2]);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       silk.__frames = ++frames;
