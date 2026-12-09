@@ -1150,11 +1150,11 @@ html{scroll-padding-top:calc(var(--hh,90px) + 16px)}
 .fx .gps-radar{opacity:1;animation:radar 4.5s linear infinite;animation-play-state:paused}
 .fx .gps.is-on .gps-radar{animation-play-state:running}
 @keyframes radar{to{transform:rotate(360deg)}}
-.gps-boom circle{stroke:#E8C48F;stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center}
-.gps-boom circle:nth-child(2){stroke:#e9a07f}.gps-boom circle:nth-child(3){stroke:#fff6d8;stroke-width:1.2}
-.gps-boom path{stroke:#fff6d8;stroke-width:2;opacity:0;transform-box:view-box;transform-origin:200px 150px}
-.fx .gps.boom{animation:quake .6s cubic-bezier(.36,.07,.19,.97)}
-.fx .gps.boom::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle at 50% 46%,rgba(255,236,190,.55),rgba(176,85,57,.25) 35%,transparent 70%);animation:flash .9s ease-out forwards;pointer-events:none}
+.gps-blast circle{stroke:#E8C48F;stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center}
+.gps-blast circle:nth-child(2){stroke:#e9a07f}.gps-blast circle:nth-child(3){stroke:#fff6d8;stroke-width:1.2}
+.gps-blast path{stroke:#fff6d8;stroke-width:2;opacity:0;transform-box:view-box;transform-origin:200px 150px}
+.fx .gps.blast{animation:quake .6s cubic-bezier(.36,.07,.19,.97)}
+.fx .gps.blast::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle at 50% 46%,rgba(255,236,190,.55),rgba(176,85,57,.25) 35%,transparent 70%);animation:flash .9s ease-out forwards;pointer-events:none}
 @keyframes quake{10%,90%{transform:translate(-1px,1px)}20%,80%{transform:translate(3px,-2px)}30%,50%,70%{transform:translate(-5px,2px)}40%,60%{transform:translate(5px,-1px)}}
 @keyframes flash{from{opacity:1}to{opacity:0}}
 

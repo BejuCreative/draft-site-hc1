@@ -313,7 +313,7 @@
   if (gs && !reduce) {
     var gfig = $('#gps'), pa = $('#gpsA'), pb = $('#gpsB'), la = pa.getTotalLength(), lb = pb.getTotalLength();
     var da = $('.gps-dot.a', gs), db = $('.gps-dot.b', gs), meet = $('.gps-meet', gs), trails = $$('.gps-trail', gs);
-    var rings = $$('.gps-boom circle', gs), rays = $('.gps-boom path', gs), boomed = false;
+    var rings = $$('.gps-blast circle', gs), rays = $('.gps-blast path', gs), blasted = false;
     onScreen(gfig, function (v) { gfig.classList.toggle('is-on', v); });
     FX.push({
       read: function () { var r = gfig.getBoundingClientRect(); return near(r) && { p: prog(r, .85, .12) }; },
@@ -327,8 +327,8 @@
         meet.style.transform = 'scale(' + (0.4 + bm * 1.6 + (e > .9 ? .3 : 0)).toFixed(3) + ')';
         rings.forEach(function (c, k) { var q = clamp(bm * 1.25 - k * .12, 0, 1); c.style.transform = 'scale(' + (1 + q * (2.2 + k * 1.3)).toFixed(3) + ')'; c.style.opacity = q > 0 ? (1 - q).toFixed(3) : 0; });
         rays.style.opacity = bm > 0 ? (1 - bm).toFixed(3) : 0; rays.style.transform = 'scale(' + (1 + bm * 1.6).toFixed(3) + ')';
-        if (bm > 0 && !boomed) { boomed = true; gfig.classList.remove('boom'); void gfig.offsetWidth; gfig.classList.add('boom'); }
-        else if (bm === 0 && boomed) { boomed = false; gfig.classList.remove('boom'); }
+        if (bm > 0 && !blasted) { blasted = true; gfig.classList.remove('blast'); void gfig.offsetWidth; gfig.classList.add('blast'); }
+        else if (bm === 0 && blasted) { blasted = false; gfig.classList.remove('blast'); }
       }
     });
   } else if (gs) { $('.gps-dot.a', gs).setAttribute('transform', 'translate(200 150)'); $('.gps-dot.b', gs).setAttribute('transform', 'translate(200 150)'); $('.gps-meet', gs).style.opacity = 1; }
