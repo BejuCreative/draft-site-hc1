@@ -835,7 +835,7 @@ html{scroll-padding-top:calc(var(--hh,90px) + 16px)}
 .ec-moon{position:absolute;inset:14%;border-radius:50%;background:radial-gradient(circle at 40% 40%,#2a261d,#0c0b08 70%);box-shadow:0 0 0 1px rgba(232,196,143,.25),0 0 40px 6px rgba(255,236,190,var(--corona,0));transform:translateX(var(--mx,-260%))}
 .eclipse .bigi-glyph{z-index:1}
 .eclipse .g-big{text-shadow:0 0 var(--glow,18px) rgba(255,246,216,.95)}
-.eclipse .g-small{font-size:clamp(70px,13vh,130px);color:#e9dfcd;font-style:normal;font-family:var(--serif)}
+.eclipse .g-small{font-size:clamp(90px,17vh,170px);color:#e9dfcd;font-style:normal;font-family:var(--quote)!important;text-transform:none}
 .eclipse .bigi-text{z-index:2}
 .eclipse .bigi-step{font-size:clamp(23px,3vw,38px)}
 @media (min-width:761px){.ec-sky{transform:translate(-50%,-40%)}}
@@ -1020,7 +1020,7 @@ html{scroll-padding-top:calc(var(--hh,90px) + 16px)}
 .eclipse .ec-s,.eclipse .bigi-step small{color:var(--sc,#8f412b)}
 .js .rv{transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1)}
 .eclipse .g-big{font-size:min(24vh,46vw)}
-.eclipse .g-small{font-size:min(11vh,22vw)}
+.eclipse .g-small{font-size:min(14vh,28vw)}
 @media (prefers-reduced-motion:reduce){.eclipse .g-big{font-size:150px}}
 /* v76 perf: the $295 glow as a composited ring (transform + opacity), not a repainting box-shadow */
 .pulse-price,.dock-consult b{position:relative;animation:none!important}
