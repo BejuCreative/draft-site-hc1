@@ -158,8 +158,22 @@
     function init() {
       try { gl = silk.getContext('webgl', { antialias: false, alpha: false, depth: false, stencil: false, powerPreference: 'low-power', failIfMajorPerformanceCaveat: true }); } catch (e) { gl = null; }
       if (!gl) { silk.dataset.state = 'css'; return false; }
+      /* software GL (no real GPU) would stutter: keep the CSS still instead */
+      var dbg = gl.getExtension('WEBGL_debug_renderer_info'), ren = dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)) : '';
+      if (/swiftshader|llvmpipe|software|basic render/i.test(ren)) { var lc = gl.getExtension('WEBGL_lose_context'); if (lc) lc.loseContext(); gl = null; silk.dataset.state = 'css'; return false; }
       prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog);
-      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { silk.dataset.state = 'css'; gl = null; return false; }
+      return true;
+    }
+    /* link check without blocking the main thread where the browser compiles in parallel */
+    function linked(done) {
+      var par = gl.getExtension('KHR_parallel_shader_compile');
+      (function poll() {
+        if (par && !gl.getProgramParameter(prog, par.COMPLETION_STATUS_KHR)) { setTimeout(poll, 32); return; }
+        if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { silk.dataset.state = 'css'; gl = null; return; }
+        done();
+      })();
+    }
+    function setup() {
       gl.useProgram(prog);
       var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
       var loc = gl.getAttribLocation(prog, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
@@ -199,8 +213,8 @@
       if (go && !alive) { alive = true; lastT = 0; silk.dataset.state = 'running'; raf = requestAnimationFrame(tick); }
       else if (!go && alive) { alive = false; cancelAnimationFrame(raf); raf = 0; if (silk.dataset.state === 'running') silk.dataset.state = 'paused'; }
     }
-    function boot() {
-      if (!init()) return;
+    function boot() { if (init()) linked(function () { setup(); start(); }); }
+    function start() {
       silk.classList.add('on');
       silk.addEventListener('webglcontextlost', function (e) { e.preventDefault(); alive = false; cancelAnimationFrame(raf); silk.classList.remove('on'); silk.dataset.state = 'css'; gl = null; });
       window.addEventListener('resize', function () { if (!gl) return; size(); if (!alive) draw(); });   // same frozen frame, new size
