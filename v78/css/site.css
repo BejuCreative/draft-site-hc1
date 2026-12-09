@@ -1109,3 +1109,76 @@ html{scroll-padding-top:calc(var(--hh,90px) + 16px)}
   .js .h76-title{animation:none;background:none;-webkit-text-fill-color:currentColor;color:var(--teal);opacity:1;transform:none}
   .js .h76-video{animation:none}
 }
+
+/* ===== v78 scroll moments (only with .fx = motion allowed; without it every part shows finished and still) ===== */
+/* 1. Encode -> Decode -> Recode: gold thread + comet, steps light up, words decode from DNA letters */
+.fx .p76-flow::before{content:"";position:absolute;left:0;right:0;top:-16px;height:2px;border-radius:2px;background:linear-gradient(90deg,#CF9665,#E8C48F,#B05539);transform-origin:0 50%;transform:scaleX(var(--p,0));box-shadow:0 0 12px rgba(232,196,143,.8)}
+.fx .p76-flow::after{content:"";position:absolute;left:-14px;top:-30px;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle,#fffdf6 0 3px,rgba(255,236,190,.95) 4px,rgba(232,196,143,.45) 8px,rgba(232,196,143,0) 14px);transform:translateX(calc(var(--p,0) * var(--w,0px)));opacity:calc(var(--p,0) * 40);pointer-events:none}
+.p76-flow li{overflow:hidden;isolation:isolate;transition:border-color .6s,box-shadow .6s,transform .6s cubic-bezier(.2,.7,.2,1)}
+.p76-flow li::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(120% 140% at 0 0,#2e5b61 0,#23474C 55%,#1a383c 100%);clip-path:inset(0 100% 0 0);transition:clip-path .9s cubic-bezier(.7,0,.2,1)}
+.p76-flow b,.p76-flow span{transition:color .5s .25s}
+.p76-flow b{position:relative}
+.fx .p76-flow li.lit{border-color:rgba(232,196,143,.7);box-shadow:0 24px 50px -28px rgba(35,71,76,.85);transform:translateY(-4px)}
+.fx .p76-flow li.lit::after{clip-path:inset(0 0 0 0)}
+.fx .p76-flow li.lit b{color:#fff6d8}
+.fx .p76-flow li.lit span{color:#e9dfcd}
+.fx .p76-flow li.lit::before{background:#E8C48F;color:var(--ink);animation:numspin .9s cubic-bezier(.2,.7,.2,1)}
+@keyframes numspin{from{transform:rotate(-360deg) scale(.4)}60%{transform:scale(1.25)}to{transform:none}}
+.p76-flow b.scr{color:transparent!important;transition:none}
+.p76-flow b.scr::after{content:attr(data-s);position:absolute;left:0;top:0;color:#E8C48F;letter-spacing:.04em;white-space:nowrap}
+@media (max-width:760px){
+  .fx .p76-flow::before{left:9px;right:auto;top:0;bottom:0;width:2px;height:auto;transform-origin:50% 0;transform:scaleY(var(--p,0));z-index:2}
+  .fx .p76-flow::after{left:-4px;top:-14px;transform:translateY(calc(var(--p,0) * var(--h,0px)));z-index:3}
+}
+
+/* 2. the dossier opens */
+.fx .ds-book{perspective:1700px;transform:translateX(calc(-25% * (1 - var(--e,1))));will-change:transform}
+.fx .ds-cover{transition:none;z-index:3;will-change:transform}
+.fx .dossier.rv:not(.in) .ds-cover{transform:rotateY(180deg)}
+.ds-cover.is-back img{transform:scaleX(-1)}
+.ds-leaf{display:none}
+.fx .ds-leaf{display:block;position:absolute;left:0;top:0;width:50%;height:100%;z-index:2;border-radius:8px 2px 2px 8px;transform-origin:right center;transform:rotateY(180deg);background:repeating-linear-gradient(180deg,transparent 0 22px,rgba(207,150,101,.18) 22px 23px),linear-gradient(90deg,#efe4d3,#fbf6ee 70%,#e9dfcd);box-shadow:0 0 0 1px rgba(74,75,53,.08)}
+.fx .ds-leaf+.ds-leaf{background:linear-gradient(90deg,#efe4d3,#fffdf6 70%,#e9dfcd)}
+.fx .ds-page{z-index:1}
+.fx .ds-page::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,246,216,.75) 50%,transparent 65%);transform:translateX(calc((var(--e,1) * 2.4 - 1.2) * 100%));pointer-events:none}
+
+/* 3. GPS: radar sweep, glowing trails, the meeting detonates */
+.gps{overflow:hidden;position:relative}
+.gps-trail{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:0;filter:drop-shadow(0 0 4px rgba(232,196,143,.8))}
+.gps-trail.a{stroke:#E8C48F}.gps-trail.b{stroke:#e9a07f}
+.gps-radar{transform-origin:200px 150px;opacity:0}
+.fx .gps-radar{opacity:1;animation:radar 4.5s linear infinite;animation-play-state:paused}
+.fx .gps.is-on .gps-radar{animation-play-state:running}
+@keyframes radar{to{transform:rotate(360deg)}}
+.gps-boom circle{stroke:#E8C48F;stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center}
+.gps-boom circle:nth-child(2){stroke:#e9a07f}.gps-boom circle:nth-child(3){stroke:#fff6d8;stroke-width:1.2}
+.gps-boom path{stroke:#fff6d8;stroke-width:2;opacity:0;transform-box:view-box;transform-origin:200px 150px}
+.fx .gps.boom{animation:quake .6s cubic-bezier(.36,.07,.19,.97)}
+.fx .gps.boom::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle at 50% 46%,rgba(255,236,190,.55),rgba(176,85,57,.25) 35%,transparent 70%);animation:flash .9s ease-out forwards;pointer-events:none}
+@keyframes quake{10%,90%{transform:translate(-1px,1px)}20%,80%{transform:translate(3px,-2px)}30%,50%,70%{transform:translate(-5px,2px)}40%,60%{transform:translate(5px,-1px)}}
+@keyframes flash{from{opacity:1}to{opacity:0}}
+
+/* 4. the choice: dealt from one deck; lean + light on desktop */
+.choose{overflow-x:clip}
+.ch-grid{perspective:1200px}
+.fx .ch-card{transition:box-shadow .35s,border-color .35s;transform:translate(var(--dx,0),var(--dy,0)) rotate(var(--dr,0deg)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));will-change:transform}
+.fx .ch-card:nth-child(2){z-index:2}
+.fx .ch-card::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(255,246,216,.55),rgba(232,196,143,.12) 40%,transparent 60%);opacity:0;transition:opacity .4s;pointer-events:none}
+.fx .ch-card:hover::after{opacity:1}
+.fx .ch-card:hover{box-shadow:0 40px 70px -36px rgba(38,26,17,.6)}
+
+/* 5. the healing tools stand up one by one; the best one keeps a moving gold edge */
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+.t76-grid{perspective:1300px}
+.fx .t76-grid>li{transform-origin:50% 0;transform:translateY(calc((1 - var(--fe,1)) * 80px)) rotateX(calc((1 - var(--fe,1)) * 64deg));will-change:transform}
+.fx .t76-n{transform:scale(calc(1 + (1 - var(--fe,1)) * 2.4));transform-origin:100% 0;color:rgba(207,150,101,calc(.12 + (1 - var(--fe,1)) * .7))}
+.t76-li-best{position:relative;border-radius:25px}
+.fx .t76-li-best::before{content:"";position:absolute;inset:-3px;border-radius:25px;background:conic-gradient(from var(--ang),#23474C 0deg,#E8C48F 60deg,#B05539 110deg,#23474C 170deg,#23474C 200deg,#E8C48F 260deg,#23474C 330deg);animation:edge 4s linear infinite;animation-play-state:paused}
+.fx .t76-grid.is-on .t76-li-best::before{animation-play-state:running}
+.t76-li-best>.t76{position:relative;z-index:1}
+@keyframes edge{to{--ang:360deg}}
+
+@media (prefers-reduced-motion:reduce){
+  .p76-flow li,.p76-flow li::after,.p76-flow b,.p76-flow span{transition:none}
+  .gps-radar{display:none}
+}

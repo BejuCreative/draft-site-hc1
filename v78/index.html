@@ -18,7 +18,7 @@
 <link rel="preload" href="img/intro-poster.webp" as="image" fetchpriority="high">
 <link rel="preload" href="fonts/cinzel.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=78b">
+<link rel="stylesheet" href="css/site.css?v=78d">
 <script>document.documentElement.className+=' js'+(location.hash||matchMedia('(prefers-reduced-motion: reduce)').matches?'':' veil-run');</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[
 {"@type":"Person","@id":"#judy","name":"Dr. Judy Rosenberg","jobTitle":"Licensed Clinical Psychologist","hasCredential":{"@type":"EducationalOccupationalCredential","credentialCategory":"license","name":"California License # PSY14817"},"worksFor":{"@id":"#phc"},"sameAs":["https://www.youtube.com/@drjudywtf8793","https://www.instagram.com/drjudyrosenberg/","https://www.facebook.com/drjudyrosenberg","https://www.linkedin.com/in/dr-judy-rosenberg-5239277","https://www.tiktok.com/@h2fpod","https://psychologicalhealingcenter.com","https://www.healingnarcissisticwounds.com"]},
@@ -100,7 +100,7 @@
       <p class="p76-right">You&rsquo;ve come to the right place.</p>
       <p class="lede">The Mind Map System for Healing Childhood Wounds will take you from the wounds of childhood, through dismantling their effects on the psyche, to paradigm shifting you into health. In this program you will learn how to get to the root cause of childhood wounds.</p>
     </div>
-    <ol class="p76-flow rv" aria-label="The process">
+    <ol class="p76-flow rv" id="flow" aria-label="The process">
       <li><b>Encode</b><span>From the wounds of childhood</span></li>
       <li><b>Decode</b><span>Through dismantling their effects</span></li>
       <li><b>Recode</b><span>To a paradigm shift into health</span></li>
@@ -115,7 +115,7 @@
         </ul>
         <!-- TODO(Judy): real inside pages of the HCW dossier; the right-hand page shows Mind Map panel 1 until then -->
         <figure class="dossier rv" aria-label="The Healing Childhood Wounds Dossier, opened">
-          <div class="ds-book">
+          <div class="ds-book"><i class="ds-leaf" aria-hidden="true"></i><i class="ds-leaf" aria-hidden="true"></i>
             <div class="ds-page ds-right"><img src="img/mm/mm-1.webp" width="540" height="540" alt="" loading="lazy" decoding="async"><span>Panel 1 &middot; The Wound</span></div>
             <div class="ds-cover"><img src="img/dossier-700.webp" width="700" height="700" alt="Cover of the Healing Childhood Wounds Dossier" loading="lazy" decoding="async"></div>
           </div>
@@ -255,10 +255,10 @@
       <p class="eyebrow">Which healing is yours?</p>
       <h2 class="h2" id="chooseTitle">Childhood Wounds and Narcissistic Abuse can feel the same from the inside, but they&rsquo;re very different.</h2>
     </div>
-    <div class="ch-grid">
-      <a class="path ch-card rv" href="#program"><span class="path-k">You are here</span><h3>Childhood Wounds</h3><p>The Mind Map System for Healing Childhood Wounds. Video journey, dossier and book.</p><p class="t76-p">$395</p><span class="path-go">See the program <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
-      <a class="path ch-card rv" href="https://www.healingnarcissisticwounds.com/"><span class="path-k">Dr. Judy&rsquo;s other program</span><h3>Narcissistic Abuse</h3><p>Healing from Narcissistic Abuse, on Dr. Judy&rsquo;s narcissistic abuse site.</p><p class="t76-p">$495</p><span class="path-go">Go to the program <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
-      <a class="path ch-card rv" href="https://www.healingnarcissisticwounds.com/healing-programs-bundle"><span class="path-k">Both</span><h3>The bundle</h3><p>Bundle both programs &amp; save. Both video courses and both dossiers.</p><p class="t76-p">$695</p><span class="path-go">See the bundle <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+    <div class="ch-grid" id="chGrid">
+      <a class="path ch-card" href="#program"><span class="path-k">You are here</span><h3>Childhood Wounds</h3><p>The Mind Map System for Healing Childhood Wounds. Video journey, dossier and book.</p><p class="t76-p">$395</p><span class="path-go">See the program <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+      <a class="path ch-card" href="https://www.healingnarcissisticwounds.com/"><span class="path-k">Dr. Judy&rsquo;s other program</span><h3>Narcissistic Abuse</h3><p>Healing from Narcissistic Abuse, on Dr. Judy&rsquo;s narcissistic abuse site.</p><p class="t76-p">$495</p><span class="path-go">Go to the program <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+      <a class="path ch-card" href="https://www.healingnarcissisticwounds.com/healing-programs-bundle"><span class="path-k">Both</span><h3>The bundle</h3><p>Bundle both programs &amp; save. Both video courses and both dossiers.</p><p class="t76-p">$695</p><span class="path-go">See the bundle <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
     </div>
     <p class="ch-alt rv">Not sure? <a class="inline" href="self-check/">Take the self-check</a>.</p>
   </div>
@@ -276,20 +276,25 @@
       </blockquote>
       <p class="body">&ldquo;Childhood is a hostage situation. Because we are not in control of our first few years of life and how we were parented, we need to recognize that Part One of our lives is not our fault. That being said, it is our responsibility to heal.&rdquo;</p>
     </div>
-    <figure class="gps rv" aria-labelledby="gpsCap">
+    <figure class="gps rv" id="gps" aria-labelledby="gpsCap">
       <svg class="gps-svg" id="gpsSvg" viewBox="0 0 400 300" aria-hidden="true">
         <defs>
+          <linearGradient id="gSweep" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#CF9665" stop-opacity="0"/><stop offset="1" stop-color="#E8C48F" stop-opacity=".28"/></linearGradient>
           <radialGradient id="gSpark"><stop offset="0" stop-color="#fff8e1"/><stop offset=".4" stop-color="#CF9665"/><stop offset="1" stop-color="#CF9665" stop-opacity="0"/></radialGradient>
         </defs>
         <g class="gps-grid" stroke="#CF9665" stroke-opacity=".18" fill="none">
           <circle cx="200" cy="150" r="40"/><circle cx="200" cy="150" r="80"/><circle cx="200" cy="150" r="120"/>
           <path d="M200 10v280M50 150h300"/>
         </g>
+        <g class="gps-radar"><path d="M200 150L200 10A140 140 0 0 1 321 80z" fill="url(#gSweep)"/></g>
         <path id="gpsA" class="gps-path" d="M40 250C90 230 80 140 140 130S180 160 200 150"/>
+        <path class="gps-trail a" pathLength="1" d="M40 250C90 230 80 140 140 130S180 160 200 150"/>
+        <path class="gps-trail b" pathLength="1" d="M360 50C320 70 330 150 270 165S220 140 200 150"/>
         <path id="gpsB" class="gps-path" d="M360 50C320 70 330 150 270 165S220 140 200 150"/>
         <g class="gps-dot a"><circle r="18" class="ping"/><circle r="6"/></g>
         <g class="gps-dot b"><circle r="18" class="ping"/><circle r="6"/></g>
         <circle class="gps-meet" cx="200" cy="150" r="46" fill="url(#gSpark)"/>
+        <g class="gps-boom" fill="none" stroke-linecap="round"><circle cx="200" cy="150" r="30"/><circle cx="200" cy="150" r="30"/><circle cx="200" cy="150" r="30"/><path d="M200 112v-22M200 188v22M162 150h-22M238 150h22M173 123l-16-16M227 177l16 16M227 123l16-16M173 177l-16 16"/></g>
       </svg>
       <figcaption id="gpsCap">&ldquo;One wound finds the other wound and brings it together so that they can work it out or detonate.&rdquo;<cite>Dr. Judy Rosenberg</cite></figcaption>
     </figure>
@@ -326,11 +331,11 @@
 <section class="sec paths tools76" id="tools" aria-labelledby="toolsTitle">
   <div class="wrap">
     <div class="paths-head rv"><p class="eyebrow">Start here</p><h2 class="h2" id="toolsTitle">Your healing tools</h2></div>
-    <ol class="t76-grid">
-      <li class="rv"><div class="path t76 t76-best"><span class="t76-badge">Best for healing</span><span class="t76-n">1</span><span class="path-k">Work with Dr. Judy</span><h3>Consultation with Dr. Judy</h3><p class="t76-p">$295</p><p>Private Consultations &amp; Intensive Healing Programs Available.</p><div class="t76-btns"><a class="btn btn-teal" href="#consult">Purchase here &middot; $295</a><a class="btn btn-ghost call-info" href="tel:+13106517644"><span aria-hidden="true">&#128222;</span><span>Call (310) 651-7644<small>for Information &amp; Appointments</small></span></a></div></div></li>
-      <li class="rv"><a class="path t76" href="https://www.healingchildhoodwounds.com/healing-childhood-wounds-course"><span class="t76-n">2</span><span class="path-k">Start now</span><h3>The Mind Map video series</h3><p class="t76-p">$395</p><p>The 9-panel video journey, the dossier and the book as a PDF.</p><span class="path-go">Get the program <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
-      <li class="rv"><a class="path t76" href="book/"><span class="t76-n">3</span><span class="path-k">Third Edition</span><h3>The book</h3><p class="t76-p t76-soon">Coming soon</p><p>Be The Cause Healing Childhood Wounds (Third Edition). Pre-register or join the waiting list.</p><span class="path-go">Pre-register <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
-      <li class="rv"><a class="path t76" href="frostbitten/"><span class="t76-n">4</span><span class="path-k">For the holidays</span><h3>The pamphlet</h3><p class="t76-p">$9.99</p><p>Frostbitten by a Narcissist? A holiday guide to protecting your peace of mind.</p><span class="path-go">Learn more <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+    <ol class="t76-grid" id="toolsGrid">
+      <li class="t76-li-best"><div class="path t76 t76-best"><span class="t76-badge">Best for healing</span><span class="t76-n">1</span><span class="path-k">Work with Dr. Judy</span><h3>Consultation with Dr. Judy</h3><p class="t76-p">$295</p><p>Private Consultations &amp; Intensive Healing Programs Available.</p><div class="t76-btns"><a class="btn btn-teal" href="#consult">Purchase here &middot; $295</a><a class="btn btn-ghost call-info" href="tel:+13106517644"><span aria-hidden="true">&#128222;</span><span>Call (310) 651-7644<small>for Information &amp; Appointments</small></span></a></div></div></li>
+      <li><a class="path t76" href="https://www.healingchildhoodwounds.com/healing-childhood-wounds-course"><span class="t76-n">2</span><span class="path-k">Start now</span><h3>The Mind Map video series</h3><p class="t76-p">$395</p><p>The 9-panel video journey, the dossier and the book as a PDF.</p><span class="path-go">Get the program <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+      <li><a class="path t76" href="book/"><span class="t76-n">3</span><span class="path-k">Third Edition</span><h3>The book</h3><p class="t76-p t76-soon">Coming soon</p><p>Be The Cause Healing Childhood Wounds (Third Edition). Pre-register or join the waiting list.</p><span class="path-go">Pre-register <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+      <li><a class="path t76" href="frostbitten/"><span class="t76-n">4</span><span class="path-k">For the holidays</span><h3>The pamphlet</h3><p class="t76-p">$9.99</p><p>Frostbitten by a Narcissist? A holiday guide to protecting your peace of mind.</p><span class="path-go">Learn more <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
     </ol>
   </div>
 </section>
@@ -396,6 +401,6 @@
   <a class="dock-consult" href="#consult"><span>Book your first consult</span><b>$295</b></a>
   <a class="dock-call" href="tel:+13106517644"><svg aria-hidden="true"><use href="#i-phone"/></svg><span class="dock-cn">Call now</span><span class="dock-num">310-651-7644</span></a>
 </div>
-<script src="js/site.js?v=78b" defer></script>
+<script src="js/site.js?v=78d" defer></script>
 </body>
 </html>

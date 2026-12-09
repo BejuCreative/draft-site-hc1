@@ -70,7 +70,7 @@
     var y = window.scrollY, max = root.scrollHeight - window.innerHeight;
     root.classList.toggle('is-scrolled', y > 40);
     if (bar) bar.style.setProperty('--p', max > 0 ? (y / max).toFixed(4) : 0);
-    bigiUpdate(); mmUpdate();
+    bigiUpdate(); mmUpdate(); fxUpdate();
   }
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   var toggle = $('#navToggle');
@@ -247,20 +247,130 @@
     $('#heroBook').addEventListener('pointerleave', function () { tilt.style.removeProperty('--ry'); tilt.style.removeProperty('--rx'); });
   }
 
-  /* ---- 2. wounds have a GPS: two wounds find each other ---- */
+  /* ---- v78 scroll moments: one progress value per section, transform/opacity only. CSS default = the finished
+     state, so reduced motion (no .fx) shows every part complete and still. All rects are read first, then written. ---- */
+  var FX = [];
+  function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  /* progress 0 when the element's top is at a*screen, 1 at b*screen */
+  function prog(r, a, b) { var vh = window.innerHeight; return clamp((a * vh - r.top) / ((a - b) * vh), 0, 1); }
+  function near(r) { var vh = window.innerHeight; return r.bottom > -vh * .3 && r.top < vh * 1.3; }
+  function fxUpdate() {
+    var st = FX.map(function (f) { return f.read(); });
+    FX.forEach(function (f, i) { if (st[i]) f.write(st[i]); });
+  }
+  if (!reduce) root.classList.add('fx');
+
+  /* 2a. Encode -> Decode -> Recode: a gold thread runs through the three steps; each one lights up and its word decodes from DNA letters */
+  var flow = $('#flow');
+  if (flow && !reduce) (function () {
+    var lis = $$('li', flow), lit = [];
+    lis.forEach(function (li) { var w = $('b', li); w.setAttribute('data-s', w.textContent); });
+    function cipher(w) {
+      var txt = w.textContent, n = 0, N = 16;
+      w.classList.add('scr');
+      (function step() {
+        n++; var k = Math.floor(txt.length * n / N), out = txt.slice(0, k);
+        for (var j = k; j < txt.length; j++) out += 'ACGT'[Math.floor(Math.random() * 4)];
+        w.setAttribute('data-s', out);
+        if (n < N) setTimeout(step, 42); else { w.classList.remove('scr'); w.setAttribute('data-s', txt); }
+      })();
+    }
+    function size() { flow.style.setProperty('--w', flow.offsetWidth + 'px'); flow.style.setProperty('--h', flow.offsetHeight + 'px'); }
+    size(); window.addEventListener('resize', size);
+    FX.push({
+      read: function () { var r = flow.getBoundingClientRect(); return near(r) && { p: prog(r, .9, .38) }; },
+      write: function (o) {
+        flow.style.setProperty('--p', o.p.toFixed(4));
+        lis.forEach(function (li, i) {
+          var on = o.p >= (i * .36 + .12);
+          if (on !== !!lit[i]) { lit[i] = on; li.classList.toggle('lit', on); if (on) setTimeout(cipher, 300, $('b', li)); }
+        });
+      }
+    });
+  })();
+
+  /* 2b. the dossier opens with the scroll: the cover swings over, two loose pages flutter after it */
+  var ds = $('.dossier');
+  if (ds && !reduce) (function () {
+    var cov = $('.ds-cover', ds), leaves = $$('.ds-leaf', ds), back = null;
+    FX.push({
+      read: function () { var r = ds.getBoundingClientRect(); return near(r) && { p: prog(r, .85, .3) }; },
+      write: function (o) {
+        var e = ease(o.p), a = 180 - 170 * e;
+        cov.style.transform = 'rotateY(' + a.toFixed(2) + 'deg)';
+        if ((a > 90) !== back) { back = a > 90; cov.classList.toggle('is-back', back); }
+        leaves.forEach(function (lf, k) {
+          var ek = ease(clamp(o.p * 1.3 - .14 * (k + 1), 0, 1));
+          lf.style.transform = 'rotateY(' + (180 - 172 * ek).toFixed(2) + 'deg)';
+        });
+        ds.style.setProperty('--e', e.toFixed(4));
+      }
+    });
+  })();
+
+  /* ---- 2. wounds have a GPS: two wounds find each other (v78: driven by the scroll, then they detonate) ---- */
   var gs = $('#gpsSvg');
   if (gs && !reduce) {
-    var pa = $('#gpsA'), pb = $('#gpsB'), la = pa.getTotalLength(), lb = pb.getTotalLength();
-    var da = $('.gps-dot.a', gs), db = $('.gps-dot.b', gs), meet = $('.gps-meet', gs), t0 = 0;
-    loop(gs, function (t) {
-      if (!t0) t0 = t;
-      var k = ((t - t0) % 5200) / 5200, m = Math.min(k / .62, 1), e = m < .5 ? 2 * m * m : 1 - Math.pow(-2 * m + 2, 2) / 2;
-      var A = pa.getPointAtLength(la * e), B = pb.getPointAtLength(lb * e);
-      da.setAttribute('transform', 'translate(' + A.x + ' ' + A.y + ')'); db.setAttribute('transform', 'translate(' + B.x + ' ' + B.y + ')');
-      var f = k < .62 ? 0 : Math.sin(seg(k, .62, 1) * Math.PI);
-      meet.style.opacity = f; meet.style.transform = 'scale(' + (0.4 + f * 1.1) + ')';
+    var gfig = $('#gps'), pa = $('#gpsA'), pb = $('#gpsB'), la = pa.getTotalLength(), lb = pb.getTotalLength();
+    var da = $('.gps-dot.a', gs), db = $('.gps-dot.b', gs), meet = $('.gps-meet', gs), trails = $$('.gps-trail', gs);
+    var rings = $$('.gps-boom circle', gs), rays = $('.gps-boom path', gs), boomed = false;
+    onScreen(gfig, function (v) { gfig.classList.toggle('is-on', v); });
+    FX.push({
+      read: function () { var r = gfig.getBoundingClientRect(); return near(r) && { p: prog(r, .85, .12) }; },
+      write: function (o) {
+        var e = ease(seg(o.p, 0, .6)), bm = seg(o.p, .6, .95);
+        var A = pa.getPointAtLength(la * e), B = pb.getPointAtLength(lb * e);
+        da.setAttribute('transform', 'translate(' + A.x.toFixed(1) + ' ' + A.y.toFixed(1) + ')');
+        db.setAttribute('transform', 'translate(' + B.x.toFixed(1) + ' ' + B.y.toFixed(1) + ')');
+        trails.forEach(function (t) { t.style.strokeDashoffset = (1 - e).toFixed(4); });
+        meet.style.opacity = bm > 0 ? Math.max(.35, 1 - bm * .5) : e > .9 ? (e - .9) * 10 * .6 : 0;
+        meet.style.transform = 'scale(' + (0.4 + bm * 1.6 + (e > .9 ? .3 : 0)).toFixed(3) + ')';
+        rings.forEach(function (c, k) { var q = clamp(bm * 1.25 - k * .12, 0, 1); c.style.transform = 'scale(' + (1 + q * (2.2 + k * 1.3)).toFixed(3) + ')'; c.style.opacity = q > 0 ? (1 - q).toFixed(3) : 0; });
+        rays.style.opacity = bm > 0 ? (1 - bm).toFixed(3) : 0; rays.style.transform = 'scale(' + (1 + bm * 1.6).toFixed(3) + ')';
+        if (bm > 0 && !boomed) { boomed = true; gfig.classList.remove('boom'); void gfig.offsetWidth; gfig.classList.add('boom'); }
+        else if (bm === 0 && boomed) { boomed = false; gfig.classList.remove('boom'); }
+      }
     });
   } else if (gs) { $('.gps-dot.a', gs).setAttribute('transform', 'translate(200 150)'); $('.gps-dot.b', gs).setAttribute('transform', 'translate(200 150)'); $('.gps-meet', gs).style.opacity = 1; }
+
+  /* 2c. the choice: three cards dealt from one deck by the scroll; on desktop they lean to the pointer and catch the light */
+  var chg = $('#chGrid');
+  if (chg && !reduce) (function () {
+    var cards = $$('.ch-card', chg);
+    FX.push({
+      read: function () {
+        var r = chg.getBoundingClientRect(); if (!near(r)) return false;
+        return { wide: window.innerWidth > 860, p: prog(r, 1, .42), ps: cards.map(function (c) { return prog(c.getBoundingClientRect(), 1.02, .62); }) };
+      },
+      write: function (o) {
+        cards.forEach(function (c, i) {
+          var k = i - 1, e = ease(o.wide ? o.p : o.ps[i]), sd = i % 2 ? 1 : -1, q = 1 - e;
+          c.style.setProperty('--dx', (o.wide ? -k * 104 * q : sd * 46 * q).toFixed(2) + '%');
+          c.style.setProperty('--dy', (o.wide ? Math.abs(k) * 26 * q : 30 * q).toFixed(1) + 'px');
+          c.style.setProperty('--dr', ((o.wide ? k * 9 : sd * 12) * q).toFixed(2) + 'deg');
+        });
+      }
+    });
+    if (matchMedia('(hover:hover)').matches) cards.forEach(function (c) {
+      c.addEventListener('pointermove', function (e) {
+        var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        c.style.setProperty('--mx', (x * 100).toFixed(1) + '%'); c.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+        c.style.setProperty('--ry', ((x - .5) * 14).toFixed(2) + 'deg'); c.style.setProperty('--rx', ((.5 - y) * 10).toFixed(2) + 'deg');
+      });
+      c.addEventListener('pointerleave', function () { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); });
+    });
+  })();
+
+  /* 2d. the healing tools stand up one by one as they arrive; the best one keeps a moving gold edge */
+  var tg = $('#toolsGrid');
+  if (tg && !reduce) (function () {
+    var items = $$('#toolsGrid > li');
+    onScreen(tg, function (v) { tg.classList.toggle('is-on', v); });
+    FX.push({
+      read: function () { var r = tg.getBoundingClientRect(); return near(r) && { ps: items.map(function (li) { return prog(li.getBoundingClientRect(), 1.04, .7); }) }; },
+      write: function (o) { items.forEach(function (li, i) { li.style.setProperty('--fe', ease(o.ps[i]).toFixed(4)); }); }
+    });
+  })();
 
   /* ---- 3. Big I -> little i -> Big I ---- */
   var bigi = $('#big-i'), stage = $('#bigiStage'), steps = $$('.bigi-step'), cracks = $('#bigiCanvas');
@@ -457,6 +567,7 @@
     if (reduce) drawGlobe(0); else loop(gc, drawGlobe);
   }
 
+  window.addEventListener('resize', fxUpdate);
   onScroll();
 })();
 
