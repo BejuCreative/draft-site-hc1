@@ -1027,3 +1027,19 @@ html{scroll-padding-top:calc(var(--hh,90px) + 16px)}
 .pulse-price::after,.dock-consult b::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 2px rgba(232,196,143,.75);opacity:0;animation:ring 2.6s ease-out 1.5s infinite;will-change:transform,opacity;pointer-events:none}
 @keyframes ring{0%{transform:scale(1);opacity:.85}100%{transform:scale(1.45,1.7);opacity:0}}
 @media (prefers-reduced-motion:reduce){.pulse-price::after,.dock-consult b::after{display:none}}
+
+/* v76 addendum (Judy email 12-09): consultation words + call button */
+.w76-private{margin:22px 0 10px;font:500 italic 22px/1.3 var(--quote);color:var(--terra-d);text-align:center}
+.call-info{gap:10px;text-align:left;line-height:1.15;border-width:2px}
+.call-info small{display:block;font:600 13px/1.3 var(--body);opacity:.85;margin-top:2px}
+.w76-pay .call-info{width:100%}
+.t76-btns{display:flex;flex-direction:column;gap:10px;margin-top:auto;padding-top:10px}
+.t76-btns .btn{width:100%;font-size:15px}
+.b76-ed{display:block;font-size:.55em;color:var(--terra-d)}
+.ch-card .t76-p{font:600 28px/1 var(--serif);color:var(--teal);margin:4px 0}
+#consult{scroll-margin-top:calc(var(--hh,90px) + 12px)}
+.w76-photo{max-width:300px;margin-left:auto;margin-right:auto}
+@media (max-width:760px){.w76-photo{max-width:200px}}
+#consult{scroll-margin-top:calc(var(--hh,90px) + 110px)}
+.t76-btns .btn{padding:10px 12px;font-size:14px;min-height:46px}
+.t76-btns .call-info small{font-size:12px}

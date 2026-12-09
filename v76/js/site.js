@@ -447,3 +447,18 @@
   }, true);
 })();
 
+
+/* ---- v76: "book your first consult" links land on the $295 button even if the page shifts while scrolling ---- */
+(function () {
+  var t = document.getElementById('consult'); if (!t) return;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function off() { var m = parseFloat(getComputedStyle(t).scrollMarginTop) || 0; return t.getBoundingClientRect().top - m; }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href="#consult"]'); if (!a || a === t) return;
+    e.preventDefault();
+    t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    if (history.replaceState) history.replaceState(null, '', '#consult');
+    var n = 0;
+    (function settle() { setTimeout(function () { if (Math.abs(off()) > 30) t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); if (++n < 3) settle(); }, 900); })();
+  });
+})();
