@@ -431,11 +431,15 @@
   function ev(name, params) { if (typeof window.gtag === 'function') window.gtag('event', name, params || {}); }
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest ? e.target.closest('a[href]') : null; if (!a) return;
-    var t = a.textContent || '', out = /healingchildhoodwounds\.com|authorize-checkout/.test(a.href);
+    var t = a.textContent || '', h = a.getAttribute('href') || '', out = /healingchildhoodwounds\.com|authorize-checkout/.test(h);
     if (/\$9\.99/.test(t)) {
       ev('booklet_click', { link_url: a.href });
       if (out) ev('begin_checkout', { currency: 'USD', value: 9.99, items: [{ item_name: 'Frostbitten booklet' }] });
-    } else if (/\$(395|495)/.test(t) || /healing-childhood-wounds-course|#offer|program\//.test(a.getAttribute('href'))) {
+    } else if (/healing-programs-bundle/.test(h)) {
+      ev('program_interest', { program: 'programs_bundle', price: 695 });
+    } else if (/healingnarcissisticwounds\.com/.test(h) && /\$495/.test(t)) {
+      ev('program_interest', { program: 'healing_narcissistic_abuse', price: 495 });
+    } else if (/\$395/.test(t) || /healing-childhood-wounds-course|#offer|#program|program\//.test(h)) {
       ev('program_interest', { program: 'healing_childhood_wounds', price: 395 });
       if (out) ev('begin_checkout', { currency: 'USD', value: 395, items: [{ item_name: 'Healing Childhood Wounds program' }] });
     }
@@ -448,17 +452,22 @@
 })();
 
 
-/* ---- v76: "book your first consult" links land on the $295 button even if the page shifts while scrolling ---- */
+/* ---- v76: "book your first consult" links land on the $295 button even if the page shifts while scrolling.
+   Focus moves to the button; corrections stop as soon as the visitor scrolls on their own (Codex review 2). ---- */
 (function () {
   var t = document.getElementById('consult'); if (!t) return;
-  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function off() { var m = parseFloat(getComputedStyle(t).scrollMarginTop) || 0; return t.getBoundingClientRect().top - m; }
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, timer = 0;
+  function px(v) { return parseFloat(v) || 0; }
+  function off() { return t.getBoundingClientRect().top - Math.max(px(getComputedStyle(t).scrollMarginTop), px(getComputedStyle(document.documentElement).scrollPaddingTop)); }
+  function go() { t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }
+  function stop() { clearTimeout(timer); timer = 0; ['wheel', 'touchstart', 'keydown'].forEach(function (k) { window.removeEventListener(k, stop); }); }
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href="#consult"]'); if (!a || a === t) return;
-    e.preventDefault();
-    t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    e.preventDefault(); stop();
+    t.focus({ preventScroll: true }); go();
     if (history.replaceState) history.replaceState(null, '', '#consult');
+    ['wheel', 'touchstart', 'keydown'].forEach(function (k) { window.addEventListener(k, stop, { passive: true }); });
     var n = 0;
-    (function settle() { setTimeout(function () { if (Math.abs(off()) > 30) t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); if (++n < 3) settle(); }, 900); })();
+    (function settle() { timer = setTimeout(function () { if (Math.abs(off()) > 30) go(); if (++n < 3) settle(); else stop(); }, 900); })();
   });
 })();

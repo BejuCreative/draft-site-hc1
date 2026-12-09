@@ -1043,3 +1043,4 @@ html{scroll-padding-top:calc(var(--hh,90px) + 16px)}
 #consult{scroll-margin-top:calc(var(--hh,90px) + 110px)}
 .t76-btns .btn{padding:10px 12px;font-size:14px;min-height:46px}
 .t76-btns .call-info small{font-size:12px}
+@media (prefers-reduced-motion:reduce){.eclipse .bigi-stage{--sc:#E8C48F}}
