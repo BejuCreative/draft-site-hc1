@@ -141,17 +141,17 @@
       'void main(){vec2 uv=gl_FragCoord.xy/R;vec2 p=sp(uv),m=sp(M),e=vec2(.012,0.);vec3 rp=vec3(sp(P.xy),P.z);',
       ' float h=H(p,m,rp),hx=H(p+e,m,rp),hy=H(p+e.yx,m,rp);',
       ' vec2 cd=(uv-C.xy)*vec2(R.x/R.y,1.);float calm=C.w*(1.-smoothstep(C.z*.35,C.z,length(cd)));',
-      ' float k=(1.-calm*.75)*(1.+I*1.6+S*1.2)*.15;',
+      ' float k=(1.-calm*.75)*(1.+I*1.6+S*1.2)*.22;',
       ' vec3 n=normalize(vec3(-(hx-h)/e.x*k,-(hy-h)/e.x*k,1.));vec3 L=normalize(vec3(-.45,.55,.75));',
       ' float df=clamp(dot(n,L)*1.15-.05,0.,1.);vec3 rf=reflect(-L,n);float sh=pow(max(rf.z,0.),30.),br=pow(max(rf.z,0.),5.);',
-      ' vec3 cream=vec3(.969,.941,.902),c2=vec3(.906,.835,.741),hi=vec3(1.,.992,.965),gl=vec3(.91,.77,.56);',
+      ' vec3 cream=vec3(.969,.941,.902),c2=vec3(.86,.76,.64),hi=vec3(1.,.992,.965),gl=vec3(.91,.77,.56);',
       ' vec3 col=mix(c2,cream,df);col=mix(col,hi,br*.35)+gl*sh*.22*(1.-calm*.6);',
       ' float y=.2+.42*uv.x+.07*sin(uv.x*5.+T*.25+S*3.);float rb=RB*(1.-smoothstep(.055,.075,abs(uv.y-y)))*smoothstep(.42,.62,uv.x);',
       ' float y2=y-.11;float rb2=RB*(1.-smoothstep(.018,.03,abs(uv.y-y2)))*smoothstep(.5,.72,uv.x);',
       ' vec3 teal=vec3(.137,.278,.298)*(.55+.75*df)+vec3(.91,.77,.56)*(sh*.9+br*.18);',
       ' vec3 terra=vec3(.69,.333,.224)*(.6+.6*df)+vec3(1.,.85,.6)*sh*.7;',
       ' col=mix(col,teal,rb);col=mix(col,terra,rb2*(1.-rb));',
-      ' col=mix(col,cream,calm*.55);col=mix(col,col*vec3(1.,.97,.9),S*.5);',
+      ' col=mix(col,vec3(.2,.36,.38),(1.-df)*(1.-df)*.45*(1.-calm));col=mix(col,cream,calm*.55);col=mix(col,col*vec3(1.,.97,.9),S*.5);',
       ' gl_FragColor=vec4(col,1.);}'
     ].join('\n');
     function sh(type, src) { var o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; }
@@ -249,7 +249,7 @@
   if (veil) {
     var unveil = function () { veil.remove(); root.classList.remove('veil-run'); };
     if (!root.classList.contains('veil-run')) unveil();
-    else { $('.veil-b', veil).addEventListener('animationend', function (e) { if (e.animationName === 'veildown') unveil(); }); setTimeout(unveil, 3200); }
+    else { $('.veil-b', veil).addEventListener('animationend', function (e) { if (e.animationName === 'veildown') unveil(); }); setTimeout(unveil, 4200); }
   }
   /* book tilt follows the pointer (desktop) */
   var tilt = $('#bookTilt');
@@ -364,7 +364,7 @@
     FX.push({
       read: function () {
         var r = chg.getBoundingClientRect(); if (!near(r)) return false;
-        return { wide: window.innerWidth > 860, p: prog(r, 1, .42), ps: cards.map(function (c) { return prog(lay(c, chg, r), 1.02, .62); }) };
+        return { wide: window.innerWidth > 860, p: prog(r, 1, .58), ps: cards.map(function (c) { return prog(lay(c, chg, r), 1.02, .62); }) };
       },
       write: function (o) {
         cards.forEach(function (c, i) {
