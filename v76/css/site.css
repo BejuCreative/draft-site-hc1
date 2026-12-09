@@ -1022,3 +1022,8 @@ html{scroll-padding-top:calc(var(--hh,90px) + 16px)}
 .eclipse .g-big{font-size:min(24vh,46vw)}
 .eclipse .g-small{font-size:min(11vh,22vw)}
 @media (prefers-reduced-motion:reduce){.eclipse .g-big{font-size:150px}}
+/* v76 perf: the $295 glow as a composited ring (transform + opacity), not a repainting box-shadow */
+.pulse-price,.dock-consult b{position:relative;animation:none!important}
+.pulse-price::after,.dock-consult b::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 2px rgba(232,196,143,.75);opacity:0;animation:ring 2.6s ease-out 1.5s infinite;will-change:transform,opacity;pointer-events:none}
+@keyframes ring{0%{transform:scale(1);opacity:.85}100%{transform:scale(1.45,1.7);opacity:0}}
+@media (prefers-reduced-motion:reduce){.pulse-price::after,.dock-consult b::after{display:none}}
