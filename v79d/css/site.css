@@ -1227,3 +1227,13 @@ html{scroll-padding-top:calc(var(--hh,90px) + 16px)}
 .form-call{margin:18px 0 0;font:600 18px/1.4 var(--body);color:var(--olive-d)}
 .form-call a{color:var(--terra-d);white-space:nowrap}
 .free-card.dark .form-call{color:#f3ead8}.free-card.dark .form-call a{color:#E8C48F}
+
+/* v79d (buyer review of v79c, 12-10) */
+/* one call button per spot: the call twin stays hidden until a $295 pay link exists */
+.btn[hidden],.dock a[hidden],.call-words[hidden]{display:none!important}
+.call-words{margin:4px 0 12px;font:600 15px/1.35 var(--body);color:var(--teal);text-align:center}
+.t76 .call-words{text-align:left;font-size:14px;margin:0 0 4px}
+/* phone chip: gone on the first scroll (was 40 px), so it never sits over a call button */
+@media (max-width:560px){.chip-off .site-header .fb-chip{opacity:0;transform:translateY(-8px);pointer-events:none;visibility:hidden}}
+/* desktop: Contact joins the inline nav; Frostbitten stays in its chip */
+@media (min-width:1024px){.site-header .nav li.nav-ph:not(.nav-ph ~ .nav-ph){display:block}}

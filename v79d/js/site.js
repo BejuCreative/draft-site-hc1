@@ -59,6 +59,9 @@
       while ((t = w.nextNode())) t.nodeValue = t.nodeValue.replace(/call to book/i, function (m) { return m[0] === 'C' ? 'Book now' : 'book now'; });
     });
     $$('[data-consult-note]').forEach(function (p) { p.textContent = 'After you pay, Dr. Judy will personally reach out to schedule your session at a time that suits you.'; });
+    /* v79d: with a pay link the call twin returns next to each pay button (no pay link = one call button only) */
+    $$('[data-pay-pair]').forEach(function (a) { a.hidden = false; });
+    $$('[data-call-line]').forEach(function (p) { p.hidden = true; });
   }
 
   /* ---- header, nav, progress ---- */
@@ -71,6 +74,7 @@
     var fxs = fxRead();   // v78: all reads before any write
     var y = window.scrollY, max = root.scrollHeight - window.innerHeight;
     root.classList.toggle('is-scrolled', y > 40);
+    root.classList.toggle('chip-off', y > 8);   // v79d: phone Frostbitten chip leaves on the first scroll, never over a button
     if (bar) bar.style.setProperty('--p', max > 0 ? (y / max).toFixed(4) : 0);
     fxWrite(fxs); bigiUpdate(); mmUpdate();
   }
