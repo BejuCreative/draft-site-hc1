@@ -1238,3 +1238,7 @@ html{scroll-padding-top:calc(var(--hh,90px) + 16px)}
 /* desktop: Contact joins the inline nav; Frostbitten stays in its chip */
 @media (min-width:1024px){.site-header .nav li.nav-ph:not(.nav-ph ~ .nav-ph){display:block}}
 @media (min-width:1024px) and (max-width:1099px){.nav ul{gap:4px 7px}.nav a{font-size:12.5px}.nav a.nav-cta{padding:6px 9px}}
+/* v79d: with Contact inline the nav must clear the brand text (measured as text, 1024-1920) */
+@media (min-width:1200px) and (max-width:1259px){.brand{gap:10px;flex:none}.brand-logo{width:52px;height:52px}.brand-text small{font-size:10px;letter-spacing:.06em}.brand-text b{font-size:17px}}
+@media (min-width:1200px) and (max-width:1320px){.nav ul{gap:4px 6px}.nav a{font-size:13px}.nav a.nav-cta{padding:6px 10px}}
+@media (min-width:1321px) and (max-width:1499px){.nav ul{gap:4px 8px}.nav a{font-size:13.5px}.nav a.nav-cta{padding:7px 12px}}
