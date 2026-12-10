@@ -1185,10 +1185,11 @@ html{scroll-padding-top:calc(var(--hh,90px) + 16px)}
 
 /* ---- v79b (Lighthouse mobile): phones (768 px and under) and Reduce Motion get one still frame of the v78 silk instead of WebGL.
    Phones: a slow drift + one soft sheen, transform/opacity only (GPU), paused off screen / hidden tab / pause button. ---- */
-.silk-lite .hero-silk{inset:-8%;width:116%;height:116%;opacity:1;transition:none;background:#F7F0E6 url(../img/silk-phone.webp) 50% 50%/cover no-repeat;animation:silkdrift 26s ease-in-out infinite alternate;will-change:transform}
-.silk-lite::after{content:"";position:absolute;inset:-20% -60%;z-index:0;pointer-events:none;background:linear-gradient(105deg,rgba(255,253,246,0) 38%,rgba(255,250,232,.5) 47%,rgba(232,196,143,.28) 50%,rgba(255,253,246,0) 60%);opacity:0;animation:silksheen 11s 2s ease-in-out infinite;will-change:transform,opacity}
+.silk-lite .hero-silk{inset:-8%;width:116%;height:116%;opacity:1;transition:none;background:#F7F0E6 url(../img/silk-phone.webp) 50% 50%/cover no-repeat}
+.silk-drift .hero-silk{animation:silkdrift 26s ease-in-out infinite alternate;will-change:transform}
+.silk-drift::after{content:"";position:absolute;inset:-20% -60%;z-index:0;pointer-events:none;background:linear-gradient(105deg,rgba(255,253,246,0) 38%,rgba(255,250,232,.5) 47%,rgba(232,196,143,.28) 50%,rgba(255,253,246,0) 60%);opacity:0;animation:silksheen 11s 2s ease-in-out infinite;will-change:transform,opacity}
 .silk-hold .hero-silk,.silk-hold::after{animation-play-state:paused}
 @keyframes silkdrift{0%{transform:translate3d(-2.5%,1.5%,0) scale(1.02)}100%{transform:translate3d(2.5%,-2%,0) scale(1.07)}}
 @keyframes silksheen{0%{transform:translate3d(-30%,0,0);opacity:0}25%{opacity:1}55%{transform:translate3d(30%,0,0);opacity:0}100%{transform:translate3d(30%,0,0);opacity:0}}
 @media (min-width:769px){.silk-lite .hero-silk{background-image:url(../img/silk-desk.webp)}}
-@media (prefers-reduced-motion:reduce){.silk-lite .hero-silk,.silk-lite::after{animation:none;transform:none}.silk-lite::after{display:none}}
+@media (prefers-reduced-motion:reduce){.silk-drift .hero-silk,.silk-drift::after{animation:none;transform:none}.silk-drift::after{display:none}}

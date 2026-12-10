@@ -135,7 +135,7 @@
     hero.classList.add('silk-lite');
     if (reduce) { silk.dataset.state = 'still'; return; }   // calm: the still frame, nothing moves
     var inView = true, userPaused = false;
-    silk.dataset.state = 'drift';
+    silk.dataset.state = 'drift'; hero.classList.add('silk-drift');   // the drift only exists when motion was on at load, with its pause controls
     function sync() { hero.classList.toggle('silk-hold', userPaused || !inView || d.hidden); }
     onScreen(hero, function (v) { inView = v; sync(); });
     d.addEventListener('visibilitychange', sync);
