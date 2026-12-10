@@ -1185,8 +1185,8 @@ html{scroll-padding-top:calc(var(--hh,90px) + 16px)}
 
 /* ---- v79b (Lighthouse mobile): phones (768 px and under) and Reduce Motion get one still frame of the v78 silk instead of WebGL.
    Phones: a slow drift + one soft sheen, transform/opacity only (GPU), paused off screen / hidden tab / pause button. ---- */
-.silk-lite .hero-silk{inset:-8%;width:116%;height:116%;opacity:1;transition:none;background:#F7F0E6 url(../img/silk-phone.webp) 50% 50%/cover no-repeat}
-@media (max-width:768px){.js .hero-silk{inset:-8%;width:116%;height:116%;opacity:1;transition:none;background:#F7F0E6 url(../img/silk-phone.webp) 50% 50%/cover no-repeat}}   /* phones: the still paints with the page (it is the LCP), not after site.js */
+.silk-lite .hero-silk{inset:-8%;width:116%;height:116%;opacity:1;transition:none;background:#F7F0E6 url(../img/silk-phone.webp?v=2) 50% 50%/cover no-repeat}
+@media (max-width:768px){.js .hero-silk{inset:-8%;width:116%;height:116%;opacity:1;transition:none;background:#F7F0E6 url(../img/silk-phone.webp?v=2) 50% 50%/cover no-repeat}}   /* phones: the still paints with the page (it is the LCP), not after site.js */
 .silk-drift .hero-silk{animation:silkdrift 26s ease-in-out infinite alternate;will-change:transform}
 .silk-drift::after{content:"";position:absolute;inset:-20% -60%;z-index:0;pointer-events:none;background:linear-gradient(105deg,rgba(255,253,246,0) 38%,rgba(255,250,232,.5) 47%,rgba(232,196,143,.28) 50%,rgba(255,253,246,0) 60%);opacity:0;animation:silksheen 11s 2s ease-in-out infinite;will-change:transform,opacity}
 .silk-hold .hero-silk,.silk-hold::after{animation-play-state:paused}
