@@ -1237,3 +1237,4 @@ html{scroll-padding-top:calc(var(--hh,90px) + 16px)}
 @media (max-width:560px){.chip-off .site-header .fb-chip{opacity:0;transform:translateY(-8px);pointer-events:none;visibility:hidden}}
 /* desktop: Contact joins the inline nav; Frostbitten stays in its chip */
 @media (min-width:1024px){.site-header .nav li.nav-ph:not(.nav-ph ~ .nav-ph){display:block}}
+@media (min-width:1024px) and (max-width:1099px){.nav ul{gap:4px 7px}.nav a{font-size:12.5px}.nav a.nav-cta{padding:6px 9px}}
