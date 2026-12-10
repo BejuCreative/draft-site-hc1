@@ -1242,3 +1242,12 @@ html{scroll-padding-top:calc(var(--hh,90px) + 16px)}
 @media (min-width:1200px) and (max-width:1259px){.brand{gap:10px;flex:none}.brand-logo{width:52px;height:52px}.brand-text small{font-size:10px;letter-spacing:.06em}.brand-text b{font-size:17px}}
 @media (min-width:1200px) and (max-width:1320px){.nav ul{gap:4px 6px}.nav a{font-size:13px}.nav a.nav-cta{padding:6px 10px}}
 @media (min-width:1321px) and (max-width:1499px){.nav ul{gap:4px 8px}.nav a{font-size:13.5px}.nav a.nav-cta{padding:7px 12px}}
+
+/* v79d (12-10e): the bar is Judy's own "Call now · 310-651-7644"; the $295 pay button rejoins it only when CONSULT_PAY_URL is set */
+.dock-sep{opacity:.7}
+@media (max-width:760px){
+  .dock-sep{display:none}
+  .dock-consult[hidden]+.dock-call{flex:1 1 auto;flex-direction:row;justify-content:center;gap:8px;padding:8px 14px;font-size:15.5px}
+  .dock-consult[hidden]+.dock-call svg{display:block}
+  .dock-consult[hidden]+.dock-call .dock-sep,.dock-consult[hidden]+.dock-call .dock-num{display:inline;font-size:inherit;font-weight:700}
+}

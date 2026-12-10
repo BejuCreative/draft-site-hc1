@@ -211,3 +211,12 @@ html.js .rgrid--lib:not(.is-filtered) .is-feat-dup { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .hg-spin { animation: none; }
 }
+
+/* v79d (12-10e): Judy's floating "Call now · 310-651-7644" on every page, articles too */
+.call-dock{position:fixed;right:18px;bottom:18px;z-index:90;display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:8px 18px;border-radius:999px;background:var(--teal);color:#fff;text-decoration:none;font:700 15px/1.2 var(--sans);box-shadow:0 16px 34px -14px rgba(20,19,15,.6)}
+.call-dock svg{width:20px;height:20px;flex:none}
+.call-dock:hover{background:var(--teal-dk);color:#fff}
+.call-dock:focus-visible{outline:3px solid var(--terra);outline-offset:3px}
+.site-header.menu-open ~ .call-dock{display:none}
+.footer{padding-bottom:110px}
+@media (max-width:760px){.call-dock{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));justify-content:center;font-size:15.5px}}
