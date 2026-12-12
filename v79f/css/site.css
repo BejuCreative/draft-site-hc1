@@ -1266,7 +1266,7 @@ html:not(.js) .lead-form{display:none}
 .lead-row input{flex:1 1 230px;min-width:0;min-height:52px;padding:12px 18px;border-radius:999px;border:1.5px solid rgba(74,75,53,.4);background:#fffdf8;font:500 17px var(--body);color:var(--text)}
 .lead-row input[aria-invalid=true]{border-color:#b3261e;box-shadow:0 0 0 3px rgba(179,38,30,.18)}
 .lead-row .btn{flex:0 0 auto}
-.lead-row .btn[disabled]{opacity:.7;cursor:progress}
+.lead-row .btn[disabled],.lead-row .btn[aria-disabled=true]{opacity:.7;cursor:progress}
 .lead-hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
 .lead-form .form-note{margin:2px 0 0}
 .lead-form .form-note.is-error{color:#b3261e;font-weight:600}

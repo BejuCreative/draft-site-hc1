@@ -3,7 +3,7 @@
    Honest by design: success text appears only after the server said yes; a failed or offline send says so and gives the phone line. */
 (function () {
   'use strict';
-  var URL = 'https://zfnpvcrnujxlycmqukqs.supabase.co/rest/v1/site_leads';
+  var ENDPOINT = 'https://zfnpvcrnujxlycmqukqs.supabase.co/rest/v1/site_leads';
   var KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpmbnB2Y3JudWp4bHljbXF1a3FzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIzMjMyNzgsImV4cCI6MjEwNzg5OTI3OH0.1MT1RtPT_REhVtekoLRga_BRvlxZnWSzwUF-Z_S314Y';
   var SITE = 'hcw', PHONE = '310-651-7644';
   var RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -14,8 +14,12 @@
         ok = f.parentNode.querySelector('[data-lead-ok]'), call = f.parentNode.querySelector('.lead-call'),
         label = btn.textContent, busy = false, base = note.textContent;
 
-    function say(msg, isErr) { note.textContent = msg; note.classList.toggle('is-error', !!isErr); }
-    function fail(msg) { busy = false; btn.disabled = false; btn.textContent = label; f.removeAttribute('aria-busy'); say(msg, true); em.focus({ preventScroll: true }); }
+    function say(msg, isErr) {                             /* one live region: alert while an error, status otherwise */
+      note.setAttribute('role', isErr ? 'alert' : 'status'); note.setAttribute('aria-live', isErr ? 'assertive' : 'polite');
+      note.textContent = msg; note.classList.toggle('is-error', !!isErr);
+    }
+    function done(text) { f.hidden = true; if (call) call.hidden = true; ok.textContent = text; ok.hidden = false; ok.focus({ preventScroll: true }); }
+    function fail(msg) { busy = false; btn.removeAttribute('aria-disabled'); btn.textContent = label; f.removeAttribute('aria-busy'); say(msg, true); em.focus({ preventScroll: true }); }
 
     f.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -29,22 +33,22 @@
         return;
       }
       if (hp && hp.value) {                               /* honeypot: a bot filled the hidden field. Look done, send nothing. */
-        f.hidden = true; if (call) call.hidden = true; ok.textContent = 'Thank you.'; ok.hidden = false; return;
+        done('Thank you.'); return;
       }
-      busy = true; btn.disabled = true; btn.textContent = 'Sending…'; f.setAttribute('aria-busy', 'true');
+      busy = true; btn.setAttribute('aria-disabled', 'true'); btn.textContent = 'Sending…'; f.setAttribute('aria-busy', 'true');
       say('Sending…', false);
+      var ref = '';                                       /* origin + path only: a query string can carry tokens or personal data */
+      try { var ru = new URL(document.referrer); ref = (ru.origin + ru.pathname).slice(0, 300); } catch (x) { ref = ''; }
       var body = JSON.stringify({ site: SITE, form: kind, email: v, page: location.pathname.slice(0, 300),
-        referrer: (document.referrer || '').slice(0, 300), consent: true, user_agent: (navigator.userAgent || '').slice(0, 300) });
+        referrer: ref, consent: true, user_agent: (navigator.userAgent || '').slice(0, 300) });
       var ctl = window.AbortController ? new AbortController() : null, timer = ctl && setTimeout(function () { ctl.abort(); }, 15000);
-      fetch(URL, { method: 'POST', signal: ctl ? ctl.signal : undefined,
+      fetch(ENDPOINT, { method: 'POST', signal: ctl ? ctl.signal : undefined,
         headers: { 'Content-Type': 'application/json', apikey: KEY, Authorization: 'Bearer ' + KEY, Prefer: 'return=minimal,resolution=ignore-duplicates' },
         body: body })
         .then(function (r) {
           clearTimeout(timer);
-          if (!r.ok) throw new Error('http ' + r.status);
-          f.hidden = true; if (call) call.hidden = true;     /* an address we already hold gets the same answer: ignore-duplicates returns 201 too */
-          ok.textContent = 'Thank you. Dr. Judy’s team will email your free ' + (kind === 'intro' ? 'intro' : 'chapter') + ' to ' + v + ' shortly.';
-          ok.hidden = false; ok.focus({ preventScroll: true });
+          if (r.status !== 201) throw new Error('http ' + r.status);   /* only the exact 201 counts (not 200 HTML from a proxy, not 429); an address we already hold gets 201 too */
+          done('Thank you. Dr. Judy’s team will email your free ' + (kind === 'intro' ? 'intro' : 'chapter') + ' to ' + v + ' shortly.');
         })
         .catch(function () {
           clearTimeout(timer);
