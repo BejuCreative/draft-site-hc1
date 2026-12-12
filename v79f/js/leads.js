@@ -43,11 +43,11 @@
         referrer: ref, consent: true, user_agent: (navigator.userAgent || '').slice(0, 300) });
       var ctl = window.AbortController ? new AbortController() : null, timer = ctl && setTimeout(function () { ctl.abort(); }, 15000);
       fetch(ENDPOINT, { method: 'POST', signal: ctl ? ctl.signal : undefined,
-        headers: { 'Content-Type': 'application/json', apikey: KEY, Authorization: 'Bearer ' + KEY, Prefer: 'return=minimal,resolution=ignore-duplicates' },
+        headers: { 'Content-Type': 'application/json', apikey: KEY, Authorization: 'Bearer ' + KEY, Prefer: 'return=minimal' },
         body: body })
         .then(function (r) {
           clearTimeout(timer);
-          if (r.status !== 201) throw new Error('http ' + r.status);   /* only the exact 201 counts (not 200 HTML from a proxy, not 429); an address we already hold gets 201 too */
+          if (r.status !== 201 && r.status !== 409) throw new Error('http ' + r.status);   /* 201 = saved (a repeat address is skipped by the database and still answers 201); 409 = a rare race of two identical sends, already on the list. Nothing else counts (not 200 HTML from a proxy, not 401, not 429) */
           done('Thank you. Dr. Judy’s team will email your free ' + (kind === 'intro' ? 'intro' : 'chapter') + ' to ' + v + ' shortly.');
         })
         .catch(function () {
