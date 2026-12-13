@@ -47,7 +47,7 @@
         body: body })
         .then(function (r) {
           clearTimeout(timer);
-          if (r.status !== 201 && r.status !== 409) throw new Error('http ' + r.status);   /* 201 = saved (a repeat address is skipped by the database and still answers 201); 409 = a rare race of two identical sends, already on the list. Nothing else counts (not 200 HTML from a proxy, not 401, not 429) */
+          if (r.status !== 201 && r.status !== 409) throw new Error('http ' + r.status);   /* 201 = saved (a repeat address is kept as one row, its request counter is bumped, and the API still answers 201); 409 = a rare race of two identical sends, already on the list. Nothing else counts (not 200 HTML from a proxy, not 401, not 429) */
           done('Thank you. Dr. Judy’s team will email your free ' + (kind === 'intro' ? 'intro' : 'chapter') + ' to ' + v + ' shortly.');
         })
         .catch(function () {

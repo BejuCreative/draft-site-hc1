@@ -1,4 +1,4 @@
--- BEJÚ site_leads v1 (STAGED 12-13, NOT APPLIED). Additive and idempotent; one transaction.
+-- BEJÚ site_leads v1 (applied live 12-13). Additive and idempotent; one transaction.
 -- Collects the email a visitor types into the free-chapter forms on Dr. Judy's HCW site (site = 'hcw').
 -- The browser uses the PUBLIC anon key: it may INSERT only, never read / change / delete. Founders (public.is_admin()) may read.
 -- Also: a DB-side flood throttle (trigger + private counter table), so a script holding the public key cannot fill the table.
@@ -10,15 +10,24 @@ create table if not exists public.site_leads (
   created_at  timestamptz not null default now(),
   site        text not null,
   form        text not null,
-  email       text not null check (char_length(email) <= 254 and email ~ '^[^[:space:]@]+@[^[:space:]@]+\.[^[:space:]@]+$'
-                  and email !~ '^[=+\-@\t\r]'),   -- no leading = + - @ (spreadsheet formula injection when a founder opens an export)
+  email       text not null check (char_length(email) <= 254 and email ~ '^[^[:space:]@]+@[^[:space:]@]+\.[^[:space:]@]+$'),
+                  -- A leading + or - is a legal address (+tag@, -x@) and is stored as typed. Formula injection is handled at EXPORT: prefix any cell starting with = + - @ tab or CR with an apostrophe.
   email_key   text generated always as (lower(email)) stored,   -- one row per address per form, any letter case
   page        text check (page is null or char_length(page) <= 300),
   referrer    text check (referrer is null or char_length(referrer) <= 300),
   consent     boolean not null,
   user_agent  text check (user_agent is null or char_length(user_agent) <= 300),
+  request_count     int not null default 1,        -- how many times this address asked (bumped by the trigger, anon cannot touch it)
+  last_requested_at timestamptz not null default now(),
   unique (site, form, email_key)
 );
+
+-- Patch for a table created by an earlier version of this file (idempotent).
+alter table public.site_leads add column if not exists request_count int not null default 1;
+alter table public.site_leads add column if not exists last_requested_at timestamptz not null default now();
+alter table public.site_leads drop constraint if exists site_leads_email_check;
+alter table public.site_leads add constraint site_leads_email_check
+  check (char_length(email) <= 254 and email ~ '^[^[:space:]@]+@[^[:space:]@]+\.[^[:space:]@]+$');
 
 alter table public.site_leads enable row level security;
 
@@ -47,9 +56,24 @@ revoke all on public.site_leads_throttle from public, anon, authenticated;
 create or replace function public.site_leads_throttle_fn() returns trigger
 language plpgsql security definer set search_path = pg_catalog, public as $fn$
 declare
-  nm int; nh int; nd int;
+  nm int; nh int; nd int; ne int;
   t timestamptz := pg_catalog.now();
+  ek text;
+  hit uuid;
 begin
+  -- 1. REPEAT address (same site + form + any letter case): keep the one row, bump its counter, drop the new row. Answers 201 like a new one (no enumeration).
+  --    This runs BEFORE the global counters, so repeats never use up the flood quota. A per-address bucket (5 bumps / hour) stops one address from spamming even the bump.
+  select s.id into hit from public.site_leads s where s.site = new.site and s.form = new.form and s.email_key = pg_catalog.lower(new.email);
+  if hit is not null then
+    ek := 'e:' || pg_catalog.md5(new.site || '|' || new.form || '|' || pg_catalog.lower(new.email)) || ':' || pg_catalog.to_char(t at time zone 'utc', 'YYYYMMDDHH24');
+    insert into public.site_leads_throttle as x (bucket, n, ts) values (ek, 1, t)
+      on conflict (bucket) do update set n = x.n + 1 returning x.n into ne;
+    if ne <= 5 then
+      update public.site_leads set request_count = request_count + 1, last_requested_at = t where id = hit;
+    end if;
+    return null;
+  end if;
+  -- 2. NEW address: global backstop counters (minute / hour / day).
   insert into public.site_leads_throttle as x (bucket, n, ts)
     values ('m:' || pg_catalog.to_char(t at time zone 'utc', 'YYYYMMDDHH24MI'), 1, t)
     on conflict (bucket) do update set n = x.n + 1 returning x.n into nm;
@@ -70,24 +94,11 @@ end
 $fn$;
 revoke execute on function public.site_leads_throttle_fn() from public, anon, authenticated;
 
+drop trigger if exists site_leads_zdedupe_trg on public.site_leads;   -- merged into the one trigger above (a single function = a fixed order)
+drop function if exists public.site_leads_dedupe_fn();
 drop trigger if exists site_leads_throttle_trg on public.site_leads;
 create trigger site_leads_throttle_trg before insert on public.site_leads
-  for each row execute function public.site_leads_throttle_fn();   -- per ROW: duplicates and bulk arrays count too
-
--- Duplicate skip inside the database (merged from site_leads_dedupe.sql). ON CONFLICT DO NOTHING (PostgREST ignore-duplicates) needs SELECT for anon, which anon must not have.
--- A repeat email is dropped by this trigger and the API still answers 201, so addresses cannot be enumerated. Fires AFTER the throttle trigger (alphabetical order).
-create or replace function public.site_leads_dedupe_fn() returns trigger
-language plpgsql security definer set search_path = pg_catalog, public as $fn$
-begin
-  if exists (select 1 from public.site_leads s where s.site = new.site and s.form = new.form and s.email_key = lower(new.email)) then
-    return null;
-  end if;
-  return new;
-end $fn$;
-revoke all on function public.site_leads_dedupe_fn() from public, anon, authenticated;
-drop trigger if exists site_leads_zdedupe_trg on public.site_leads;
-create trigger site_leads_zdedupe_trg before insert on public.site_leads
-  for each row execute function public.site_leads_dedupe_fn();
+  for each row execute function public.site_leads_throttle_fn();   -- per ROW: bulk arrays count too
 
 -- No update / delete policy and no grant: nobody changes a row through the API.
 notify pgrst, 'reload schema';
