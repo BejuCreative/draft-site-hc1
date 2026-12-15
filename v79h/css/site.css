@@ -1286,3 +1286,4 @@ html:not(.js) .lead-form{display:none}
 .dock-call{background:linear-gradient(180deg,#e7c28b,#c98d55);color:var(--ink)}
 .dock-call .dock-num{opacity:1}
 .bigi-step small.lc{text-transform:none;letter-spacing:.06em;font-size:15px}
+@media (max-width:600px){.press-ul{gap:8px}.press-ul li{height:46px;padding:7px 12px;border-radius:10px}.press-ul img{height:28px;max-width:100px}}
