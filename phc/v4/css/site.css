@@ -428,7 +428,7 @@ sup{font-size:.6em;line-height:0;vertical-align:super;letter-spacing:0}
 .vl-orbs{opacity:.9;animation:fadeo .45s 1.55s forwards}
 .vl-full{opacity:0;animation:fadei .45s 1.55s forwards}
 .vl-light{transform-box:fill-box;transform-origin:center;opacity:0;transform:scale(.2);animation:vlbloom 1.3s 1.8s ease-out forwards}
-.vl-w1,.vl-w2{margin:0;color:#59903F;font-family:var(--body);font-weight:800;text-align:center;opacity:0;transform:translateY(10px);animation:vlrise .6s ease-out forwards}
+.vl-w1,.vl-w2{margin:0;color:#3F6E2A;font-family:var(--body);font-weight:800;text-align:center;opacity:0;transform:translateY(10px);animation:vlrise .6s ease-out forwards}
 .vl-w1{font-size:clamp(24px,5vw,40px);letter-spacing:.14em;animation-delay:2.2s}
 .vl-w1 sup{font-size:.4em;letter-spacing:0;vertical-align:super}
 .vl-w2{font-size:clamp(11px,2vw,15px);letter-spacing:.28em;margin-top:-6px;animation-delay:2.4s}
