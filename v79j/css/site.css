@@ -1295,3 +1295,6 @@ a[data-consult-pay] .pulse-price{background:#fffdf8;color:var(--terra-d)}
 
 /* v79i Judy 12-14/12-16: the word "little" lowercase next to the little i (Cinzel has no lowercase) */
 .lw{font-family:var(--quote)!important;font-style:normal;font-weight:600;text-transform:lowercase;letter-spacing:0;font-size:1.12em}
+/* v79j (Simas 12-17): Frostbitten chip stays on screen while scrolling, desktop + phone; hidden only while the menu is open */
+.is-scrolled .site-header .fb-chip,.chip-off .site-header .fb-chip{opacity:1!important;transform:none!important;pointer-events:auto!important;visibility:visible!important}
+.nav-open .site-header .fb-chip{opacity:0!important;pointer-events:none!important;visibility:hidden!important}
