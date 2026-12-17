@@ -71,6 +71,8 @@
   .zoom .st-hero .actions{flex-direction:column;align-items:stretch}
   .zoom .st-hero .btn{min-height:48px;padding:10px 16px;font-size:15px}
 }
+@media (max-width:760px){.zoom .st-step:not(.st-a){bottom:68px}}
+.st-circle :focus-visible,.st-end :focus-visible{outline-color:var(--plum)}
 @media (max-height:640px){.zoom .st-cue{display:none}.zoom .st-panel img{width:min(36vw,22svh)}}
 
 /* ---------- $295 analysis lede ---------- */

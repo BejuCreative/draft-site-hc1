@@ -30,18 +30,19 @@
   var COL = { t: '#ecec79', l: '#c9d089', r: '#d5e486' }, ORDER = ['t', 'l', 'r'];
 
   /* ---- timeline in units (1 unit = half a screen of scroll) ---- */
-  var HERO = 3.3, BLOCK = 7.2, ZIN = 1.4, ZOUT0 = 6.2, END = HERO + 3 * BLOCK, TOTAL = END + 2.4;
+  var HERO = 3.3, BLOCK = 7.2, ZIN = 1.4, ZOUT0 = 6.2, END = HERO + 3 * BLOCK, TOTAL = END + 1.9;
   var steps = [];   // {el, a, b, f, axis}: fully on between a and b, fades over f on each side
   function add(el, a, b, f, axis) { steps.push({ el: el, a: a, b: b, f: f, axis: axis, last: -1 }); }
-  add(story.querySelector('.st-a'), -9, 0.75, 0.35, 'y');
-  add(story.querySelector('.st-b'), 1.35, 1.95, 0.35, 'y');
-  add(story.querySelector('.st-c'), 2.45, 3.0, 0.3, 'y');
+  /* windows never overlap: the outgoing step is gone before the next one starts */
+  add(story.querySelector('.st-a'), -9, 0.75, 0.25, 'y');
+  add(story.querySelector('.st-b'), 1.3, 1.95, 0.25, 'y');
+  add(story.querySelector('.st-c'), 2.5, 3.0, 0.25, 'y');
   [].forEach.call(story.querySelectorAll('.st-circle'), function (art, i) {
     var s = HERO + i * BLOCK, kids = art.querySelectorAll('.st-step');
-    add(kids[0], s + 1.45, s + 2.25, 0.3, 'x');
-    for (var j = 1; j < kids.length; j++) add(kids[j], s + 2.6 + (j - 1) * 1.25, s + 3.4 + (j - 1) * 1.25, 0.3, 'x');
+    add(kids[0], s + 1.45, s + 2.15, 0.2, 'x');
+    for (var j = 1; j < kids.length; j++) add(kids[j], s + 2.6 + (j - 1) * 1.3, s + 3.35 + (j - 1) * 1.3, 0.2, 'x');
   });
-  add(story.querySelector('.st-end'), END + 1.15, 99, 0.35, 'y');
+  add(story.querySelector('.st-end'), END + 1.1, 99, 0.3, 'y');
 
   var W, H, HDR, S, k, CY, Z, unit, top0, target = 0, cur = 0, raf = 0, lastT = 0;
 
@@ -65,7 +66,7 @@
   function read() {
     var y = window.scrollY;
     target = (y - top0) / unit;
-    barCheck(y, top0 + TOTAL * unit + H * 0.5);
+    barCheck(y, top0 + unit * 1.0);
     if (!raf) { lastT = 0; raf = requestAnimationFrame(tick); }
   }
 

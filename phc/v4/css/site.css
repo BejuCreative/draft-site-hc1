@@ -87,7 +87,7 @@ sup{font-size:.6em;line-height:0;vertical-align:super;letter-spacing:0}
 .nav .nav-cta:hover{background:var(--cta-2);transform:translateY(-1px)}
 .hdr-call{display:none}
 /* v4 (Judy 12-17): the header CTA carries the long "Personal Mind Map Analysis" label; links never wrap, the CTA may take two lines */
-@media (min-width:1101px){.nav a{white-space:nowrap}.nav .nav-cta{white-space:normal;max-width:250px;min-height:48px;padding:6px 14px;line-height:1.2;text-align:center;font-size:14px}}
+@media (min-width:1101px){.nav a{white-space:nowrap}.nav .nav-cta{white-space:normal;max-width:290px;min-height:48px;padding:6px 14px;line-height:1.2;text-align:center;font-size:14px}}
 @media (min-width:1101px) and (max-width:1400px){.nav a{padding:0 8px;font-size:14px;background-position:8px calc(100% - 10px)}.brand-t small{letter-spacing:.1em}}
 .nav-toggle{display:none;width:48px;height:48px;border:0;background:transparent;color:inherit;cursor:pointer;position:relative}
 .nav-toggle i{position:absolute;left:12px;right:12px;height:2px;background:currentColor;transition:transform .25s,top .25s}
