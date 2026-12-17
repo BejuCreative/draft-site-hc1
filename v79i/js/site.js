@@ -183,7 +183,7 @@
   if (veil) {
     var unveil = function () { veil.remove(); root.classList.remove('veil-run'); };
     if (!root.classList.contains('veil-run')) unveil();
-    else { $('.veil-b', veil).addEventListener('animationend', function (e) { if (e.animationName === 'veildown') unveil(); }); setTimeout(unveil, 4200);
+    else { veil.addEventListener('animationend', function (e) { if (e.animationName === 'vlout') unveil(); }); setTimeout(unveil, 4600);
       /* v79c: a visitor who scrolls (or jumps to the footer) during the intro gets the page at once, never the full-screen veil over it */
       if (window.scrollY > 0) unveil(); else window.addEventListener('scroll', unveil, { once: true, passive: true }); }
   }
