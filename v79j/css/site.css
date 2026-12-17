@@ -1298,3 +1298,6 @@ a[data-consult-pay] .pulse-price{background:#fffdf8;color:var(--terra-d)}
 /* v79j (Simas 12-17): Frostbitten chip stays on screen while scrolling, desktop + phone; hidden only while the menu is open */
 .is-scrolled .site-header .fb-chip,.chip-off .site-header .fb-chip{opacity:1!important;transform:none!important;pointer-events:auto!important;visibility:visible!important}
 .nav-open .site-header .fb-chip{opacity:0!important;pointer-events:none!important;visibility:hidden!important}
+/* v79j (Judy call 12-17): "The Mind Map System" one gold piece, "for Healing Childhood Wounds" a little bigger */
+.h76-title .h76-sys{display:block;font-size:.62em;letter-spacing:.01em;color:#B8823F;-webkit-text-fill-color:#B8823F;background:none;margin-bottom:.12em}
+.h76-title .h76-for{display:block;font-size:1.08em}
