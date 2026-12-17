@@ -6,10 +6,6 @@
   'use strict';
   var d = document, root = d.documentElement;
 
-  /* $295 hook (Judy 12-17): when the Authorize.Net link exists, put it here and every [data-consult-pay] button pays directly. */
-  var CONSULT_PAY_URL = '';
-  if (CONSULT_PAY_URL) [].forEach.call(d.querySelectorAll('[data-consult-pay]'), function (a) { a.href = CONSULT_PAY_URL; });
-
   var story = d.querySelector('.story'), bar = d.getElementById('ctaBar');
   if (!story) return;
   var stage = story.querySelector('.st-stage'), cam = story.querySelector('.st-cam'), fill = story.querySelector('.st-fill'),

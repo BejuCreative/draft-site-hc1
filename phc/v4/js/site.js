@@ -6,6 +6,10 @@
   function $$(s, c) { return [].slice.call((c || d).querySelectorAll(s)); }
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* v4 $295 hook (Judy 12-17): when the Authorize.Net link exists, put it here and every [data-consult-pay] button on every page pays directly. */
+  var CONSULT_PAY_URL = '';
+  if (CONSULT_PAY_URL) $$('[data-consult-pay]').forEach(function (a) { a.href = CONSULT_PAY_URL; });
+
   /* menu */
   var toggle = $('#navToggle'), nav = $('#nav');
   if (toggle && nav) {
@@ -70,5 +74,7 @@
     $('#mmNext').addEventListener('click', function () { show(cur + 1); });
     var h = parseInt((location.hash.match(/^#panel-(\d)$/) || [])[1], 10);
     show(h >= 1 && h <= 9 ? h - 1 : 0);
+    /* v4: a link to #panel-N (the home story's "Open panel N") lands on that panel, phones too */
+    if (h >= 1 && h <= 9) setTimeout(function () { panel.scrollIntoView({ block: window.innerWidth < 900 ? 'start' : 'center' }); }, 0);
   }
 })();

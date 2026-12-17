@@ -124,3 +124,7 @@
   .foot{padding-bottom:96px}
 }
 @media (prefers-reduced-motion:reduce){.cta-bar{transition:none}}
+
+/* the white opening (v79i) stays; the hero logo waits under it so the two logos never double-expose */
+.veil-run .st-cam svg{animation:stin .5s 3.5s both}
+@keyframes stin{from{opacity:0}to{opacity:1}}
