@@ -196,3 +196,6 @@ main h2 em,.story h1 em{font-style:italic;font-weight:400}
 /* v6 fixes round 1 */
 .skip:focus-visible{outline:3px solid var(--cta);outline-offset:2px}
 @media (min-width:901px){#the-book .book{grid-template-columns:1.2fr .8fr}#the-book .book-art{order:2}}
+/* veil subtitle: reveal by clip, not opacity, so its colour never reads faint (Lighthouse contrast) */
+.vl-w2{opacity:1;animation-name:vlclip;animation-fill-mode:both}
+@keyframes vlclip{from{clip-path:inset(0 0 100% 0);transform:translateY(10px)}to{clip-path:inset(0 0 0 0);transform:none}}
