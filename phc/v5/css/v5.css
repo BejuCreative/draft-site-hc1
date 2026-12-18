@@ -86,3 +86,9 @@
   .marq{flex-wrap:wrap}.marq-track{flex-wrap:wrap;justify-content:center;gap:20px}.marq-track[aria-hidden]{display:none}
   .flow::before{transition:none}
 }
+/* fixes 12-18 */
+.offer-price{margin:18px 0 22px}
+.offer-price .amt{line-height:1}
+.flow li{align-content:start;grid-template-rows:44px auto auto}
+.flow b{min-height:2.5em;display:flex;align-items:center}
+.final h2{padding-bottom:.12em;line-height:1.08}
