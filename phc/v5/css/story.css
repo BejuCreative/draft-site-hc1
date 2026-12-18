@@ -1,0 +1,130 @@
+/* PHC v4 (12-17): "like Prezi". The logo story (zoom into Encode / Decode / Recode) + Judy 12-17 additions.
+   Static by default (reduced motion, no JS): stacked cards. html.zoom (set in <head>) pins the stage and story.js drives it.
+   Motion = transform + opacity only. */
+
+.hdr{background:var(--brown)}                         /* always solid on v4: the stage under it turns green and cream */
+
+/* ---------- the story: static base ---------- */
+.story{position:relative;background:var(--plum);color:var(--paper)}
+.st-stage{position:relative;padding:calc(var(--hdr) + 40px) var(--pad) 72px;display:flex;flex-direction:column;align-items:center;gap:48px;text-align:center}
+.st-fill,.st-cream{display:none}
+.st-cam{order:-1;width:min(260px,62vw)}
+.st-logo{width:100%;height:auto;overflow:visible}
+.st-focus{opacity:0}
+.st-labels text{font:600 25px var(--serif);fill:var(--brown);text-anchor:middle}
+.st-step{max-width:760px;margin:0 auto}
+.st-k{font:700 13px/1.35 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--orb-3)}
+.story h1{font-size:clamp(40px,6vw,88px);font-weight:500;line-height:1;margin-top:14px}
+.st-q{font:500 clamp(34px,4.6vw,68px)/1.04 var(--serif);margin-top:10px}
+.st-q span{display:inline-block}
+.st-line{font:italic 500 clamp(21px,2vw,30px)/1.3 var(--serif);color:var(--orb-1);max-width:30ch;margin:0 auto}
+.st-hero .st-bot{margin-top:24px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.st-hero .actions{justify-content:center}
+.st-cue{display:none}
+.st-circle{width:100%;max-width:1040px;margin:0 auto;padding:clamp(32px,5vw,64px);border-radius:24px;color:var(--brown);display:grid;gap:36px;text-align:left}
+.st-c-t{background:var(--orb-1)}.st-c-l{background:var(--orb-2)}.st-c-r{background:var(--orb-3)}
+.st-circle .st-k,.st-end .st-k{color:var(--plum)}
+.st-title h2{font-size:clamp(56px,8vw,128px);font-weight:500;line-height:.95;margin-top:8px}
+.st-sub{font:italic 500 clamp(22px,2.2vw,32px)/1.25 var(--serif);margin-top:10px}
+.st-panel{display:grid;grid-template-columns:minmax(120px,220px) 1fr;gap:clamp(18px,3vw,40px);align-items:center;margin:0;max-width:none}
+.st-panel img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;box-shadow:0 18px 40px -22px rgba(42,22,31,.55)}
+.st-pt h3{font-size:clamp(32px,3.4vw,52px);font-weight:500;margin-top:6px}
+.st-pt p:not(.st-k){margin-top:10px;font-size:clamp(17px,1.35vw,20px);line-height:1.5;color:#2B1A21;max-width:46ch}
+.st-link{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:8px;color:var(--plum);font-weight:700;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.st-link svg{width:20px;height:20px;transition:transform .2s}
+.st-link:hover svg{transform:translateX(5px)}
+.st-end{background:var(--cream);color:var(--brown);border-radius:24px;padding:clamp(32px,5vw,64px);width:100%;max-width:1040px}
+.st-end .actions{justify-content:center;margin-top:26px}
+.st-q3{color:var(--plum)}
+@media (max-width:600px){.st-panel{grid-template-columns:1fr}.st-panel img{width:min(200px,60vw)}.st-hero .actions,.st-end .actions{flex-direction:column;align-items:stretch;width:100%}}
+
+/* ---------- the story: zoom mode (motion allowed) ---------- */
+.zoom .story{background:var(--plum);overflow:clip}
+.zoom .st-stage{position:sticky;top:0;height:100vh;height:100svh;padding:0;display:block;gap:0}
+.zoom .st-fill,.zoom .st-cream{display:block;position:absolute;left:0;right:0;top:0;bottom:-30vh;opacity:0;pointer-events:none}
+.zoom .st-cream{background:var(--cream);left:50%;right:auto;bottom:auto;top:var(--cy,50%);width:var(--cd,200vmax);height:var(--cd,200vmax);margin:calc(var(--cd,200vmax) / -2) 0 0 calc(var(--cd,200vmax) / -2);border-radius:50%;opacity:1;transform:scale(0)}
+.zoom .st-cam{position:absolute;left:50%;top:var(--cy,50%);width:var(--s,300px);height:var(--s,300px);margin:calc(var(--s,300px) / -2) 0 0 calc(var(--s,300px) / -2);transform-origin:50% 50%;order:0}
+.zoom .st-cam svg{width:100%;height:100%}
+.zoom .st-labels{opacity:0}
+.zoom .st-circle{display:contents}
+.zoom .st-step{position:absolute;left:0;right:0;top:var(--hdr);bottom:0;margin:0 auto;padding:24px var(--pad);max-width:none;display:flex;flex-direction:column;justify-content:center;align-items:center;opacity:0;pointer-events:none}
+.zoom .st-step.on{pointer-events:auto}
+.zoom .st-a{opacity:1}
+.zoom .st-hero{justify-content:space-between;padding-top:clamp(16px,3.5vh,40px);padding-bottom:clamp(16px,4vh,44px)}
+.zoom .st-hero .st-top,.zoom .st-hero .st-bot{max-width:900px;margin:0}
+.zoom .st-hero .st-bot{margin-top:0}
+.zoom .story h1{font-size:clamp(34px,min(6vw,7.4vh),84px)}
+.zoom .st-q{font-size:clamp(28px,min(4.6vw,6vh),68px)}
+.zoom .st-cue{display:block;font:700 11px/1 var(--body);letter-spacing:.32em;text-transform:uppercase;color:rgba(249,240,230,.6)}
+.zoom .st-cue::after{content:"";display:block;width:1px;height:28px;margin:10px auto 0;background:linear-gradient(var(--orb-3),transparent);animation:cue 2s ease-in-out infinite}
+@keyframes cue{0%,100%{transform:scaleY(.4);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}}
+.zoom .st-title,.zoom .st-panel{color:var(--brown)}
+.zoom .st-title{text-align:center}
+.zoom .st-panel{display:grid;grid-template-columns:minmax(0,clamp(160px,30vw,340px)) minmax(0,520px);justify-content:center;align-content:center;text-align:left}
+.zoom .st-panel img{width:100%;max-height:52vh}
+.zoom .st-end{background:none;border-radius:0;max-width:none;width:auto}
+@media (max-width:760px){
+  .zoom .st-panel{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:14px}
+  .zoom .st-panel img{width:min(46vw,28svh,200px)}
+  .zoom .st-pt p:not(.st-k){font-size:16px;margin-left:auto;margin-right:auto}
+  .zoom .st-pt h3{font-size:clamp(28px,8vw,40px)}
+  .zoom .st-hero .actions{flex-direction:column;align-items:stretch}
+  .zoom .st-hero .btn{min-height:48px;padding:10px 16px;font-size:15px}
+}
+@media (max-width:760px){.zoom .st-step:not(.st-a){bottom:68px}}
+.st-circle :focus-visible,.st-end :focus-visible{outline-color:var(--plum)}
+@media (max-height:640px){.zoom .st-cue{display:none}.zoom .st-panel img{width:min(36vw,22svh)}}
+
+/* ---------- $295 analysis lede ---------- */
+.sess-lede{margin-top:18px;max-width:44ch}
+.sess .actions .btn-cta{text-align:left}
+
+/* ---------- three healing pathways (Judy 12-17 order) ---------- */
+.ways{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,28px)}
+.way{display:flex;flex-direction:column;border-radius:12px;overflow:hidden;background:#fff;border:1px solid var(--line);transition:transform .25s,box-shadow .25s}
+.way:hover{transform:translateY(-2px);box-shadow:0 24px 48px -32px rgba(42,22,31,.55)}
+.way-img{display:block;aspect-ratio:16/10;overflow:hidden;background:var(--cream-2)}
+.way-img img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;transition:transform .6s}
+.way:hover .way-img img{transform:scale(1.03)}
+.way-body{display:flex;flex-direction:column;flex:1;padding:clamp(20px,2.4vw,30px)}
+.way .door-k{color:var(--plum-2)}
+.way h3{font-size:clamp(28px,2.4vw,36px);font-weight:500;margin-top:10px;color:var(--ink)}
+.way .door-p{color:var(--plum);margin-top:12px}
+.way .door-d{color:var(--muted);font-size:17px}
+.way .door-hol{color:var(--ink);background:rgba(236,236,121,.35);border-color:rgba(89,144,63,.4)}
+.way .btn{margin-top:auto;align-self:stretch}
+.way .door-d+.btn,.way .door-hol+.btn,.way .door-d+.btn-line{margin-top:24px}
+.way-body > :last-child{margin-top:auto}
+.way .door-d{margin-bottom:24px}
+.way .door-hol{margin-top:0;margin-bottom:24px}
+@media (max-width:900px){.ways{grid-template-columns:1fr}}
+/* $9.99 booklet: small, supplemental */
+.booklet{margin-top:22px;padding:10px 16px 10px 10px;gap:14px;max-width:560px}
+.booklet img{width:44px}
+.booklet b{font-size:19px}
+.booklet span{font-size:14px}
+.booklet em{font-size:20px}
+
+/* ---------- sanctuary (photo slots = TODO Judy photos) ---------- */
+.sanct{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(32px,6vw,96px);align-items:center}
+.sanct-line{margin-top:22px;font:italic 500 clamp(24px,2.2vw,32px)/1.3 var(--serif);color:var(--plum);max-width:28ch}
+.sanct .actions{margin-top:30px}
+.sanct-grid{display:grid;grid-template-columns:1.2fr 1fr;grid-template-rows:1fr 1fr;gap:12px;aspect-ratio:5/4}
+.sanct-slot{border-radius:10px;background:linear-gradient(160deg,#EFE3D6,#E3D3C2)}
+.sanct-slot.s1{grid-row:1/3;background:linear-gradient(170deg,#E6D8C8,#D8C6B2)}
+.sanct-slot.s4{background:linear-gradient(160deg,#DDE2C4,#CBD3A8)}
+@media (max-width:900px){.sanct{grid-template-columns:1fr}.sanct .actions{flex-direction:column;align-items:stretch}}
+
+/* ---------- phone bottom bar: the primary CTA ---------- */
+.cta-bar{display:none}
+@media (max-width:760px){
+  .cta-bar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(62,39,35,.96);box-shadow:0 -10px 30px -18px rgba(0,0,0,.6);transform:translateY(110%);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+  .cta-bar.on{transform:none}
+  .cta-bar .btn{width:100%;min-height:48px;padding:8px 14px;font-size:15px;line-height:1.25;text-align:center}
+  .foot{padding-bottom:96px}
+}
+@media (prefers-reduced-motion:reduce){.cta-bar{transition:none}}
+
+/* the white opening (v79i) stays; the hero logo waits under it so the two logos never double-expose */
+.veil-run .st-cam svg{animation:stin .5s 3.5s both}
+@keyframes stin{from{opacity:0}to{opacity:1}}

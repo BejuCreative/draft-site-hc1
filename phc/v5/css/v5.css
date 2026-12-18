@@ -1,0 +1,88 @@
+/* PHC v5 (Simas 12-18 "crazier, more salesy, more graphics"). Additive layer on v4. CSS-only motion, all off under reduced motion. */
+@keyframes orbFloat{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(4%,-6%) scale(1.08)}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(193,0,7,.55),0 14px 30px -14px rgba(193,0,7,.7)}60%{box-shadow:0 0 0 14px rgba(193,0,7,0),0 14px 30px -14px rgba(193,0,7,.7)}}
+@keyframes marq{to{transform:translateX(-100%)}}
+@keyframes spin{to{--a:360deg}}
+@property --a{syntax:"<angle>";initial-value:0deg;inherits:false}
+
+/* proof strip */
+.proof{background:var(--night);color:#F4E9EE;padding:clamp(40px,5vw,64px) 0;overflow:hidden}
+.proof-in{display:grid;gap:28px}
+.proof-h{font:700 13px/1.2 var(--body);letter-spacing:.22em;text-transform:uppercase;color:var(--orb-1);text-align:center}
+.marq{display:flex;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.marq-track{list-style:none;margin:0;padding:0 24px;display:flex;align-items:center;gap:64px;flex:none;min-width:100%;justify-content:space-around;animation:marq 26s linear infinite}
+.marq-track li{background:#fff;border-radius:10px;padding:10px 18px;display:flex;align-items:center}
+.marq-track img{height:34px;width:auto}
+.marq-track img.sq{height:44px}
+.facts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.facts li{border:1px solid rgba(236,236,121,.25);border-radius:12px;padding:20px;background:rgba(255,255,255,.03);display:grid;gap:6px}
+.facts b{font:600 clamp(40px,4vw,56px)/1 var(--serif);color:var(--orb-1)}
+.facts span{font-size:15px;line-height:1.4;color:#E2D3DA}
+@media (max-width:900px){.facts{grid-template-columns:1fr 1fr}}
+
+/* offer */
+.offer-sec{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 85% 10%,#5B2A45 0,#3a1b2c 45%,var(--night) 100%);color:#F7EEF2;padding:clamp(72px,9vw,128px) 0}
+.offer-orbs i,.final-orbs i{position:absolute;border-radius:50%;filter:blur(2px);opacity:.22;animation:orbFloat 14s ease-in-out infinite}
+.offer-orbs i:nth-child(1),.final-orbs i:nth-child(1){width:46vmax;height:46vmax;left:-14vmax;top:-18vmax;background:var(--orb-1)}
+.offer-orbs i:nth-child(2),.final-orbs i:nth-child(2){width:38vmax;height:38vmax;right:-12vmax;bottom:-16vmax;background:var(--orb-2);animation-delay:-5s}
+.offer-orbs i:nth-child(3),.final-orbs i:nth-child(3){width:26vmax;height:26vmax;left:40%;top:55%;background:var(--orb-3);animation-delay:-9s;opacity:.14}
+.offer{position:relative;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:center}
+.offer-photo{margin:0;position:relative}
+.offer-photo img{border-radius:18px;box-shadow:0 40px 80px -30px rgba(0,0,0,.7);width:100%}
+.offer-photo figcaption{position:absolute;left:16px;bottom:16px;background:rgba(42,22,31,.86);backdrop-filter:blur(6px);border:1px solid rgba(236,236,121,.3);border-radius:10px;padding:10px 14px;display:grid}
+.offer-photo figcaption b{font:600 20px/1.1 var(--serif)}
+.offer-photo figcaption span{font-size:14px;color:#E2D3DA}
+.offer-card{position:relative;border-radius:22px;padding:clamp(28px,4vw,52px);background:rgba(255,251,246,.06);backdrop-filter:blur(8px);isolation:isolate}
+.offer-card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:conic-gradient(from var(--a),var(--orb-1),var(--cta),var(--orb-2),var(--orb-3),var(--orb-1));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 8s linear infinite;z-index:-1}
+.offer-rib{display:inline-block;background:var(--orb-1);color:var(--night);font:700 13px/1 var(--body);letter-spacing:.18em;text-transform:uppercase;padding:9px 14px;border-radius:999px;margin-bottom:18px}
+.offer-card .h2{color:#fff;font-size:clamp(34px,3.8vw,58px)}
+.offer-price{display:flex;align-items:flex-start;gap:4px;margin:18px 0 6px;font-family:var(--serif);color:var(--orb-1);line-height:.9}
+.offer-price .cur{font-size:clamp(32px,3vw,44px);margin-top:10px}
+.offer-price .amt{font-size:clamp(88px,10vw,140px);font-weight:600;letter-spacing:-.03em;text-shadow:0 10px 40px rgba(236,236,121,.25)}
+.offer-lede{font-size:clamp(18px,1.4vw,21px);color:#EBDDE4;max-width:46ch}
+.flow{list-style:none;margin:28px 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;position:relative}
+.flow::before{content:"";position:absolute;top:21px;left:12%;right:12%;height:2px;background:linear-gradient(90deg,var(--orb-1),var(--orb-3));transform-origin:left;transform:scaleX(var(--p,0));transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.offer-card.in .flow{--p:1}
+.flow li{position:relative;display:grid;gap:6px;justify-items:center;text-align:center}
+.flow i{font:700 18px/42px var(--body);font-style:normal;width:44px;height:44px;border-radius:50%;background:var(--night);border:2px solid var(--orb-1);color:var(--orb-1)}
+.flow b{font-size:16px;color:#fff;line-height:1.25}
+.flow span{font-size:14px;line-height:1.4;color:#D8C8D0}
+.offer-card .know{color:#E9DCE3}
+.offer-card .know svg{color:var(--orb-1)}
+.btn-glow{animation:glow 2.4s ease-out infinite}
+.btn-cta:hover{transform:translateY(-2px)}
+.btn-line.on-dark-line,.offer-card .btn-line{color:#fff;border-color:rgba(255,255,255,.55)}
+@media (max-width:900px){.offer{grid-template-columns:1fr}.offer-photo{max-width:420px}.flow{grid-template-columns:1fr 1fr}.flow::before{display:none}}
+
+/* pathways */
+.way{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.way:hover{transform:translateY(-8px);box-shadow:0 30px 60px -30px rgba(74,32,56,.5)}
+.way-hot{position:relative;outline:2px solid var(--cta);outline-offset:-2px}
+.way-flag{position:absolute;top:14px;right:14px;z-index:2;background:var(--cta);color:#fff;font:700 12px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;padding:8px 12px;border-radius:999px;box-shadow:0 8px 20px -8px rgba(193,0,7,.8)}
+.cd{display:flex;gap:8px;margin:12px 0 16px}
+.cd span{flex:1;display:grid;justify-items:center;background:var(--night);color:#E2D3DA;border-radius:8px;padding:8px 4px;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.cd b{font:600 26px/1.1 var(--serif);color:var(--orb-1);letter-spacing:0}
+
+/* clue picker */
+.clue-box{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(22px,3vw,36px);box-shadow:0 30px 60px -40px rgba(74,32,56,.45)}
+.clue-ask{font:600 clamp(24px,2.2vw,30px)/1.2 var(--serif);margin-bottom:18px}
+.clue-chips{list-style:none;margin:0 0 22px;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.clue{font:600 17px/1 var(--body);padding:14px 18px;min-height:48px;border-radius:999px;border:1.5px solid var(--plum-2);background:transparent;color:var(--plum);cursor:pointer;transition:background .2s,color .2s,transform .15s}
+.clue:hover{transform:translateY(-1px)}
+.clue[aria-pressed="true"]{background:var(--plum);color:#fff;border-color:var(--plum)}
+.clue[aria-pressed="true"]::before{content:"\2713  "}
+.clue-msg{font-size:19px;line-height:1.5;color:var(--ink);margin-bottom:16px;min-height:2.9em}
+.clue-msg b{color:var(--cta)}
+
+/* final CTA */
+.final{position:relative;overflow:hidden;background:radial-gradient(110% 100% at 20% 0,#5B2A45 0,var(--night) 70%);color:#fff;text-align:center;padding:clamp(88px,11vw,150px) 0}
+.final-in{position:relative;display:grid;justify-items:center;gap:18px}
+.final h2{font-size:clamp(44px,6.4vw,96px);max-width:14ch;background:linear-gradient(90deg,#fff 0,var(--orb-1) 50%,#fff 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.final-sub{font-size:clamp(19px,1.6vw,23px);color:#E9DCE3}
+.final .actions{justify-content:center}
+
+@media (prefers-reduced-motion:reduce){
+  .marq-track,.offer-orbs i,.final-orbs i,.btn-glow,.offer-card::before{animation:none}
+  .marq{flex-wrap:wrap}.marq-track{flex-wrap:wrap;justify-content:center;gap:20px}.marq-track[aria-hidden]{display:none}
+  .flow::before{transition:none}
+}
