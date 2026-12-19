@@ -1,0 +1,204 @@
+/* PHC v7 (Simas 12-19: "colors off, make it cream, modern, crazy animations").
+   Loaded last on every page. 1) cream + espresso tokens (her lime orbs stay only inside her logo mark),
+   2) the story stage turns cream, 3) the v7 motion layer (js/v7.js adds html.v7m only when motion is allowed). */
+:root{
+  --paper:#F7F6EF;--cream:#EEF0E4;--cream-2:#E2E6D5;
+  --ink:#14251C;--muted:#4D5E53;--line:rgba(20,37,28,.14);
+  --brown:#14251C;--plum:#173022;--plum-2:#3D6B4A;--night:#0C1A12;
+  --cta:#2F5D40;--cta-2:#234831;
+  --orb-1:#D6DCA4;--orb-2:#C9D0B0;--orb-3:#D0D6B4;--leaf:#6E7B57;
+  --hair:rgba(20,37,28,.12);--hair-d:rgba(246,240,231,.16);
+  --clay:#2F5D40;--sand:#D6DCA4;--sage:#B9BE9C;--blush:#DCE2C4;
+  --spring:cubic-bezier(.34,1.56,.64,1);
+}
+body{background:var(--paper);color:var(--ink)}
+::selection{background:var(--clay);color:#fff}
+:focus-visible{outline-color:var(--clay)}
+.dark :focus-visible,.offer6 :focus-visible,.pq6 :focus-visible,.brown :focus-visible,.mission6 :focus-visible,.foot :focus-visible,.close :focus-visible{outline-color:var(--sand)}
+
+/* ---------- header: cream glass, espresso type ---------- */
+.hdr,.hdr.solid,.sub .hdr{background:transparent;color:var(--ink);box-shadow:0 1px 0 var(--hair)}
+/* glass lives on a pseudo-element: backdrop-filter on .hdr itself would trap the fixed phone menu inside the bar */
+.hdr::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(250,246,239,.95);-webkit-backdrop-filter:saturate(1.4) blur(16px);backdrop-filter:saturate(1.4) blur(16px)}
+.hdr{isolation:isolate}
+.brand-t small{color:var(--plum-2)}
+.nav .nav-cta{color:#fff}
+@media (max-width:1100px){
+  .nav{background:var(--paper)}
+  .nav li{border-bottom-color:var(--hair)}
+}
+.veil-run .veil{background:var(--paper)}
+
+/* ---------- the story: cream stage ---------- */
+.story,.zoom .story{background:var(--cream);color:var(--ink)}
+.st-k{color:var(--plum-2)}
+.story h1 em,.st-line{color:var(--clay)}
+.st-press{color:var(--muted)}
+.zoom .st-cue{color:var(--muted)}
+.zoom .st-cue::after{background:linear-gradient(var(--clay),transparent)}
+.story .btn-line{border-color:rgba(20,37,28,.35);color:var(--ink);background:rgba(255,255,255,.35)}
+.story .btn-line:hover{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.st-labels text{fill:var(--ink)}
+.st-c-t{background:#EEDFC4}.st-c-l{background:#DDE0C9}.st-c-r{background:#F0DDCF}
+.st-circle .st-k{color:var(--plum-2)}
+.st-pt p:not(.st-k){color:var(--ink)}
+/* the closing wipe becomes an espresso circle, so the hand-off line lands like a curtain */
+.zoom .st-cream{background:var(--night)}
+.zoom .st-end{color:var(--paper)}
+.zoom .st-end .st-k{color:var(--sand)}
+.zoom .st-end .st-q3{color:var(--paper)}
+.zoom .st-end .st-link{color:var(--sand)}
+.zoom .st-end :focus-visible{outline-color:var(--sand)}
+.st-end .st-q3{color:var(--plum)}
+
+/* ---------- dark sections: espresso, not plum ---------- */
+.offer6{background:radial-gradient(90% 90% at 85% 0,#24402F 0,var(--plum) 40%,var(--night) 100%)}
+.pq6{background:radial-gradient(80% 90% at 50% 0,#24402F 0,var(--plum) 55%,var(--night) 100%)}
+.mission6{background:radial-gradient(80% 70% at 50% 40%,#2E4D39,var(--plum) 50%,var(--night));--bg:#173022;--accent:#D6DCA4;--ink:#F7F6EF}
+.brown{background:var(--plum)}
+.offer6-photo::before{border-color:rgba(214,220,164,.35)}
+.alex6 .alex-badge{color:var(--sand)}
+
+/* ---------- subpage heads: cream with espresso type ---------- */
+.ph{background:var(--cream);color:var(--ink)}
+.ph .lede{color:var(--muted)}
+.ph .kicker{color:var(--plum-2)}
+.ph::after{opacity:.16}
+.ph .btn-line{border-color:rgba(20,37,28,.35);color:var(--ink);background:transparent}
+.ph .btn-line:hover{background:var(--ink);color:var(--paper)}
+
+/* ---------- buttons: clay CTA, soft radius ---------- */
+.btn{border-radius:999px}
+.btn-cta{background:var(--clay);box-shadow:0 1px 0 rgba(255,255,255,.2) inset,0 18px 36px -18px rgba(47,93,64,.75)}
+.btn-cta:hover{background:var(--cta-2)}
+.nav .nav-cta{border-radius:999px}
+
+/* ---------- progress line ---------- */
+.v7-prog{position:fixed;left:0;top:0;height:3px;width:100%;z-index:60;background:linear-gradient(90deg,var(--sand),var(--clay));transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+
+/* =================== motion layer: only with html.v7m =================== */
+
+/* aurora: three soft blobs drifting behind the hero / final / subpage heads (pre-blurred gradients, no filter) */
+.v7-aur{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.v7-aur i{position:absolute;width:60vmax;height:60vmax;border-radius:50%;opacity:.55;will-change:transform}
+.v7-aur i:nth-child(1){left:-18vmax;top:-22vmax;background:radial-gradient(circle,rgba(214,220,164,.9),rgba(214,220,164,0) 62%);animation:aur1 18s ease-in-out infinite alternate}
+.v7-aur i:nth-child(2){right:-20vmax;top:5vmax;background:radial-gradient(circle,rgba(185,190,156,.75),rgba(185,190,156,0) 62%);animation:aur2 22s ease-in-out infinite alternate}
+.v7-aur i:nth-child(3){left:20vmax;bottom:-30vmax;background:radial-gradient(circle,rgba(235,201,180,.8),rgba(235,201,180,0) 62%);animation:aur3 26s ease-in-out infinite alternate}
+@keyframes aur1{to{transform:translate(18vmax,14vmax) scale(1.15)}}
+@keyframes aur2{to{transform:translate(-16vmax,18vmax) scale(.9)}}
+@keyframes aur3{to{transform:translate(-10vmax,-20vmax) scale(1.2)}}
+.st-stage > .v7-aur{z-index:0}
+.final6,.ph,.paths6{position:relative;isolation:isolate}
+.final6 > .v7-aur,.ph > .v7-aur,.paths6 > .v7-aur{z-index:-1}
+
+/* hero title: letters rise out of a blur, one after another */
+.v7m .story h1 .ch{display:inline-block;animation:chIn 1.1s var(--ease-long,cubic-bezier(.16,1,.3,1)) both;animation-delay:calc(var(--i) * 38ms + .25s)}
+.v7m.veil-run .story h1 .ch{animation-delay:calc(var(--i) * 38ms + 3.55s)}
+.v7m .story h1 .wd{display:inline-block;white-space:nowrap}
+@keyframes chIn{from{transform:translateY(.6em) rotate(8deg) scale(.8);filter:blur(10px);opacity:0}to{transform:none;filter:none;opacity:1}}
+
+/* headings: every word slides up out of its own mask */
+.v7m .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .04em .14em;margin:0 -.04em -.14em}
+.v7m .wi{display:inline-block;transform:translateY(115%) rotate(7deg);transform-origin:0 100%;transition:transform 1.15s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i) * 55ms)}
+.v7m .in .wi,.v7m .wi.in{transform:none}
+
+/* blocks: wipe up (clip + lift, no opacity so contrast checks see real colours) */
+.v7m [data-rv]{clip-path:inset(0 0 100% 0);transform:translateY(46px);transition:clip-path 1.1s cubic-bezier(.16,1,.3,1),transform 1.1s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--d,0) * 90ms)}
+.v7m [data-rv].in{clip-path:inset(-20% -20% -20% -20%);transform:none}
+
+/* images: curtain wipe + slow settle */
+.v7m [data-img]{clip-path:inset(100% 0 0 0 round 18px);transition:clip-path .9s cubic-bezier(.77,0,.18,1);transition-delay:calc(var(--d,0) * 80ms)}
+.v7m [data-img] img{transform:scale(1.25);transition:transform 1.4s cubic-bezier(.16,1,.3,1)}
+.v7m [data-img].in{clip-path:inset(0 0 0 0 round 0)}
+.v7m [data-img].in img{transform:scale(1)}
+.v7m .offer6-photo[data-img]{clip-path:inset(100% 0 0 0);overflow:visible}
+.v7m .offer6-photo[data-img].in{clip-path:inset(-40px -40px -40px -40px)}
+
+/* parallax hooks */
+.v7m [data-par]{will-change:transform}
+
+/* giant scroll marquee (her own trademark lines) */
+.v7-marq{background:var(--paper);overflow:hidden;padding:clamp(28px,4vw,56px) 0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);user-select:none}
+.v7-row{display:flex;width:max-content;white-space:nowrap;will-change:transform}
+.v7-row span{font:400 clamp(56px,9vw,150px)/1.02 var(--serif);letter-spacing:-.025em;padding-right:.35em;color:var(--ink)}
+.v7-row span em{color:var(--clay)}
+.v7-row.o span{color:transparent;-webkit-text-stroke:1.2px rgba(20,37,28,.55)}
+.v7-row.o span em{-webkit-text-stroke-color:var(--clay)}
+.v7-row b{display:inline-block;width:.42em;height:.42em;margin:0 .28em .12em 0;border-radius:50%;background:var(--sand);vertical-align:middle}
+
+/* press logos: endless belt */
+.v7m .v7-belt{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.v7m .v7-belt .press6-logos{flex-wrap:nowrap;justify-content:flex-start;width:max-content;gap:0;animation:belt 28s linear infinite}
+.v7m .v7-belt .press6-logos li{padding:0 clamp(28px,4vw,56px)}
+.v7m .v7-belt:hover .press6-logos{animation-play-state:paused}
+@keyframes belt{to{transform:translateX(-50%)}}
+
+/* $295: a slow light runs through the price */
+.v7m .price6-n{background:linear-gradient(100deg,var(--sand) 0%,var(--sand) 38%,#FFF6E6 50%,var(--sand) 62%,var(--sand) 100%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 4.5s ease-in-out infinite}
+@keyframes sheen{0%{background-position:100% 0}60%,100%{background-position:-50% 0}}
+
+/* cards: 3D tilt with a moving light */
+.v7m .way6,.v7m .clue6-box,.v7m .booklet6{transform-style:preserve-3d;will-change:transform}
+.v7m .way6{position:relative}
+.v7m .way6::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(214,220,164,.35),transparent 45%)}
+.v7m .way6:hover::after{opacity:1}
+.v7m .way6.tilt,.v7m .clue6-box.tilt,.v7m .booklet6.tilt{transition:transform .15s linear,box-shadow .6s}
+
+/* clue chips: springy pop + ripple */
+.v7m .clue{position:relative;overflow:hidden;transition:background-color .35s,color .35s,border-color .35s,transform .5s var(--spring)}
+.v7m .clue[aria-pressed="true"]{animation:pop .55s var(--spring)}
+@keyframes pop{0%{transform:scale(1)}35%{transform:scale(.9)}100%{transform:scale(1)}}
+.clue[aria-pressed="true"]{background:var(--ink);border-color:var(--ink)}
+
+/* orbs: slow breathing + scroll spin (set by JS) */
+.v7m .pq6-orbs,.v7m .final6-logo{will-change:transform}
+
+/* custom cursor (fine pointers only) */
+.v7-cur,.v7-ring{position:fixed;left:0;top:0;z-index:90;pointer-events:none;border-radius:50%}
+.v7-cur{width:8px;height:8px;margin:-4px 0 0 -4px;background:var(--clay)}
+.v7-ring{width:42px;height:42px;margin:-21px 0 0 -21px;border:1.5px solid rgba(47,93,64,.55);transition:width .35s var(--spring),height .35s var(--spring),margin .35s var(--spring),background-color .3s}
+.v7-ring.big{width:72px;height:72px;margin:-36px 0 0 -36px;border-color:var(--sand);background:rgba(214,220,164,.12)}
+.v7-cur.hide,.v7-ring.hide{opacity:0}
+
+/* magnetic buttons: JS moves the button, the label lags a little behind */
+.v7m .btn.mag{transition:transform .5s var(--spring),background-color .35s,border-color .35s,color .35s,box-shadow .45s}
+
+/* header enters */
+.v7m .hdr{animation:hdrIn 1s cubic-bezier(.16,1,.3,1) backwards}
+.v7m.veil-run .hdr{animation-delay:3.4s}
+@keyframes hdrIn{from{transform:translateY(-100%)}to{transform:none}}
+
+/* facts: numbers count up (JS), cells lift */
+.v7m .facts6 b{display:inline-block}
+
+/* final: huge heading scales in with the scroll (JS sets --p 0..1) */
+.v7m .final6 h2{transform:scale(calc(.82 + .18 * var(--p,1)));transform-origin:50% 100%}
+
+@media (prefers-reduced-motion:reduce){
+  .v7-aur i,.v7m .press6-logos,.v7m .price6-n{animation:none!important}
+  .v7-cur,.v7-ring{display:none}
+}
+@media (hover:none),(pointer:coarse){.v7-cur,.v7-ring{display:none}}
+@media (max-width:760px){.v7-row span{font-size:clamp(44px,14vw,72px)}}
+
+/* the photo starts zoomed in: never let it widen the page */
+.v7m .offer6{overflow:clip}
+
+/* subpage heads: the faint logo watermark read as a lime wash */
+.ph::after{opacity:.06;filter:saturate(.4)}
+/* Sanctuary: no empty photo boxes until Judy sends her photos; copy goes centre stage over drifting orbs */
+.sanct6-grid{display:none}
+.sanct6-in{grid-template-columns:1fr;justify-items:center;text-align:center}
+.sanct6 .eyebrow{justify-content:center}.sanct6 .eyebrow::after{content:"";width:32px;height:1px;background:currentColor;opacity:.6}
+.sanct6-line{margin-left:auto;margin-right:auto}
+.sanct6 .actions{justify-content:center}
+.sanct6 h2{font-size:clamp(44px,6vw,96px);max-width:16ch}
+.sanct6{position:relative;isolation:isolate;overflow:clip}
+.sanct6 > .v7-aur{z-index:-1}
+/* hero logo floats and leans toward the pointer (inner svg only; story.js owns .st-cam) */
+.v7m .st-cam svg{transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+.v7m .st-logo{animation:breathe 6s ease-in-out infinite}
+@keyframes breathe{0%,100%{scale:1}50%{scale:1.035}}
+.veil-run .st-cam svg{animation:stin .5s 3.5s both}
+@media (prefers-reduced-motion:reduce){.v7m .st-logo{animation:none}}
+.vl-w1,.vl-w2{color:var(--ink)}
