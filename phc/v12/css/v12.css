@@ -20,14 +20,14 @@
 
 /* 3. Number pop-in (uses `scale`, so it never fights the reveal `transform`) */
 .zoom .np{opacity:0}
-.zoom .np.np-in{animation:v12pop .75s cubic-bezier(.3,1.6,.5,1) both}
-@keyframes v12pop{0%{opacity:0;scale:.55;filter:blur(6px)}60%{opacity:1;scale:1.1;filter:blur(0)}100%{opacity:1;scale:1;filter:none}}
+.zoom .np.np-in{animation:v12pop .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes v12pop{from{opacity:0;scale:.96}to{opacity:1;scale:1}}
 .o11-price{transform-origin:left bottom}
 
 /* 4. Form: error shake, dissolve, success check, confetti */
 .zoom .lead-row.shake{animation:v12shake .5s cubic-bezier(.36,.07,.19,.97)}
 @keyframes v12shake{10%,90%{translate:-2px 0}20%,80%{translate:4px 0}30%,50%,70%{translate:-8px 0}40%,60%{translate:8px 0}}
-.lead-form.dissolve input{transition:color .5s,filter .5s,letter-spacing .5s,opacity .5s;color:transparent;text-shadow:0 0 8px rgba(20,37,28,.5);letter-spacing:.4em;filter:blur(3px);opacity:.2}
+.lead-form.dissolve input{transition:color .35s,filter .35s,letter-spacing .35s,opacity .35s;color:transparent;text-shadow:0 0 8px rgba(20,37,28,.5);letter-spacing:.4em;filter:blur(3px);opacity:.2}
 .lead-form.dissolve .btn{transition:opacity .4s,scale .4s;opacity:.3;scale:.96}
 .lead-ok.ok-in{display:flex;align-items:center;gap:14px}
 .ok-check{flex:none;width:40px;height:40px;fill:none;stroke:#2F5D40;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
@@ -45,7 +45,7 @@
 /* 5. Skeleton then reveal for a YouTube player while it loads */
 .v11-list li{position:relative}
 .v11-list li.sk-wait iframe{opacity:0}
-.v11-list li.sk-wait::before{content:"";position:absolute;left:0;top:0;width:100%;aspect-ratio:9/12;border-radius:18px;background:linear-gradient(100deg,#1d2c23 30%,#2e4336 50%,#1d2c23 70%) 0 0/250% 100%;animation:v12sk 1.2s linear infinite}
+.v11-list li.sk-wait::before{content:"";position:absolute;left:0;top:0;width:100%;aspect-ratio:16/9;border-radius:18px;background:linear-gradient(100deg,#1d2c23 30%,#2e4336 50%,#1d2c23 70%) 0 0/250% 100%;animation:v12sk 1.2s linear infinite}
 .v11-list li.sk-in iframe{animation:v12reveal .6s ease-out both}
 @keyframes v12sk{to{background-position:-150% 0}}
 @keyframes v12reveal{from{opacity:0;filter:blur(10px);scale:1.02}}
@@ -55,7 +55,7 @@
 
 /* 7. 3D tilt: book cover and video cards follow the pointer, with a soft light */
 .t3d{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out;will-change:transform}
-.v11-play.t3d::after,.k11-also{position:relative}
+.k11-also{position:relative}
 .v11-play.t3d::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.22),transparent 55%);opacity:0;transition:opacity .3s}
 .v11-play.t3d:hover::after{opacity:1}
 .k11-also img.t3d{box-shadow:0 30px 60px -30px rgba(14,28,20,.6)}
@@ -63,16 +63,14 @@
 /* 8. Card focus: the review you point at lifts, the other steps back */
 @media (hover:hover) and (pointer:fine) and (min-width:900px){
   .zoom .r11-list li{transition:translate .45s cubic-bezier(.3,1.4,.5,1),opacity .7s,transform 1s cubic-bezier(.2,.8,.2,1),filter .35s}
-  .zoom .r11-list:hover li{filter:opacity(.55)}
   .zoom .r11-list li:hover{translate:0 -10px;filter:none}
 }
 
 /* 9. Shimmer text on "Coming soon" */
-.zoom #the-book .soon span:last-child{background:linear-gradient(100deg,var(--cta) 35%,#9FC27E 50%,var(--cta) 65%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:v12shim 3.2s linear infinite}
+.zoom #the-book .soon span:last-child{background:linear-gradient(100deg,var(--cta) 35%,#9FC27E 50%,var(--cta) 65%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:v12shim 5.5s linear infinite}
 @keyframes v12shim{to{background-position:-150% 0}}
 
-/* 10. Organic shimmer on the closing headline's green word: slow, like light through leaves */
-.zoom .z11 h2 em{background:radial-gradient(60% 120% at 20% 50%,#C8D95A,transparent 60%),radial-gradient(50% 100% at 80% 40%,#8FB07A,transparent 60%),var(--cta);background-size:220% 160%,200% 180%,100% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:v12org 9s ease-in-out infinite alternate}
-@keyframes v12org{0%{background-position:0% 30%,100% 60%,0 0}50%{background-position:70% 70%,30% 20%,0 0}100%{background-position:100% 40%,0% 80%,0 0}}
+/* 10. Touch press state: phones get a gentle press on the main buttons and video cards */
+.zoom .btn-cta:active,.zoom .v11-play:active{scale:.97}
 
 @media (prefers-reduced-motion:reduce){.cf{display:none}}

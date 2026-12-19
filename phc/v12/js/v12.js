@@ -9,8 +9,8 @@
 
   /* 1. Text swap on the main buttons: the label rolls up, the same label rolls in.
         The copy is aria-hidden, so the button's name stays the same. */
-  $$('.btn-cta').forEach(function (b) {
-    if (b.children.length || !b.textContent.trim()) return;
+  if (fine) $$('a.btn-cta').forEach(function (b) {
+    if (b.children.length || !b.textContent.trim() || b.textContent.trim().length > 30) return;
     var t = b.textContent.trim();
     b.textContent = '';
     var w = d.createElement('span'); w.className = 'sw';
@@ -20,14 +20,14 @@
   });
 
   /* 2. Number pop-in: credentials and the $295 price pop as they enter the screen */
-  var pops = $$('.j11-cred b, .o11-price');
+  var pops = $$('.j11-cred b[data-count], .o11-price');
   if (motion && 'IntersectionObserver' in window) {
     pops.forEach(function (el) { el.classList.add('np'); });
     var pio = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         if (!e.isIntersecting) return;
-        var el = e.target, i = pops.indexOf(el) % 4;
-        el.style.animationDelay = (i * 0.12) + 's';
+        var el = e.target, sib = el.closest('.j11-cred') ? $$('.j11-cred b[data-count]') : [el];
+        el.style.animationDelay = (sib.indexOf(el) * 0.1) + 's';
         el.classList.add('np-in'); pio.unobserve(el);
       });
     }, { rootMargin: '0px 0px -12% 0px' });
@@ -57,7 +57,7 @@
     }
     if (!motion) return finish();
     f.classList.add('dissolve');
-    setTimeout(finish, 560);
+    setTimeout(finish, 380);
   };
   var COLORS = ['#2F5D40', '#C8D95A', '#E4E07A', '#8FB07A', '#14251C'];
   function burst(from) {
@@ -65,14 +65,14 @@
     var r = from.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
     var layer = d.createElement('div'); layer.className = 'cf'; layer.setAttribute('aria-hidden', 'true');
     d.body.appendChild(layer);
-    for (var i = 0; i < 26; i++) {
-      var p = d.createElement('i'), ang = Math.random() * Math.PI * 2, dist = 50 + Math.random() * 90;
+    for (var i = 0; i < 14; i++) {
+      var p = d.createElement('i'), ang = Math.random() * Math.PI * 2, dist = 36 + Math.random() * 50;
       p.style.left = x + 'px'; p.style.top = y + 'px'; p.style.background = COLORS[i % COLORS.length];
       if (i % 3 === 0) p.style.borderRadius = '50%';
       layer.appendChild(p);
       p.animate([
         { transform: 'translate(-50%,-50%) scale(.4) rotate(0deg)', opacity: 1 },
-        { transform: 'translate(calc(-50% + ' + Math.cos(ang) * dist + 'px), calc(-50% + ' + (Math.sin(ang) * dist + 40) + 'px)) scale(1) rotate(' + (Math.random() * 540 - 270) + 'deg)', opacity: 0 }
+        { transform: 'translate(calc(-50% + ' + Math.cos(ang) * dist + 'px), calc(-50% + ' + (Math.sin(ang) * dist + 20) + 'px)) scale(1) rotate(' + (Math.random() * 540 - 270) + 'deg)', opacity: 0 }
       ], { duration: 900 + Math.random() * 400, easing: 'cubic-bezier(.15,.7,.3,1)', fill: 'forwards' });
     }
     setTimeout(function () { layer.remove(); }, 1500);
@@ -93,24 +93,24 @@
   /* 6. FAQ: smooth open and close (the plus already turns into a cross). Native <details> keyboard use is kept. */
   if (motion && Element.prototype.animate) {
     $$('details.f11').forEach(function (det) {
-      var sum = det.querySelector('summary'), anim = null;
+      var sum = det.querySelector('summary'), anim = null, closing = false;
       sum.addEventListener('click', function (e) {
         e.preventDefault();
         if (anim) anim.cancel();
         var start = det.offsetHeight;
         det.style.overflow = 'hidden';
-        if (!det.open) {
+        if (!det.open || closing) {
+          closing = false; det.classList.remove('closing');
           det.open = true;
           var end = det.offsetHeight;
           anim = det.animate({ height: [start + 'px', end + 'px'] }, { duration: 380, easing: 'cubic-bezier(.2,.8,.2,1)' });
           var p = det.querySelector('p'); if (p) p.animate({ opacity: [0, 1], transform: ['translateY(-8px)', 'none'] }, { duration: 380, easing: 'ease-out' });
         } else {
-          det.classList.add('closing');
+          closing = true; det.classList.add('closing');
           anim = det.animate({ height: [start + 'px', sum.offsetHeight + 'px'] }, { duration: 300, easing: 'cubic-bezier(.4,0,.2,1)' });
-          anim.onfinish = function () { det.open = false; det.classList.remove('closing'); };
+          anim.onfinish = function () { if (closing) { det.open = false; closing = false; det.classList.remove('closing'); } };
         }
         anim.addEventListener('finish', function () { det.style.overflow = ''; anim = null; });
-        anim.addEventListener('cancel', function () { det.classList.remove('closing'); });
       });
     });
   }
@@ -121,8 +121,8 @@
       el.classList.add('t3d');
       el.addEventListener('pointermove', function (e) {
         var r = el.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
-        el.style.setProperty('--ry', (px * 14).toFixed(2) + 'deg');
-        el.style.setProperty('--rx', (-py * 14).toFixed(2) + 'deg');
+        el.style.setProperty('--ry', (px * 7).toFixed(2) + 'deg');
+        el.style.setProperty('--rx', (-py * 7).toFixed(2) + 'deg');
         el.style.setProperty('--gx', ((px + .5) * 100).toFixed(1) + '%');
         el.style.setProperty('--gy', ((py + .5) * 100).toFixed(1) + '%');
       });
