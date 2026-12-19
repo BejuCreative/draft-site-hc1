@@ -49,7 +49,7 @@
   }, { rootMargin: '0px 0px -10% 0px' });
 
   $$('main h2, .ph h1, .final6-sub, .sanct6-line').forEach(function (h) {
-    if (h.closest('.story') || h.closest('.c11-open') || h.classList.contains('mo-wh__text') || h.classList.contains('eyebrow')) return;
+    if (h.closest('.story') || h.closest('.c11-open') || h.id === 'bookTitle' || h.classList.contains('mo-wh__text') || h.classList.contains('eyebrow')) return;
     splitWords(h, false); io.observe(h);
   });
 

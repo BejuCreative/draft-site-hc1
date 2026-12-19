@@ -40,8 +40,8 @@
     cz.forEach(function (el) {
       var r = el.getBoundingClientRect(), span = r.height - vh;
       if (r.bottom < -50 || r.top > vh + 50) return;
-      var p = clamp(-r.top / (span * .8)), pa = clamp((vh - r.top) / vh), e = ease(p);
-      var r0 = Math.min(vw, vh) * (vw < 760 ? .34 : .22), r1 = Math.hypot(vw, vh) * .62;
+      var p = clamp((vh * .35 - r.top) / (span * .75 + vh * .35)), pa = clamp((vh - r.top) / vh), e = ease(p);
+      var r0 = Math.min(vw, vh) * (vw < 760 ? .42 : .36), r1 = Math.hypot(vw, vh) * .62;
       el.style.setProperty('--cr', (r0 + (r1 - r0) * e).toFixed(1) + 'px');
       el.style.setProperty('--p', e.toFixed(3));
       el.style.setProperty('--pa', pa.toFixed(3));
