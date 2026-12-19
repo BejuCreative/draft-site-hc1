@@ -17,7 +17,10 @@ body{background:var(--paper);color:var(--ink)}
 .dark :focus-visible,.offer6 :focus-visible,.pq6 :focus-visible,.brown :focus-visible,.mission6 :focus-visible,.foot :focus-visible,.close :focus-visible{outline-color:var(--sand)}
 
 /* ---------- header: cream glass, espresso type ---------- */
-.hdr,.hdr.solid,.sub .hdr{background:rgba(250,246,239,.9);color:var(--ink);-webkit-backdrop-filter:saturate(1.4) blur(16px);backdrop-filter:saturate(1.4) blur(16px);box-shadow:0 1px 0 var(--hair)}
+.hdr,.hdr.solid,.sub .hdr{background:transparent;color:var(--ink);box-shadow:0 1px 0 var(--hair)}
+/* glass lives on a pseudo-element: backdrop-filter on .hdr itself would trap the fixed phone menu inside the bar */
+.hdr::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(250,246,239,.95);-webkit-backdrop-filter:saturate(1.4) blur(16px);backdrop-filter:saturate(1.4) blur(16px)}
+.hdr{isolation:isolate}
 .brand-t small{color:var(--plum-2)}
 .nav .nav-cta{color:#fff}
 @media (max-width:1100px){
@@ -104,8 +107,8 @@ body{background:var(--paper);color:var(--ink)}
 .v7m [data-rv].in{clip-path:inset(-20% -20% -20% -20%);transform:none}
 
 /* images: curtain wipe + slow settle */
-.v7m [data-img]{clip-path:inset(100% 0 0 0 round 18px);transition:clip-path 1.5s cubic-bezier(.77,0,.18,1);transition-delay:calc(var(--d,0) * 120ms)}
-.v7m [data-img] img{transform:scale(1.35);transition:transform 2.2s cubic-bezier(.16,1,.3,1)}
+.v7m [data-img]{clip-path:inset(100% 0 0 0 round 18px);transition:clip-path .9s cubic-bezier(.77,0,.18,1);transition-delay:calc(var(--d,0) * 80ms)}
+.v7m [data-img] img{transform:scale(1.25);transition:transform 1.4s cubic-bezier(.16,1,.3,1)}
 .v7m [data-img].in{clip-path:inset(0 0 0 0 round 0)}
 .v7m [data-img].in img{transform:scale(1)}
 .v7m .offer6-photo[data-img]{clip-path:inset(100% 0 0 0);overflow:visible}
@@ -151,17 +154,17 @@ body{background:var(--paper);color:var(--ink)}
 .v7m .pq6-orbs,.v7m .final6-logo{will-change:transform}
 
 /* custom cursor (fine pointers only) */
-.v7-cur,.v7-ring{position:fixed;left:0;top:0;z-index:90;pointer-events:none;border-radius:50%;mix-blend-mode:difference}
-.v7-cur{width:8px;height:8px;margin:-4px 0 0 -4px;background:#fff}
-.v7-ring{width:42px;height:42px;margin:-21px 0 0 -21px;border:1.5px solid #fff;transition:width .35s var(--spring),height .35s var(--spring),margin .35s var(--spring),background-color .3s}
-.v7-ring.big{width:84px;height:84px;margin:-42px 0 0 -42px;background:#fff}
+.v7-cur,.v7-ring{position:fixed;left:0;top:0;z-index:90;pointer-events:none;border-radius:50%}
+.v7-cur{width:8px;height:8px;margin:-4px 0 0 -4px;background:var(--clay)}
+.v7-ring{width:42px;height:42px;margin:-21px 0 0 -21px;border:1.5px solid rgba(168,74,38,.55);transition:width .35s var(--spring),height .35s var(--spring),margin .35s var(--spring),background-color .3s}
+.v7-ring.big{width:72px;height:72px;margin:-36px 0 0 -36px;border-color:var(--sand);background:rgba(232,199,155,.12)}
 .v7-cur.hide,.v7-ring.hide{opacity:0}
 
 /* magnetic buttons: JS moves the button, the label lags a little behind */
 .v7m .btn.mag{transition:transform .5s var(--spring),background-color .35s,border-color .35s,color .35s,box-shadow .45s}
 
 /* header enters */
-.v7m .hdr{animation:hdrIn 1s cubic-bezier(.16,1,.3,1) both}
+.v7m .hdr{animation:hdrIn 1s cubic-bezier(.16,1,.3,1) backwards}
 .v7m.veil-run .hdr{animation-delay:3.4s}
 @keyframes hdrIn{from{transform:translateY(-100%)}to{transform:none}}
 
@@ -180,3 +183,22 @@ body{background:var(--paper);color:var(--ink)}
 
 /* the photo starts zoomed in: never let it widen the page */
 .v7m .offer6{overflow:clip}
+
+/* subpage heads: the faint logo watermark read as a lime wash */
+.ph::after{opacity:.06;filter:saturate(.4)}
+/* Sanctuary: no empty photo boxes until Judy sends her photos; copy goes centre stage over drifting orbs */
+.sanct6-grid{display:none}
+.sanct6-in{grid-template-columns:1fr;justify-items:center;text-align:center}
+.sanct6 .eyebrow{justify-content:center}.sanct6 .eyebrow::after{content:"";width:32px;height:1px;background:currentColor;opacity:.6}
+.sanct6-line{margin-left:auto;margin-right:auto}
+.sanct6 .actions{justify-content:center}
+.sanct6 h2{font-size:clamp(44px,6vw,96px);max-width:16ch}
+.sanct6{position:relative;isolation:isolate;overflow:clip}
+.sanct6 > .v7-aur{z-index:-1}
+/* hero logo floats and leans toward the pointer (inner svg only; story.js owns .st-cam) */
+.v7m .st-cam svg{transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+.v7m .st-logo{animation:breathe 6s ease-in-out infinite}
+@keyframes breathe{0%,100%{scale:1}50%{scale:1.035}}
+.veil-run .st-cam svg{animation:stin .5s 3.5s both}
+@media (prefers-reduced-motion:reduce){.v7m .st-logo{animation:none}}
+.vl-w1,.vl-w2{color:var(--ink)}

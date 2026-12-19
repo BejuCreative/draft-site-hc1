@@ -19,7 +19,7 @@
 
   /* ---------- aurora blobs ---------- */
   function aurora(host) { if (!host) return; var a = d.createElement('div'); a.className = 'v7-aur'; a.setAttribute('aria-hidden', 'true'); a.innerHTML = '<i></i><i></i><i></i>'; host.insertBefore(a, host.firstChild); }
-  aurora(d.querySelector('.st-stage')); aurora(d.querySelector('.final6')); aurora(d.querySelector('.ph')); aurora(d.querySelector('.paths6'));
+  aurora(d.querySelector('.st-stage')); aurora(d.querySelector('.final6')); aurora(d.querySelector('.ph')); aurora(d.querySelector('.paths6')); aurora(d.querySelector('.sanct6'));
 
   /* ---------- split text: walk text nodes so <em>, <sup>, <strong> survive ---------- */
   function splitWords(el, chars) {
@@ -144,6 +144,14 @@
   addEventListener('pointermove', function (e) { mx = e.clientX; my = e.clientY; cur.classList.remove('hide'); ring.classList.remove('hide'); if (!cRaf) cRaf = requestAnimationFrame(cFrame); }, { passive: true });
   d.addEventListener('pointerleave', function () { cur.classList.add('hide'); ring.classList.add('hide'); });
   d.addEventListener('pointerover', function (e) { ring.classList.toggle('big', !!(e.target.closest && e.target.closest('a,button,.way6,input,label'))); });
+
+  /* ---------- hero logo leans toward the pointer ---------- */
+  var heroSvg = d.querySelector('.st-cam svg'), storyEl = d.querySelector('.story');
+  if (heroSvg && storyEl) storyEl.addEventListener('pointermove', function (e) {
+    if (scrollY > innerHeight * 0.6) { heroSvg.style.transform = ''; return; }
+    var x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;
+    heroSvg.style.transform = 'perspective(800px) rotateY(' + (x * 18).toFixed(2) + 'deg) rotateX(' + (-y * 14).toFixed(2) + 'deg) translate(' + (x * 24).toFixed(1) + 'px,' + (y * 18).toFixed(1) + 'px)';
+  });
 
   /* ---------- magnetic buttons ---------- */
   $$('.btn, .nav-cta').forEach(function (b) {
