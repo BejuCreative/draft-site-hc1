@@ -160,3 +160,4 @@ body{background:var(--paper)}
 @keyframes h8drift{to{transform:translate(8vw,6vh) scale(1.2)}}
 @keyframes mm8roll{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.h8-svg{transition:none}.h8-orb use{transition:none}}
+.h8-tl{display:contents}
