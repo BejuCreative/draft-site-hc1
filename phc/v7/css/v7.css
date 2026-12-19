@@ -177,3 +177,6 @@ body{background:var(--paper);color:var(--ink)}
 }
 @media (hover:none),(pointer:coarse){.v7-cur,.v7-ring{display:none}}
 @media (max-width:760px){.v7-row span{font-size:clamp(44px,14vw,72px)}}
+
+/* the photo starts zoomed in: never let it widen the page */
+.v7m .offer6{overflow:clip}
