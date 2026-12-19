@@ -36,8 +36,8 @@
   add(story.querySelector('.st-c'), 2.5, 3.0, 0.25, 'y');
   [].forEach.call(story.querySelectorAll('.st-circle'), function (art, i) {
     var s = HERO + i * BLOCK, kids = art.querySelectorAll('.st-step');
-    add(kids[0], s + 1.15, s + 2.1, 0.28, 'x');
-    for (var j = 1; j < kids.length; j++) add(kids[j], s + 2.5 + (j - 1) * 1.1, s + 3.3 + (j - 1) * 1.1, 0.28, 'x');
+    add(kids[0], s + 0.85, s + 2.2, 0.15, 'x');   /* v10: arrives while the zoom is still filling the screen */
+    for (var j = 1; j < kids.length; j++) add(kids[j], s + 2.5 + (j - 1) * 1.1, s + 3.3 + (j - 1) * 1.1 + (j === kids.length - 1 ? 0.55 : 0), 0.15, 'x');   /* the last beat rides the zoom-out */   /* fades meet exactly: never two scenes at once */
   });
   add(story.querySelector('.st-end'), END + 0.5, 99, 0.3, 'y');
 
@@ -90,7 +90,8 @@
     var tr = 'translate3d(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px,0) scale(' + z.toFixed(4) + ')|' + camOp.toFixed(3);
     if (tr !== lastCam) { lastCam = tr; var p = tr.split('|'); cam.style.transform = p[0]; cam.style.opacity = p[1]; }
     var fk = fillOn ? s.c : '';
-    if (fk !== lastFill) { lastFill = fk; if (fk) fill.style.backgroundColor = COL[fk]; fill.style.opacity = fk ? 1 : 0; stage.setAttribute('data-in', fk); }
+    if (fk !== lastFill) { lastFill = fk; if (fk) fill.style.backgroundColor = COL[fk]; fill.style.opacity = fk ? 1 : 0; }
+    var din = s.c && s.e > 0.75 ? s.c : ''; if (din !== stage._din) { stage._din = din; stage.setAttribute('data-in', din); }
     ORDER.forEach(function (c) { var o = s.c === c ? +s.f.toFixed(3) : 0; if (o !== lastFoc[c]) { lastFoc[c] = o; focus[c].style.opacity = o; } });
     var lab = +(u < HERO ? clamp((u - 2.3) / 0.4) : s.c ? clamp(1 - s.e * 4) : 1).toFixed(3);
     if (lab !== lastLab) { lastLab = lab; labels.style.opacity = lab; }
