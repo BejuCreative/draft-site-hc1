@@ -203,3 +203,4 @@ body{background:var(--paper)}
 @media (max-width:900px){.sess-photo{order:2;max-height:42svh}}
 @media (max-width:760px){.zoom .st-end .btn-line,.zoom .st-end .st-press{display:none}}
 .st-labels text{font-size:21px}
+@media (max-width:760px){.zoom .st-pt .actions .st-link{justify-content:center}}

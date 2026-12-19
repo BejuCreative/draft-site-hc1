@@ -72,11 +72,11 @@
 
   /* ---------- count-ups on the facts ---------- */
   $$('.facts6 b').forEach(function (b) {
-    var n = parseInt(b.textContent, 10); if (!n) return;
+    var n = parseInt(b.textContent, 10), suf = b.textContent.replace(/^\d+/, ''); if (!n) return;
     var li = b.closest('li'), done = false;
     li._onIn = function () {
       if (done) return; done = true; var t0 = performance.now();
-      (function step(t) { var x = Math.min(1, (t - t0) / 1600), e = 1 - Math.pow(1 - x, 4); b.textContent = Math.round(n * e); if (x < 1) requestAnimationFrame(step); })(t0);
+      (function step(t) { var x = Math.min(1, (t - t0) / 1600), e = 1 - Math.pow(1 - x, 4); b.textContent = Math.round(n * e) + (x < 1 ? '' : suf); if (x < 1) requestAnimationFrame(step); })(t0);
     };
   });
 

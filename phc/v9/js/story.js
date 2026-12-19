@@ -27,7 +27,7 @@
   var COL = { t: '#EAEECF', l: '#D3DDC0', r: '#1F3D2B' }   /* v9: pale lime, sage, deep forest (the premium circle goes dark) */, ORDER = ['t', 'l', 'r'];
 
   /* ---- timeline in units (1 unit = half a screen of scroll) ---- */
-  var HERO = 3.3, BLOCK = 7.2, ZIN = 1.4, ZOUT0 = 6.2, END = HERO + 3 * BLOCK, TOTAL = END + 2.6;
+  var HERO = 3.3, BLOCK = 5.6, ZIN = 1.4, ZOUT0 = 4.5,   /* v9: 2 beats per circle, so the hold is shorter (no blank stretch) */ END = HERO + 3 * BLOCK, TOTAL = END + 2.6;
   var steps = [];   // {el, a, b, f, axis}: fully on between a and b, fades over f on each side
   function add(el, a, b, f, axis) { steps.push({ el: el, a: a, b: b, f: f, axis: axis, last: -1 }); }
   /* windows never overlap: the outgoing step is gone before the next one starts */
@@ -36,8 +36,8 @@
   add(story.querySelector('.st-c'), 2.5, 3.0, 0.25, 'y');
   [].forEach.call(story.querySelectorAll('.st-circle'), function (art, i) {
     var s = HERO + i * BLOCK, kids = art.querySelectorAll('.st-step');
-    add(kids[0], s + 1.45, s + 2.15, 0.2, 'x');
-    for (var j = 1; j < kids.length; j++) add(kids[j], s + 2.6 + (j - 1) * 1.3, s + 3.35 + (j - 1) * 1.3, 0.2, 'x');
+    add(kids[0], s + 1.15, s + 2.1, 0.28, 'x');
+    for (var j = 1; j < kids.length; j++) add(kids[j], s + 2.5 + (j - 1) * 1.1, s + 3.3 + (j - 1) * 1.1, 0.28, 'x');
   });
   add(story.querySelector('.st-end'), END + 0.5, 99, 0.3, 'y');
 
