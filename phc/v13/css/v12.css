@@ -1,0 +1,94 @@
+/* v12 (12-19): micro-interactions on top of v11. Motion only under html.zoom (reduced motion = off). */
+
+/* 1. Text swap on the main buttons */
+.btn-cta .sw{position:relative;display:inline-block;overflow:hidden;height:1.2em;line-height:1.2;vertical-align:top}
+.btn-cta .sw-a,.btn-cta .sw-b{display:block;white-space:nowrap}
+.btn-cta .sw-b{position:absolute;left:0;top:100%}
+@media (hover:hover) and (pointer:fine){
+  .zoom .btn-cta .sw-a,.zoom .btn-cta .sw-b{transition:transform .42s cubic-bezier(.7,0,.2,1)}
+  .zoom .btn-cta:hover .sw-a,.zoom .btn-cta:hover .sw-b,.zoom .btn-cta:focus-visible .sw-a,.zoom .btn-cta:focus-visible .sw-b{transform:translateY(-100%)}
+}
+
+/* 2. Learn-more hover: the arrow leaves right and comes back from the left; the underline drops */
+.st-link{transition:text-underline-offset .3s,text-decoration-thickness .3s}
+.st-link svg{overflow:visible}
+@media (hover:hover) and (pointer:fine){
+  .zoom .st-link:hover{text-underline-offset:8px;text-decoration-thickness:2px}
+  .zoom .st-link:hover svg{animation:v12arrow .5s cubic-bezier(.6,0,.2,1) forwards}
+}
+@keyframes v12arrow{0%{transform:none;opacity:1}45%{transform:translateX(16px);opacity:0}46%{transform:translateX(-16px);opacity:0}100%{transform:translateX(4px);opacity:1}}
+
+/* 3. Number pop-in (uses `scale`, so it never fights the reveal `transform`) */
+.zoom .np{opacity:0}
+.zoom .np.np-in{animation:v12pop .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes v12pop{from{opacity:0;scale:.96}to{opacity:1;scale:1}}
+.o11-price{transform-origin:left bottom}
+
+/* 4. Form: error shake, dissolve, success check, confetti */
+.zoom .lead-row.shake{animation:v12shake .5s cubic-bezier(.36,.07,.19,.97)}
+@keyframes v12shake{10%,90%{translate:-2px 0}20%,80%{translate:4px 0}30%,50%,70%{translate:-8px 0}40%,60%{translate:8px 0}}
+.lead-form.dissolve input{transition:color .35s,filter .35s,letter-spacing .35s,opacity .35s;color:transparent;text-shadow:0 0 8px rgba(20,37,28,.5);letter-spacing:.4em;filter:blur(3px);opacity:.2}
+.lead-form.dissolve .btn{transition:opacity .4s,scale .4s;opacity:.3;scale:.96}
+.lead-ok.ok-in{display:flex;align-items:center;gap:14px}
+.ok-check{flex:none;width:40px;height:40px;fill:none;stroke:#2F5D40;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.ok-check circle{stroke-dasharray:146;stroke-dashoffset:0}
+.ok-check path{stroke-dasharray:36;stroke-dashoffset:0}
+.zoom .ok-in .ok-check circle{animation:v12draw .55s ease-out both}
+.zoom .ok-in .ok-check path{animation:v12draw36 .35s .45s ease-out both}
+.zoom .lead-ok.ok-in{animation:v12up .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes v12draw{from{stroke-dashoffset:146}}
+@keyframes v12draw36{from{stroke-dashoffset:36}}
+@keyframes v12up{from{opacity:0;translate:0 12px}}
+.cf{position:fixed;inset:0;pointer-events:none;z-index:90;overflow:hidden}
+.cf i{position:absolute;width:9px;height:9px;border-radius:2px}
+
+/* 5. Skeleton then reveal for a YouTube player while it loads */
+.v11-list li{position:relative}
+.v11-list li.sk-wait iframe{opacity:0}
+.v11-list li.sk-wait::before{content:"";position:absolute;left:0;top:0;width:100%;aspect-ratio:16/9;border-radius:18px;background:linear-gradient(100deg,#1d2c23 30%,#2e4336 50%,#1d2c23 70%) 0 0/250% 100%;animation:v12sk 1.2s linear infinite}
+.v11-list li.sk-in iframe{animation:v12reveal .6s ease-out both}
+@keyframes v12sk{to{background-position:-150% 0}}
+@keyframes v12reveal{from{opacity:0;filter:blur(10px);scale:1.02}}
+
+/* 6. FAQ closing: the cross turns back to a plus while the answer folds */
+.f11.closing summary i{transform:none;background:var(--ink)}
+
+/* 7. 3D tilt: book cover and video cards follow the pointer, with a soft light */
+.t3d{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out;will-change:transform}
+.k11-also{position:relative}
+.v11-play.t3d::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.22),transparent 55%);opacity:0;transition:opacity .3s}
+.v11-play.t3d:hover::after{opacity:1}
+.k11-also img.t3d{box-shadow:0 30px 60px -30px rgba(14,28,20,.6)}
+
+/* 8. Card focus: the review you point at lifts, the other steps back */
+@media (hover:hover) and (pointer:fine) and (min-width:900px){
+  .zoom .r11-list li{transition:translate .45s cubic-bezier(.3,1.4,.5,1),opacity .7s,transform 1s cubic-bezier(.2,.8,.2,1),filter .35s}
+  .zoom .r11-list li:hover{translate:0 -10px;filter:none}
+}
+
+/* 9. Shimmer text on "Coming soon" */
+.zoom #the-book .soon span:last-child{background:linear-gradient(100deg,var(--cta) 35%,#9FC27E 50%,var(--cta) 65%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:v12shim 5.5s linear infinite}
+@keyframes v12shim{to{background-position:-150% 0}}
+
+/* 10. Touch press state: phones get a gentle press on the main buttons and video cards */
+.zoom .btn-cta:active,.zoom .v11-play:active{scale:.97}
+
+/* Astra 12-20 fixes */
+/* Phone: the Mind Map rows scroll with the finger (the scroll drift never showed panels 4, 5 and 9) */
+@media (max-width:759px){
+  .g11-row{width:auto;max-width:100%;overflow-x:auto;scroll-snap-type:x mandatory;transform:none!important;padding:0 var(--pad);scroll-padding:0 var(--pad);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .g11-row::-webkit-scrollbar{display:none}
+  .g11-row:nth-child(2){margin-left:0}
+  .g11-card{scroll-snap-align:start;width:min(78vw,320px)}
+}
+/* The email field is white here, so the example text needs a dark grey */
+#the-book.k11 input[type=email]::placeholder{color:#6F7B72;opacity:1}
+/* Reduced motion: the turning word stops on "shift", not on the first word */
+html:not(.zoom) .sx-morph span:first-child{opacity:0}
+html:not(.zoom) .sx-morph span:nth-child(2){opacity:1}
+
+@media (prefers-reduced-motion:reduce){.cf{display:none}}
+
+/* v13 Stripe buttons */
+.pay13{margin-top:16px}
+.pay13-p{margin-top:12px}
