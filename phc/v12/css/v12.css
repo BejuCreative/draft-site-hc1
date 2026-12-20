@@ -73,4 +73,18 @@
 /* 10. Touch press state: phones get a gentle press on the main buttons and video cards */
 .zoom .btn-cta:active,.zoom .v11-play:active{scale:.97}
 
+/* Astra 12-20 fixes */
+/* Phone: the Mind Map rows scroll with the finger (the scroll drift never showed panels 4, 5 and 9) */
+@media (max-width:759px){
+  .g11-row{width:auto;max-width:100%;overflow-x:auto;scroll-snap-type:x mandatory;transform:none!important;padding:0 var(--pad);scroll-padding:0 var(--pad);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .g11-row::-webkit-scrollbar{display:none}
+  .g11-row:nth-child(2){margin-left:0}
+  .g11-card{scroll-snap-align:start;width:min(78vw,320px)}
+}
+/* The email field is white here, so the example text needs a dark grey */
+#the-book.k11 input[type=email]::placeholder{color:#6F7B72;opacity:1}
+/* Reduced motion: the turning word stops on "shift", not on the first word */
+html:not(.zoom) .sx-morph span:first-child{opacity:0}
+html:not(.zoom) .sx-morph span:nth-child(2){opacity:1}
+
 @media (prefers-reduced-motion:reduce){.cf{display:none}}

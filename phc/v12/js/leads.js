@@ -6,7 +6,7 @@
   var ENDPOINT = 'https://zfnpvcrnujxlycmqukqs.supabase.co/rest/v1/site_leads';
   var KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpmbnB2Y3JudWp4bHljbXF1a3FzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIzMjMyNzgsImV4cCI6MjEwNzg5OTI3OH0.1MT1RtPT_REhVtekoLRga_BRvlxZnWSzwUF-Z_S314Y';
   var SITE = 'hcw', PHONE = '310-651-7644';
-  var RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  var RE = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
 
   [].forEach.call(document.querySelectorAll('form[data-lead-form]'), function (f) {
     var kind = f.getAttribute('data-lead-form'), em = f.elements.email, hp = f.elements.website,

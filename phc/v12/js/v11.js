@@ -1,6 +1,7 @@
 /* PHC v11 (Simas 12-19 round 4): zoom per section, scroll effects, video facades. No pinned story. */
 (function () {
   'use strict';
+  window.__v11 = 1;
   var d = document, root = d.documentElement, motion = root.classList.contains('zoom');
   function $$(s) { return [].slice.call(d.querySelectorAll(s)); }
   function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }

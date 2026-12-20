@@ -75,7 +75,7 @@
   }
 
   /* ---------- phone CTA bar: shows once the hero is behind you ---------- */
-  var bar = d.getElementById('ctaBar'), hero = d.querySelector('.hero8');
+  var bar = d.getElementById('ctaBar'), hero = d.querySelector('.hero8, .h11');
   if (bar && hero) {
     var onS = function () { bar.classList.toggle('on', W.scrollY > hero.offsetTop + hero.offsetHeight - innerHeight * 0.4); };
     onS(); addEventListener('scroll', onS, { passive: true });

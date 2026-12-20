@@ -43,6 +43,9 @@
       row.classList.remove('shake'); void row.offsetWidth; row.classList.add('shake');
     }).observe(note, { attributes: true, attributeFilter: ['class'] });
     row.addEventListener('animationend', function () { row.classList.remove('shake'); });
+    f.addEventListener('submit', function () { setTimeout(function () {
+      if (motion && note.classList.contains('is-error') && !row.classList.contains('shake')) { void row.offsetWidth; row.classList.add('shake'); }
+    }, 0); });
   });
 
   /* 4. Form success (called by leads.js ONLY after the server answered 201/409):
@@ -85,7 +88,9 @@
       setTimeout(function () {
         var fr = li.querySelector('iframe'); if (!fr) return;
         li.classList.add('sk-wait');
-        fr.addEventListener('load', function () { li.classList.remove('sk-wait'); li.classList.add('sk-in'); }, { once: true });
+        var done = function () { if (!li.classList.contains('sk-wait')) return; li.classList.remove('sk-wait'); li.classList.add('sk-in'); };
+        fr.addEventListener('load', done, { once: true });
+        setTimeout(done, 5000);
       }, 0);
     });
   });
