@@ -92,3 +92,4 @@ html:not(.zoom) .sx-morph span:nth-child(2){opacity:1}
 /* v13 Stripe buttons */
 .pay13{margin-top:16px}
 .pay13-p{margin-top:12px}
+.pay13-ca{font-size:.85em;opacity:.8;margin:8px 0 0}

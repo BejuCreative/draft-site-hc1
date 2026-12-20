@@ -73,7 +73,7 @@
       var w = d.createTreeWalker(a, NodeFilter.SHOW_TEXT), t;
       while ((t = w.nextNode())) t.nodeValue = t.nodeValue.replace(/call to book/i, function (m) { return m[0] === 'C' ? 'Book now' : 'book now'; });
     });
-    $$('[data-consult-note]').forEach(function (p) { p.textContent = 'After you pay, Dr. Judy will personally reach out to schedule your session at a time that suits you.'; });
+    $$('[data-consult-note]').forEach(function (p) { p.textContent = 'After you pay, Dr. Judy\u2019s team will call you to schedule. 50-minute session \u00b7 California residents only.'; });
     /* v79d: with a pay link the call twin returns next to each pay button (no pay link = one call button only) */
     $$('[data-pay-pair]').forEach(function (a) { a.hidden = false; });
     $$('[data-call-line]').forEach(function (p) { p.hidden = true; });
